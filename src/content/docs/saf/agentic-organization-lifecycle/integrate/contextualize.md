@@ -5,7 +5,7 @@ nav_order: 1
 
 # Contextualize
 
-`saf integrate contextualize` registers the context tools of an organization, the folder of its artifact files, your tracker, your code host: together, they are its workspace. It also sets up the folder of artifact files for you and your team.
+`saf integrate contextualize` writes your team's tool registry, `tool-registry`: the context tools your team uses, your tracker, your code host, a tool of your AI assistant, a program run in the shell, each bound to the steps that use it, with its instructions and its skills. The organization does not change: it names no tool, not even by its function.
 
 ```bash
 saf integrate contextualize <command> [options]
@@ -13,36 +13,27 @@ saf integrate contextualize <command> [options]
 
 ## What you can do with it
 
-- **See where your environment plugs in.** `saf integrate contextualize needs` lists every context need the steps declare, work items, source code, architecture knowledge, and the tool that supplies each, or none yet.
-- **Register a tool.** `saf integrate contextualize add backlog --mcp-server jira --scope site=acme --scope project=PAY --needs work-items` registers your tracker for the steps that need work items: the part of it that belongs to the workspace, the kinds of resources it holds, its calls that write, and where its credential is found, never the credential itself. For an MCP server, the command reads the list of its tools and proposes its writes, each with the schema of what is sent; a registration can also come whole from a file, with `--from`.
-- **Register a folder.** `saf integrate contextualize add documents --folder ./artifacts` registers a folder of files, with Git under it, like any other tool: the kinds of artifacts it holds, and where.
-- **Say which writes can be undone.** For each call that writes, the registration says whether the tool can undo it. When a step does not pass, the harness tells the adapter of the tool, which undoes what it can; a write it cannot undo stays, the step is shown as not passed, and the write is listed by [`saf run observe`](../run/observe.md).
-- **Keep it tidy.** `list`, `edit` and `remove` change the registry only; the organization does not change. A registration that does not resolve, a need, a step, a skill, an artifact kind, is refused.
-- **Set up the folder of artifact files.** `workspace create` makes it a repository of its own, apart from code, imports the organization as its starting point, and writes the settings that propose the plugin to whoever opens it; `workspace share --remote <url>` pushes it.
-- **Check the artifacts on each change.** A pipeline runs the checks of the harness on every artifact of the folder, on each pull request, and a hook can warn before a commit.
-- **Bring your team in.** A member joins from the folder itself, fork, clone, open, or with `workspace join <url>`; `workspace status` says what is missing, if anything.
+- **Bind a tool to steps.** `saf integrate contextualize add tracker --mcp-server jira --step delivery/plan-sprint --step delivery/review-sprint --instruction ./tools/jira.md --skill jira-search` binds your tracker to two steps of the delivery workflow. A tool is reached one of three ways: an MCP server, by the name your team's AI assistants give it (`--mcp-server`); a tool of the AI assistant itself (`--host-tool`); or a program run in the shell (`--program`).
+- **Say how to use it.** A tool comes with its instructions and its skills, which say how to use the tool, never what a step delivers: that stays the organization's. At each step bound to the tool, the harness gives the step's agent these instructions and skills; whether the agent uses the tool there is its own judgment.
+- **Keep everything else out.** At a step, an agent calls only its own tools, the commands of SAF and the tools the registry binds to that step: the harness refuses any other, a program run in the shell included. An agent gets a tool only at the steps it owns.
+- **Keep it tidy.** `list`, `edit` and `remove` change the registry only. A binding that does not resolve, a step, an instruction or a skill the registry names and cannot find, is refused.
 
 ## Options
 
 | Option | What it does |
 | --- | --- |
-| `add <slug>` | Registers a tool under this name, and asks for what the options do not give. |
-| `--from <file>` | Reads a whole registration from a file. |
-| `--folder <path>` | A folder of files the agents read and write. |
-| `--mcp-server <name>` | An MCP server whose tools the agents use. |
-| `--scope <key>=<value>` | The part of the tool that belongs to the workspace: a site, a project, a repository. |
-| `--resource <kind>` | A kind of resource the tool holds: an artifact kind of the organization. |
-| `--needs <need>` | The context needs the tool supplies. |
-| `--adapter <program>` | The program the harness reads the tool with, for its conditions, and tells the verdict of a step. |
-| `--credential-env <variable>` | The environment variable that holds the credential on each machine. |
-| `--skill <slug>`, `--instruction <slug>` | The skills and instructions agents receive with the tool. |
-| `--step <workflow>/<step>` | Gives the tool to one step directly: the exception. |
-| `list`, `needs`, `edit <slug>`, `remove <slug>` | Read and change the registry. |
-| `workspace create`, `share`, `join`, `status` | Set up the folder of artifact files, share it, join it, check it. |
+| `add <tool>` | Writes a tool into the registry under this name, and asks for what the options do not give. |
+| `--mcp-server <name>` | The tool is an MCP server, under the name your team's AI assistants give it. |
+| `--host-tool <name>` | The tool is a tool of the AI assistant itself. |
+| `--program <name>` | The tool is a program run in the shell: the harness lets the shell launch it at the steps bound to it, and no other. |
+| `--step <workflow>/<step>` | A step the tool is bound to; repeat it for each step. |
+| `--instruction <file>`, `--skill <slug>` | The instructions and skills the agent gets with the tool, at each step bound to it. |
+| `--from <file>` | Reads a whole entry from a file. |
+| `list`, `edit <tool>`, `remove <tool>` | Read and change the registry. |
 
 ## What you get
 
-The registry of the organization: its context tools, each with what it holds and what the organization does with it, together its workspace; and a folder of artifact files your team can join.
+Your team's tool registry, in your team's [workspace](../run/workspace.md) beside its marker, `.saf/workspace.yaml`, read by the harness as committed. It is your team's, not the organization's: Build never reads it, and neither a generation, nor a later version of the seed, nor an agent writes it.
 
 ## Then
 

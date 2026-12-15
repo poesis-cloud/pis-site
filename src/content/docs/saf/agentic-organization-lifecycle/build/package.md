@@ -13,9 +13,10 @@ saf build package [options]
 
 ## What you can do with it
 
-- **Ship one plugin.** It carries your organization, the harness, the adapter of the AI assistant and the organization manager, at the versions it pins and records in the package.
+- **Ship one plugin.** It carries your organization, the harness, the Host Adapter and the organization manager, at the versions it pins and records in the package.
 - **Describe the organization once.** Its manifest holds its name, its version, its license, the AI assistants it targets and the versions of the harness it accepts; every package comes from that one source.
-- **Target one assistant, or all.** `--assistant github-copilot` builds one package; by default, one for each AI assistant the manifest names. A new assistant is a new adapter, with no change to your organization.
+- **Target one assistant, or all.** `--assistant github-copilot` builds one package; by default, one for each AI assistant the manifest names. A new assistant changes nothing in your organization.
+- **Add a host.** Each AI assistant, a host for the harness, is an extension of Package, which the [Host Adapter](../../agentic-harness/README.md#the-host-adapter) provides with the host's binding at run time, both from one description of the host. Package takes an extension only once it has passed its conformance kit, and checks that the content of your organization comes out of it unchanged.
 - **Trust what you ship.** A version that differs from the manifest's is refused, and the same source gives the same bytes: `--verify` builds again and compares.
 - **Try it before you publish.** `--install` installs the package in your own AI assistant.
 

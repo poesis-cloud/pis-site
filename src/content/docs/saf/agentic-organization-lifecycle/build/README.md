@@ -21,7 +21,7 @@ your-organization/
 ├── workflows/       the steps of each workflow: its actor, its instructions and skills, the artifact it delivers
 ├── artifacts/       one JSON Schema per kind of artifact
 ├── templates/       one template per kind of artifact
-└── conf/            the rights of each role
+└── conf/            the rights of each role, and the layout of the workspace: where the organization's files and its work lie
 ```
 
 A few rules keep it sound:
@@ -33,7 +33,7 @@ A few rules keep it sound:
 
 ## 1. Generate
 
-Start the organization, have your own coding agent draft its description from your documents, its roles, its artifact kinds and its workflows, and generate every constituent from it: agents, skills, instructions, artifact schemas and templates, workflows and access control lists. [`saf build generate`](generate.md)
+Start the organization, have your own coding agent draft its description from your documents, its roles, its artifact kinds and its workflows, and generate every constituent from it: agents, skills, instructions, artifact schemas and templates, workflows, access control lists and the layout of the workspace. [`saf build generate`](generate.md)
 
 ## 2. Validate
 

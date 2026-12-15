@@ -5,7 +5,7 @@ nav_order: 5
 
 # Condition language
 
-> Where the workspace is files under Git, conditions read its committed state, as this page describes. The harness reads the other context tools of the workspace to evaluate them too ([Contextualize](../agentic-organization-lifecycle/integrate/contextualize.md)).
+> Conditions read the workspace only, its committed state and the logs, as this page describes. They never read your context tools ([Contextualize](../agentic-organization-lifecycle/integrate/contextualize.md)): what a step did in a tool counts once an artifact of the workspace records it.
 
 A step declares **conditions** in its workflow configuration. **Preconditions** gate the step's dispatch (function 5); **postconditions** decide, with delivery, whether its step instance passes and is promoted (function 10). Conditions read persisted state only: committed artifacts and the logs, never what an agent remembers.
 

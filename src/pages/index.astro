@@ -71,8 +71,9 @@
  *     30 November, then taken off); the agent runtime with its harness and its hooks, numbered in
  *     the order of a session; then the SAF Agentic Workspace, the context tools the agent runtime
  *     reads and writes into, each with its artifacts, each write checked by the SAF harness at the
- *     hook (30 November; until then a Git repository). The four boxes read alike: constituents,
- *     features, hooks, context tools;
+ *     hook (30 November; until then a Git repository; Git repositories again since 15 December,
+ *     the context tools outside them). The four boxes read alike: constituents, features, hooks,
+ *     the parts of the workspace;
  *   - "Find your path" is the home page's own section, and the hero's first action leads to it, as
  *     does the main button at the end of every other section; the hero's second action leads to
  *     the use case, and so does a second button in every other section but the use case and
@@ -98,7 +99,7 @@ import SolutionLevels from '../components/SolutionLevels.astro';
 import { faqLd, homeFaq } from '../data/faq.ts';
 import { eyebrowOf } from '../data/site-navigation.ts';
 import { heroStory } from '../data/hero-story.ts';
-import { aiAssistants, discussionsIn, harness, installOneLiner, newDiscussionIn, safLinks } from '../data/saf.ts';
+import { aiAssistants, discussionsIn, harness, installCommands, newDiscussionIn, safLinks } from '../data/saf.ts';
 import { serviceName, services } from '../data/services.ts';
 import { channels, contactEmail, externalLinkAttributes } from '../data/site.ts';
 import { entryOf, poesisOn, situations } from '../data/situations.ts';
@@ -197,7 +198,7 @@ const community: { key: string; title: string; items: CommunityItem[] }[] = [
       { key: 'answers', icon: 'message', title: 'Answers to your questions', text: 'Search the Q&A of GitHub Discussions, or ask there: users and maintainers answer, with no response-time commitment (for one, Support by Poesis). A bug goes to the issues of its repository.', action: 'Open the Q&A', href: discussionsIn('q-a'), track: 'developer_repo_click' },
       { key: 'docs', icon: 'book-open', title: 'Documentation and guides', text: 'The path of an agentic transformation, how an organization is built, integrated and run, and the products of SAF.', action: 'Read the documentation', href: safLinks.docs, track: 'developer_docs_click' },
       ...(youtube ? [{ key: 'tutorials', icon: 'youtube', title: 'Demos and tutorials', text: 'SAF at work, and how to start, on the YouTube channel of Poesis.', action: 'Watch on YouTube', href: youtube.href, track: 'audience_follow_click' }] : []),
-      { key: 'install', icon: 'download', title: 'Ready-made organizations, free', text: `Plugins for your AI assistant: ${aiAssistants}. Install them, fork them and run them, with the community behind you. In GitHub Copilot, one command installs both:`, code: installOneLiner, action: 'Install one', href: '/docs/saf/agentic-transformation/pilot/#install-it', track: 'developer_install_click' },
+      { key: 'install', icon: 'download', title: 'Ready-made organizations, free', text: `Plugins for your AI assistant: ${aiAssistants}. Install them, fork them and run them, with the community behind you. In GitHub Copilot, from the Poesis marketplace:`, code: installCommands.join('\n'), action: 'Install one', href: '/docs/saf/agentic-transformation/pilot/#install-it', track: 'developer_install_click' },
       { key: 'call', icon: 'users', title: 'A monthly community call', text: 'A live demo of SAF and your questions, open to everyone; each date is posted in the Announcements of GitHub Discussions.', action: 'See the announcements', href: discussionsIn('announcements'), track: 'developer_repo_click' },
       { key: 'help', icon: 'handshake', title: 'Help to get started', text: 'Setting up your first organization or your first workflow? Say where you are in a new Q&A discussion: the community and the maintainers of SAF help you through it.', action: 'Ask for help', href: newDiscussionIn('q-a'), track: 'developer_repo_click' },
     ],

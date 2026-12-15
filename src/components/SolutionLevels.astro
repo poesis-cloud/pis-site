@@ -24,15 +24,15 @@
  * What stays of his words of 5 December 2026: the process of the plugin is the sequence of the commands of the harness,
  * driven by the hooks of the agent runtime; each command is linked to the constituents it takes from the organization
  * (through a junction point, until he had it removed, above); the adapter joins every flow between the agent runtime
- * and the harness; the tool of the agent runtime reaches your context tools the same way; no feature of the harness, no
+ * and the harness; the tool of the agent runtime reaches the workspace the same way; no feature of the harness, no
  * name on a link, the name of a command on its node, the name of the tool called on the node of the tool.
  *
  * - The adapter stands at the centre of the frame of the plugin. Four things reach it, each from its side.
  * - At its left, the constituents of the organization, one under the other: a line from the adapter to each.
  * - At its right, the harness, as the sequence of its commands (src/data/solution.ts): a line from the adapter to
  *   each.
- * - Behind it, read here as on its far side from the agent runtime, over it: your context tools, on one row, each with
- *   its newest artifact under its name. The line of the tool goes on behind the disc of the adapter to reach them.
+ * - Behind it, read here as on its far side from the agent runtime, over it: the workspace, your Git repositories (your
+ *   context tools until 15 December 2026, src/data/solution.ts), on one row, each with its newest artifact under its name. The line of the tool goes on behind the disc of the adapter to reach them.
  * - Those three fans have one shape: their lines leave the adapter as one line, and part. No point where they meet
  *   before it.
  * - Under it, the agent runtime: its hooks in the order they fire and the tool a call runs, on one line, without its
@@ -49,7 +49,7 @@
  */
 import Icon from './Icon.astro';
 import '../styles/solution-levels.css';
-import { adapter, assistant, binding, callersOf, commands, contextTools, harness, organization, runtime, workspace } from '../data/solution.ts';
+import { adapter, assistant, binding, callersOf, commands, harness, organization, runtime, workspace, workspaceParts } from '../data/solution.ts';
 
 const list = (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0] ?? '');
 /** A product of the plugin, named without "SAF", its family apart: on a narrow screen its own name is enough. */
@@ -62,11 +62,11 @@ const lastOf = (uri: string) => uri.replace(/\/+$/, '').split('/').pop() ?? uri;
 const hooks = runtime.nodes.filter((node) => node.kind === 'hook');
 const told = [
   'The AI assistant holds one plugin, SAF as nerve plugin, and under it its agent runtime.',
-  `In the plugin, the adapter stands at the centre. At its left, the constituents of the ${named(organization.product).whole}: ${list(organization.features.map((feature) => feature.name))}; they are declared to it. At its right, the ${named(harness.product).whole}, as the sequence of its commands: ${list(commands.map((command) => command.slug))}. Behind it, the ${named(workspace.product).whole}: your context tools, ${list(contextTools.map((tool) => `${tool.name} (${tool.kind})`))}, each with its newest artifact.`,
+  `In the plugin, the adapter stands at the centre. At its left, the constituents of the ${named(organization.product).whole}: ${list(organization.features.map((feature) => feature.name))}; they are declared to it. At its right, the ${named(harness.product).whole}, as the sequence of its commands: ${list(commands.map((command) => command.slug))}. Behind it, the ${named(workspace.product).whole}: your Git repositories, ${list(workspaceParts.map((part) => `${part.name} (${part.kind})`))}, each with its newest artifact.`,
   `Under the plugin, the process of the agent runtime: you ask; its hooks fire in turn, ${list([...new Set(hooks.map((node) => node.name.join('')))])}, those of a tool call before and after each tool call of the agent and of its subagent; the tool a call runs; and the result comes back to you, who decide.`,
   `Every hook reaches the adapter, which calls the commands bound to it: ${hooks.map((node) => `${node.name.join('')} calls ${list(binding[node.slug] ?? [])}`).join('; ')}. The hooks of a read call none.`,
   `A command that has answered shows its status in the place of its name, then its name again. What each takes from the organization: ${commands.map((command) => `${command.slug} takes ${command.takes.length ? list(command.takes) : 'nothing'}`).join('; ')}. Their statuses when all is well: ${list([...new Set(commands.map((command) => command.status))])}.`,
-  'The tool of the agent runtime reads your context tools and writes into them, behind the adapter. The harness checks each write at the hooks, before it is made and after: a write that fails is reverted.',
+  'The tool of the agent runtime reads your Git repositories and writes into them, behind the adapter. The harness checks each write at the hooks, before it is made and after: a write that fails is reverted.',
 ].join(' ');
 ---
 <div class="components components--runtime lv" data-solution-levels>
@@ -79,7 +79,7 @@ const told = [
     <div class="plugin">
       {/* Its name (Clément Cazaud, 6 December 2026: « label: SAF as nerf plugin (if english) »: nerve, in English). */}
       <span class="lv__pill">SAF as nerve plugin</span>
-      {/* The line of the plugin: the organization, the adapter, the harness; over the adapter, your context tools. */}
+      {/* The line of the plugin: the organization, the adapter, the harness; over the adapter, the workspace. */}
       <div class="lv__line">
         <div class="lv__part lv__part--org" data-part="organization">
           <div class="lv__head">
@@ -97,7 +97,7 @@ const told = [
           </ul>
         </div>
         {/* The adapter, at the centre: what the organization declares reaches it from the left, the hooks of the agent
-            runtime from under it, and it calls the commands at its right; your context tools are behind it. */}
+            runtime from under it, and it calls the commands at its right; the workspace is behind it. */}
         <p class="lv__hub" data-hub title={adapter.hint}>
           <span class="sr-only">{adapter.name}</span>
           <span class="lv__hub-node" data-hub-at aria-hidden="true">
@@ -131,8 +131,8 @@ const told = [
             <h3 class="lv__product"><span class="lv__family">{named(workspace.product).family}</span>{named(workspace.product).own}</h3>
             <p class="lv__label">{workspace.label}</p>
           </div>
-          <ul class="lv__list lv__list--tools" aria-label={`Your context tools, in the ${named(workspace.product).whole}`}>
-            {contextTools.map((tool) => (
+          <ul class="lv__list lv__list--tools" aria-label={`Your Git repositories, in the ${named(workspace.product).whole}`}>
+            {workspaceParts.map((tool) => (
               <li class="lv__tool" data-tool={tool.slug} title={`${tool.name}: ${tool.kind}.`}>
                 <p class="lv__tool-name"><span class="lv__name">{tool.name}</span><span class="sr-only"> ({tool.kind})</span></p>
                 {/* Its newest artifact, by its own name: the one a read takes, the one a write replaces. */}

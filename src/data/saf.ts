@@ -103,20 +103,14 @@ export const marketplace = {
 } as const;
 
 /**
- * Preview-channel install, as documented on path A, the quickstart of SAF, and in the
- * organization README, and as printed by `install.sh --preview --dry-run`.
+ * Preview-channel install, as documented on path A, the quickstart of SAF, and in the organization README. The
+ * `install.sh` and `install.ps1` scripts are retired: each member installs from the host's marketplace (poesis#64, Q12).
  */
 export const installCommands: string[] = [
   `copilot plugin marketplace add ${marketplace.preview.source}`,
   `copilot plugin install ${harness.plugin}@${marketplace.preview.id}`,
   `copilot plugin install ${organization.plugin}@${marketplace.preview.id}`,
 ];
-
-/**
- * The installer of the organization repository, run from its raw URL. `--preview` selects the
- * pre-release channel (install.sh, read on 2026-11-25); `sh -s --` passes the flag to the script.
- */
-export const installOneLiner = 'curl -fsSL https://raw.githubusercontent.com/poesis-cloud/saf-agentic-organization/main/install.sh | sh -s -- --preview';
 
 export const firstRunCommand = `copilot --agent ${organization.plugin}:value-management-officer`;
 
@@ -144,7 +138,7 @@ export const prerequisites: string[] = [
 
 /** The host adapters that exist today, with the surfaces each covers: GitHub Copilot's, then Claude Code's since
  * 4 December 2026 (saf-agentic-harness 1.0.0-alpha.4, saf-agentic-organization 1.0.0-alpha.5, and the Claude Code
- * catalogue of the marketplace's preview channel). The one-line installer and the first-run command above serve
+ * catalogue of the marketplace's preview channel). The install commands and the first-run command above serve
  * GitHub Copilot. */
 export const copilotHost = {
   name: 'GitHub Copilot',

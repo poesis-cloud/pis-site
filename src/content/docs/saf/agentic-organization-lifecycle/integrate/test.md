@@ -13,7 +13,7 @@ saf integrate test [options]
 
 ## What you can do with it
 
-- **Check the integration.** It lists the context needs no tool supplies, the tools it cannot reach and the credentials it cannot find. `--allow-missing <need>` records that a step runs without that context.
+- **Check the integration.** Step by step, it shows the tools the registry binds, with their instructions and skills, and checks that every other tool is refused there; it lists the tools it cannot reach.
 - **Run from source.** `--run <workflow>` runs a workflow from the folder of the organization, with your models and your tools, in a throwaway workspace, without packaging or publishing; `--step-by-step` stops at each step to show its verdict.
 - **Measure.** `--eval <set>` runs tasks with their expected outcomes on your models, and scores the artifacts. `--compare <version>` or `--compare <models>` runs the same tasks on two versions of the organization, or on two sets of models.
 
@@ -21,7 +21,6 @@ saf integrate test [options]
 
 | Option | What it does |
 | --- | --- |
-| `--allow-missing <need>` | Records that the steps of a need run without it. |
 | `--run <workflow>` | Runs a workflow from source, in a throwaway workspace. |
 | `--step-by-step` | Stops at each step, with its verdict. |
 | `--eval <set>` | Runs a set of tasks with their expected outcomes, and scores them. |
@@ -29,7 +28,7 @@ saf integrate test [options]
 
 ## What you get
 
-What is not integrated, what a run did step by step, or the scores of an evaluation, side by side when you compare.
+The tools each step is offered, what is not reachable, what a run did step by step, or the scores of an evaluation, side by side when you compare.
 
 ## Then
 

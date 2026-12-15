@@ -143,13 +143,13 @@ An interrupted worker session needs no manual step. Its step ref, its artifact l
 
 ## Where the results are
 
-In the workspace repository:
+In the workspace, in the repository of the organization's artifacts:
 
 - **Artifacts** — promoted step instances fast-forward the checked-out branch, one commit per validated write; `git log` shows them, each commit message naming its worker session.
-- **Logs** — `logs/<sessionId>.log.jsonl`, one append-only file per orchestrator or worker session; each journaled harness call appends one entry. The folder is excluded from Git.
+- **Logs** — `logs/<sessionId>.log.jsonl`, one append-only file per orchestrator or worker session; each journaled harness call appends one entry. The logs are shared in full with your whole team.
 - **Harness refs** — `git for-each-ref refs/harness/` lists the step refs (every step instance's commits, promoted or not) and the artifact locks still held. They are local-only.
 
-Push the workspace branch to share the accepted artifacts; the harness refs and logs stay on your machine.
+Each run has a branch of its own, and [`saf run workspace send`](agentic-organization-lifecycle/run/workspace.md) sends its work at each human gate; the harness refs stay on your machine.
 
 ## How the organization evolves
 

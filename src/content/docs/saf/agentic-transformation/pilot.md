@@ -23,7 +23,7 @@ Build the organization from the written definition with the organization manager
 
 ## Install it
 
-It runs in your AI assistant, each through its adapter. The steps below install it in GitHub Copilot, through the Copilot CLI, the GitHub Copilot app and VS Code with the Copilot session target, and in Claude Code.
+It runs in your AI assistant, through the Host Adapter. The steps below install it in GitHub Copilot, through the Copilot CLI, the GitHub Copilot app and VS Code with the Copilot session target, and in Claude Code.
 
 You need Python 3.10 or later and Git 2.38 or later, with a Git identity; and your AI assistant, signed in: the Copilot CLI (`copilot`), which the GitHub Copilot app embeds, or Claude Code (`claude`).
 
@@ -33,12 +33,6 @@ SAF installs from the marketplace [`poesis-cloud/saf-marketplace`](https://githu
 copilot plugin marketplace add poesis-cloud/saf-marketplace#preview
 copilot plugin install poesis-saf-agentic-harness@poesis-saf-preview
 copilot plugin install poesis-saf-agentic-organization@poesis-saf-preview
-```
-
-Or with the one-line installer, which adds the marketplace if it is missing and installs both plugins (`install.ps1` on Windows; `--dry-run` prints the commands without running them):
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/poesis-cloud/saf-agentic-organization/main/install.sh | sh -s -- --preview
 ```
 
 In the GitHub Copilot app, add the marketplace in Customize, then install both plugins. In VS Code, enable `chat.plugins.enabled`, add the marketplace to `chat.plugins.marketplaces`, install both plugins, and select **Session Target: Copilot**: VS Code Local is not supported, the hooks of the plugins do not run there. In Claude Code, declare the preview channel in the `.claude/settings.json` of the repository, then install both plugins from it:
@@ -64,9 +58,11 @@ The plugin of an organization you built installs the same way.
 
 ## Integrate it
 
-Open a Git repository in a trusted folder, start a session of your AI assistant there, and ask to initialise it as a SAF workspace: the `init` skill of the organization (in Claude Code, `poesis-saf-agentic-organization:init`, since Claude Code has an `init` of its own) checks Git, then writes and commits the marker of the workspace, `.saf/workspace.yaml`, and the settings that propose the marketplace and both plugins to whoever opens the repository. To fit the organization to your own tools and models: [Integrate an organization](../agentic-organization-lifecycle/integrate/README.md).
+To fit the organization to your own tools and models, bind your tools to its steps and rate your models: [Integrate an organization](../agentic-organization-lifecycle/integrate/README.md).
 
 ## Run it
+
+A person or a pipeline creates your team's workspace with the organization manager: `saf run workspace create --from poesis-cloud/saf-agentic-organization` makes the organization's repository your team's own, a fork of it with its history, and writes the marker of the workspace, `.saf/workspace.yaml`, and the settings that propose the marketplace and the plugins to whoever opens it. Each member joins it with `saf run workspace join <url>`: [Workspace](../agentic-organization-lifecycle/run/workspace.md).
 
 Start a new session in the workspace and select the orchestrator of your layer: `value-management-officer` (Portfolio), `solution-train-engineer` (Large Solution), `release-train-engineer` (ART) or `scrum-master` (Team). On the Copilot CLI, or in Claude Code:
 
@@ -75,6 +71,6 @@ copilot --agent poesis-saf-agentic-organization:value-management-officer
 claude --agent poesis-saf-agentic-organization:value-management-officer
 ```
 
-State a real need in your own words: agents take the steps, the harness checks each write before it is made, experts challenge, and a person decides at the human gate. [Running workflows](../usage.md) follows one run, step by step; [Run an organization](../agentic-organization-lifecycle/run/README.md) covers what comes after.
+State a real need in your own words: agents take the steps, the harness checks each write into the workspace before it is made, experts challenge, and a person decides at the human gate. [Running workflows](../usage.md) follows one run, step by step; [Run an organization](../agentic-organization-lifecycle/run/README.md) covers what comes after.
 
 > SAF, the open source Systemic Agentic Framework, ends every workflow at a person's decision: nothing is accepted until a person decides. [Its limits](../agentic-harness/limitations.md).

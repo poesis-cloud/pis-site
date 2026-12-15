@@ -11,7 +11,7 @@ Where the controls of the harness stop, by design. The [release notes](https://g
 
 ## Hosts
 
-- **Claude Code:** a step must be dispatched in the foreground (`run_in_background: false`, or `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`, which the `init` skill sets): the harness denies a background dispatch. Claude Code honors a veto only at `PreToolUse`, so every refusal is made there. A non-interactive run (`claude -p`) cannot hold a human gate. On a machine whose SSH key does not work with GitHub, update the plugins with `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1 claude plugin update <plugin>@poesis-saf-preview`.
+- **Claude Code:** a step must be dispatched in the foreground (`run_in_background: false`, or `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`, which the settings [`saf run workspace`](../agentic-organization-lifecycle/run/workspace.md) writes set): the harness denies a background dispatch. Claude Code honors a veto only at `PreToolUse`, so every refusal is made there. A non-interactive run (`claude -p`) cannot hold a human gate. On a machine whose SSH key does not work with GitHub, update the plugins with `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1 claude plugin update <plugin>@poesis-saf-preview`.
 
 ## Hook behavior
 
@@ -30,7 +30,7 @@ Where the controls of the harness stop, by design. The [release notes](https://g
 
 ## Writes
 
-- **Shell writes (Copilot app / CLI) are guarded textually only.** The adapter denies shell commands that name the workspace or `logs/`, but a determined command can evade a textual check. A shell change to a path the step instance holds can be swept into that path's next validated commit, and a write that bypassed authorization can still be validated and committed by the write-ended hook; function 9 never commits invalid bytes. Agents must write with `create`, `edit` or `apply_patch`. See [When the hooks do not fire](write-governance.md#when-the-hooks-do-not-fire).
+- **The shell is guarded textually only.** At a step, the shell may launch only the programs your team's tool registry binds to it, and a command the adapter cannot read with certainty is refused; but the check reads the command's text, and a determined command can evade a textual check. A shell change to a path the step instance holds can be swept into that path's next validated commit, and a write that bypassed authorization can still be validated and committed by the write-ended hook; function 9 never commits invalid bytes. Agents must write with `create`, `edit` or `apply_patch`. See [When the hooks do not fire](write-governance.md#when-the-hooks-do-not-fire).
 - **Commits made by hand on the workspace branch bypass promotion.** The harness checks only the writes it mediates: see [When the hooks do not fire](write-governance.md#when-the-hooks-do-not-fire).
 - **Model binding (Copilot app / CLI).** A model is bindable only if its `task` subagents get a write tool; `gpt-5.3-codex` is not bound. If a bound model is no longer offered, the app silently runs another model with the named model's tool set.
 

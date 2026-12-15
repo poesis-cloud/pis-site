@@ -5,7 +5,7 @@ nav_order: 2
 
 # Cognify
 
-`saf integrate cognify` integrates the intelligence models your environment allows, each rated by you on the capabilities the harness exposes: the harness picks the model of each step from your ratings.
+`saf integrate cognify` writes your team's model registry, `model-registry`: the intelligence models your environment allows, each rated by you on the capabilities the harness exposes. The harness picks the model of each step from your ratings.
 
 ```bash
 saf integrate cognify <command> [options]
@@ -14,7 +14,7 @@ saf integrate cognify <command> [options]
 ## What you can do with it
 
 - **Know what is rated.** `saf integrate cognify capabilities` lists the nine capabilities of the harness's contract, deep-reasoning, coding, tool-use, long-context, multimodal, writing-quality, instruction-following, fast-iteration and schema-adherence, and the weight each step gives them.
-- **Add your models.** `saf integrate cognify add <model> --cost 2` asks for the model's score on each of the nine, from 0 to 10, by your own judgment, or reads them with `--score deep-reasoning=9 --score coding=8 …`. No catalog is shipped, and the files of the organization do not change.
+- **Add your models.** `saf integrate cognify add <model> --cost 2` asks for the model's score on each of the nine, from 0 to 10, by your own judgment, or reads them with `--score deep-reasoning=9 --score coding=8 …`. No catalog is shipped, and the organization does not change.
 - **See the effect before a run.** `saf integrate cognify explain` shows, step by step, the model the harness would pick and its score; `--workflow` narrows it to one workflow.
 - **Change with confidence.** `saf integrate cognify diff` shows which steps change model when your ratings change; the change goes through [Test](test.md) before your team uses it.
 - **Keep the names of each assistant apart.** The name a model has in each AI assistant stays in its adapter: your ratings hold for every assistant.
@@ -32,7 +32,7 @@ saf integrate cognify <command> [options]
 
 ## What you get
 
-The models of your environment, rated, in a file of the organization that no generation and no later version of its seed writes over.
+Your team's model registry, in your team's [workspace](../run/workspace.md) beside its marker, `.saf/workspace.yaml`, read by the harness as committed. It is your team's, not the organization's: Build never reads it, and neither a generation, nor a later version of the seed, nor an agent writes it.
 
 ## Then
 

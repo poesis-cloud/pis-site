@@ -63,7 +63,7 @@ The **Generative System Model (GSM)** is the vendor-neutral standard for the THI
 A framework for building self-evolving agentic organizations — a deterministic harness plus organizations that define roles, workflows and artifacts, with a ready-made SAFe-shaped organization included. It runs in your AI assistant: the Copilot CLI, the GitHub Copilot app, VS Code (Session Target: Copilot), Claude Code or any other the harness adapts to. Workflows run on your own machine, each ending at a human gate, and produce schema-validated artifacts in a Git repository you own.
 
 - [Overview](saf/README.md) — the solution, its architecture, and its products
-- **[Quickstart](saf/agentic-transformation/pilot.md#install-it)** — install the ready-made organization, initialise a workspace, run a first workflow: the pilot of situation A.
+- **[Quickstart](saf/agentic-transformation/pilot.md#install-it)** — install the ready-made organization, create its workspace, run a first workflow: the pilot of situation A.
 - [Agentic transformation](saf/agentic-transformation/README.md) — the three stages of a transformation, design, pilot and scale, entered where its situation starts it
 - [Running workflows](saf/usage.md) — run, continue and recover a workflow instance
 - [The lifecycle of an agentic organization](saf/agentic-organization-lifecycle/build/README.md) — build, integrate and run it with the organization manager

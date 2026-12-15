@@ -16,7 +16,7 @@ saf build test [<workflow>[/<step>]] [options]
 - **Run everything.** Every workflow, step by step, as an AI assistant would drive it, with the verdict of the harness at each step and the artifact each step delivers.
 - **Focus.** `saf build test feature-refinement` runs one workflow; `saf build test feature-refinement/revise` runs one step.
 - **Cover every condition.** Each condition is tried with a case that passes and a case that fails; `--coverage` lists the conditions and the steps no case covers yet.
-- **Check what a step delivers.** A case states the artifact a step must deliver: its kind, its schema, the fields it must hold.
+- **Check what a step delivers.** A case states the artifact a step must deliver: its kind, its schema, the fields it must hold. A step whose work is done in a tool is checked the same way, through the artifact that records that work.
 - **Write the script once.** `--record` writes the skeleton of a scripted model from the workflows, for you to fill in.
 - **Gate the pull requests.** `--junit report.xml` gives the pipeline a report it reads.
 

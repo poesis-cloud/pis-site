@@ -106,16 +106,16 @@ const WAYS = [
   { from: 'agent-stop', to: 'you' },
   { from: 'pre-call', to: 'agent-stop' },
 ];
-/** What the steps write, in turn, and the tools of the agent runtime that read and write each context tool (as the
- * drawing of the home page wrote them until 6 December 2026). */
+/** What the steps write, in turn, and the tools of the agent runtime that read and write each part of the workspace
+ * (src/data/solution.ts; the backlog, in your tracker through its MCP server, until 15 December 2026). */
 const WRITES: Write[] = [
-  { tool: 'backlog', resource: 'https://acme.atlassian.net/PAY-151' },
+  { tool: 'stories', resource: 'file:///stories/guest-pay.md' },
   { tool: 'code', resource: 'file:///src/pay/guest-pay.ts' },
-  { tool: 'backlog', resource: 'https://acme.atlassian.net/PAY-152' },
+  { tool: 'stories', resource: 'file:///stories/guest-pay-receipt.md' },
   { tool: 'code', resource: 'file:///src/pay/guest-pay.test.ts' },
 ];
 const TOOLS: Record<string, { read: string; write?: string }> = {
-  backlog: { read: 'getJiraIssue', write: 'createJiraIssue' },
+  stories: { read: 'view', write: 'create' },
   'reference-framework': { read: 'view' },
   code: { read: 'view', write: 'create' },
 };

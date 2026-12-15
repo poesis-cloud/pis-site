@@ -1228,19 +1228,19 @@
           "state": "partial",
           "kind": "implementation",
           "features": [
-            "agentic-organization-manager/integrate",
+            "agentic-organization-manager/run",
             "agentic-harness/logging",
             "agentic-harness/artifact-validation",
             "safe-agentic-organization/artifacts"
           ],
           "optional": [
-            "agentic-organization-manager/integrate"
+            "agentic-organization-manager/run"
           ]
         },
         {
           "slug": "organization-lifecycle",
           "name": "Build, integrate and run an organization",
-          "blurb": "Build an organization (generate, validate, test, package, publish), integrate it into its environment (its context tools, its intelligence models, a trial) and run it (observe the runs, feed back what they show) with one tool, the organization manager, which the organization’s plugin carries.",
+          "blurb": "Build an organization (generate, validate, test, package, publish), integrate it into its environment (its context tools bound to its steps, its intelligence models, a trial) and run it (its workspace, observe the runs, feed back what they show) with one tool, the organization manager, which the organization’s plugin carries.",
           "state": "planned",
           "kind": "implementation",
           "features": [
@@ -1422,12 +1422,12 @@
           "name": "SAF Agentic Organization Manager",
           "currentVersion": "0.0",
           "tagline": "Build, integrate and run an agentic organization with one tool.",
-          "description": "The one tool that builds an organization (generate, validate, test, package, publish), integrates it into your environment (your context tools, your intelligence models, a trial) and runs it (observe the runs, feed back what they show), used alike by a person, a pipeline or the organization’s own agents; the organization’s plugin carries it.",
+          "description": "The one tool that builds an organization (generate, validate, test, package, publish), integrates it into your environment (your context tools bound to its steps, your intelligence models, a trial) and runs it (your team’s workspace, observe the runs, feed back what they show), used by a person, a pipeline or the organization’s own agents, which never run the workspace and never write a registry; the organization’s plugin carries it.",
           "features": [
             {
               "slug": "build",
               "name": "Build",
-              "blurb": "Generate every constituent of an organization from what defines it, validate it against the contracts of the harness, test every workflow end to end on a scripted model, package one plugin per AI assistant and publish it; validate, test and package on each pull request.",
+              "blurb": "Generate every constituent of an organization from what defines it, validate it against the contracts of the harness, test every workflow end to end on a scripted model, package the organization’s one plugin and publish it; validate, test and package on each pull request.",
               "state": "planned",
               "kind": "implementation",
               "milestone": {
@@ -1438,7 +1438,7 @@
             {
               "slug": "integrate",
               "name": "Integrate",
-              "blurb": "Register the context tools that make up the workspace and set it up for a team, check its artifacts on each pull request, rate your intelligence models by your own judgment, and try the organization with your tools and your models.",
+              "blurb": "Bind your context tools to the steps that use them, with their instructions and skills, in your team’s tool registry; rate your intelligence models by your own judgment in its model registry; and try the organization with your tools and your models.",
               "state": "planned",
               "kind": "implementation",
               "milestone": {
@@ -1449,7 +1449,7 @@
             {
               "slug": "run",
               "name": "Run",
-              "blurb": "Observe the runs of the whole team from logs shared in full, replay a run and recover one that stopped; take what the runs show back to Build, where the organization’s own workflows propose a change and people decide.",
+              "blurb": "Create, join and manage your team’s workspace, Git repositories whose consistency the harness ensures, its artifacts checked on each pull request; observe the runs of the whole team from logs shared in full, replay a run and recover one that stopped; take what the runs show back to Build, where the organization’s own workflows propose a change and people decide.",
               "state": "planned",
               "kind": "implementation",
               "milestone": {

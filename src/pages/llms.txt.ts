@@ -5,7 +5,7 @@
  * cannot drift from what the pages state. A convenience, not a ranking lever.
  */
 import type { APIRoute } from 'astro';
-import { aiAssistants, claudeCodeHost, copilotHost, harness, installOneLiner, latestPreRelease, organization, preReleases, safLinks, verifiedOn } from '../data/saf.ts';
+import { aiAssistants, claudeCodeHost, copilotHost, harness, installCommands, latestPreRelease, organization, preReleases, safLinks, verifiedOn } from '../data/saf.ts';
 import { publishedCaseStudies } from '../data/case-studies.ts';
 import { serviceName, serviceOrder, services } from '../data/services.ts';
 
@@ -35,7 +35,7 @@ Two activities, each for many profiles, done in one of two ways: with the commun
 - **Build agentic organizations**: declare the roles, workflows, rules and document contracts of an organization; the harness runs agents inside them.
 - **Run agentic organizations**: every organization on SAF runs the same way: you state a need to an orchestrator, agents in declared roles take the steps, deliverables are checked, a person decides, and the shared agentic workspace remembers. Organizations are plugins; ready-made ones run SAFe, AI-Native SAFe and BMAD.
 
-Read from the public repositories on ${verifiedOn}: both products are open source (latest releases: harness ${preReleases.harness.version}, organization ${preReleases.organization.version}, the most recent published ${latestPreRelease.publishedOn}) and run in ${aiAssistants}. They are plugins for an AI assistant, not a hosted service. Install in ${copilotHost.name}: \`${installOneLiner}\`; in ${claudeCodeHost.name}, from the same marketplace: ${site}/docs/saf/agentic-transformation/pilot/#install-it.
+Read from the public repositories on ${verifiedOn}: both products are open source (latest releases: harness ${preReleases.harness.version}, organization ${preReleases.organization.version}, the most recent published ${latestPreRelease.publishedOn}) and run in ${aiAssistants}. They are plugins for an AI assistant, not a hosted service. Install in ${copilotHost.name}: ${installCommands.map((command) => `\`${command}\``).join(', then ')}; in ${claudeCodeHost.name}, from the same marketplace: ${site}/docs/saf/agentic-transformation/pilot/#install-it.
 
 ## Service
 
@@ -54,8 +54,8 @@ Read from the public repositories on ${verifiedOn}: both products are open sourc
 - [Scale](${site}/docs/saf/agentic-transformation/scale/): the fourth stage: scope after scope, each from where its situation enters the path, while the organization develops itself from its runs; support while it runs
 - [The lifecycle of an agentic organization](${site}/docs/saf/agentic-organization-lifecycle/): build, integrate and run, at each scope, with the organization manager, a page each
 - [Build an agentic organization](${site}/docs/saf/agentic-organization-lifecycle/build/): generate, validate, test, package and publish an organization with the organization manager
-- [Integrate an agentic organization](${site}/docs/saf/agentic-organization-lifecycle/integrate/): register the context tools of its workspace, rate its intelligence models, test
-- [Run an agentic organization](${site}/docs/saf/agentic-organization-lifecycle/run/): run its workflows, observe them, and feed what the runs show back into its build
+- [Integrate an agentic organization](${site}/docs/saf/agentic-organization-lifecycle/integrate/): bind your context tools to its steps, rate its intelligence models, test
+- [Run an agentic organization](${site}/docs/saf/agentic-organization-lifecycle/run/): create its workspace, run its workflows, observe them, and feed what the runs show back into its build
 - [Running workflows](${site}${safLinks.usage}): run the workflows of an organization, whatever situation it started from: a need, the steps, the checks, the decision, the memory; getting help
 - [SAF documentation](${site}${safLinks.docs}): the agentic transformation, the lifecycle of an organization (build, integrate, run) and the products
 - [${harness.technicalName}](${harness.repository}): source code and specification of the harness

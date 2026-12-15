@@ -64,4 +64,4 @@ A new workflow instance of the same workflow opens only after the previous one r
 
 ## Logs
 
-Each orchestrator or worker session owns one append-only file, `<workspace>/logs/<sessionId>.log.jsonl`. Its first entry is the `start-session` registration; each later function call of that orchestrator or worker session appends one entry, and `end-session`, when the host lets the adapter observe the end, appends the last one. A workflow instance owns no file: its history is the ordered union of the entries carrying its id across the logs. Logs are local to your machine; agents never write them.
+Each orchestrator or worker session owns one append-only file, `<workspace>/logs/<sessionId>.log.jsonl`. Its first entry is the `start-session` registration; each later function call of that orchestrator or worker session appends one entry, and `end-session`, when the host lets the adapter observe the end, appends the last one. A workflow instance owns no file: its history is the ordered union of the entries carrying its id across the logs. Logs are shared in full with your whole team; agents never write them.

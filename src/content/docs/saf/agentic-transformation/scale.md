@@ -18,7 +18,7 @@ The fourth stage of [the agentic transformation](README.md): other teams, functi
 
 ## Scope after scope
 
-What the runs show goes back to the build: your organization develops itself, in your team's workspace, and every member updates to your team's own plugin. A ready-made organization you installed is a seed: it becomes your teams' own the same way. [How it develops itself](../agentic-organization-lifecycle/run/README.md#2-feedback).
+What the runs show goes back to the build: your organization develops itself, in your team's workspace, and every member updates to your team's own plugin. A ready-made organization you installed is a seed: it becomes your teams' own the same way. [How it develops itself](../agentic-organization-lifecycle/run/README.md#3-feedback).
 
 ## While it runs
 

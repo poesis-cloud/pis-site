@@ -25,8 +25,8 @@
     "src/data/catalog-card.ts": "151b39fb60daeb408e9de0692df11436bdad2f31b1b13d443767c3fe75e54cbb",
     "src/data/catalog-query.ts": "dfc667c44b12af9a24da9a36a990b3a83457f9a810173d9baf0242f7e4c3c38a",
     "src/data/catalog.ts": "8130b32af9d4ad8c1c057034d9bfc7eb858d691c739fc91bdedbcf51c38562a9",
-    "src/data/catalog/poesis-platform.json": "66f480e6e915c1794b672f49eb1e1114375064442507647aa639d89b09b360e4",
-    "src/data/catalog/poesis-usage.json": "b4f652833289c4d0f0c16cbb8ec733abc7b18413aeb1b5c29470a702b82770fd",
+    "src/data/catalog/poesis-platform.json": "634c103e72e47c0ef018427b336f501a0ec62251648f6ce7b116ad8b60e331e2",
+    "src/data/catalog/poesis-usage.json": "0e0fd7b895bcdfa67306ef6a449892c5b1511ab49ca12838aa6af9b0b76028be",
     "src/data/catalog/schemas/poesis-platform.schema.json": "35db805c563c0fe33f0cba25cc9aa2e8f2075b583e450f5ea1f77e446ede7826",
     "src/data/catalog/schemas/poesis-usage.schema.json": "4e4f843f212159ce84cb054274f3591cfb0781ecb80cf51933d14bcac544b07e",
     "src/data/domains.ts": "6875f572ffd22a88ac6e252eb29d942c70d3b44ff0ee45f58df387b784b9e6c9",
@@ -104,6 +104,14 @@
       "why": "A research note added, V2R — Vision, Relations, Regulation: the organizational model of the autonomous enterprise (Clément Cazaud, 5 December 2026: an article on an organizational model of the autonomous enterprise, named V2R for Vision, Relations, Regulation): the three directions people hold when the enterprise operates itself, how they articulate, how an organization reaches them from its current one, with Poesis as the example, and how the stack and the transformation services lead there.",
       "files": [
         "src/content/insights/v2r-vision-relations-regulation.md"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "why": "The decisions of SAF of 15 December 2026 (poesis#64, R3, R9, R14, R15), handed to the site by the SAF Roadmap session at Clément Cazaud's « Oui, les deux »: Integrate binds the team's context tools to steps in its tool registry and rates its models in its model registry; Run creates, joins and manages the workspace, Git repositories whose consistency the harness ensures; the organization's one plugin. The texts that said Integrate registers the context tools that make up the workspace, or that Package makes one plugin per AI assistant, say so.",
+      "files": [
+        "src/data/catalog/poesis-platform.json",
+        "src/data/catalog/poesis-usage.json"
       ]
     }
   ],

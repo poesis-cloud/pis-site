@@ -62,9 +62,11 @@ export const whatIsSaf: FaqItem = {
     // Rewritten on 30 November 2026 (Clément Cazaud): the SAF Agentic Workspace is no longer a Git repository but the
     // context tools of the organization, which its agents read and write into and the harness checks (saf#19). The
     // other tools than files under Git, the target of that work item, are said as done since 4 December 2026 (Clément
-    // Cazaud, asked whether the statuses left should read as done: "yes, everywhere").
+    // Cazaud, asked whether the statuses left should read as done: "yes, everywhere"). Rewritten again on 15 December
+    // 2026, after the decisions of SAF of that day (poesis#64, R3, R14, R15): the workspace is Git repositories, the
+    // context tools are outside it, and an agent calls only the tools the team binds to its step.
     `SAF, the ${safFullName}, is an open source agentic framework. The SAF Agentic Organization declares an organization's agents, skills, instructions, workflows, artifact schemas and templates, and its access control list; the SAF Agentic Harness resolves, checks and records each step of their execution, deterministically. Both install as plugins in your AI assistant: ${aiAssistants}.`,
-    'Its agents work in the SAF Agentic Workspace: the context tools your people already use, each holding its artifacts. They read those tools and write into them, and the harness checks each write against the access control list and validates each artifact against its schema, whether it lives in files under Git, in a tracker, a code host or a wiki.',
+    'Its agents work in the SAF Agentic Workspace: Git repositories that hold the organization, its artifacts and the code your agents deliver, whose consistency the harness ensures. The harness checks each write into it against the access control list and validates each artifact against its schema. At each step, an agent also uses the tools your team binds to it, your tracker, your code host or your wiki, and the harness refuses any other.',
   ],
 };
 
@@ -79,8 +81,8 @@ export const versusFrameworks: FaqItem = {
 export const existingTools: FaqItem = {
   question: 'Can I use SAF with my existing AI tools?',
   answer: [
-    `SAF plugs into the AI assistant your organization uses, through one adapter per assistant: ${copilotHost.name}, through the ${hosts}, ${claudeCodeHost.name}, and the other AI assistants.`,
-    'Its core knows no host and no model: your organization declares its model profiles, and the harness resolves one for each step among the models your assistant offers.',
+    `SAF plugs into the AI assistant your organization uses, through the Host Adapter, one product for every assistant: ${copilotHost.name}, through the ${hosts}, ${claudeCodeHost.name}, and the other AI assistants.`,
+    'Its core knows no host and no model: your team rates its own models, and the harness resolves one for each step among the models your assistant offers.',
   ],
 };
 

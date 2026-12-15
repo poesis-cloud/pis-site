@@ -7,11 +7,11 @@ nav_order: 5
 
 AI adoption is easy; scaling it responsibly is hard. More agents do not make better operations: isolated agents and disconnected tools add complexity, risk and cost. What scales is an organization the agents work in, under controls that do not depend on their reasoning.
 
-The **Systemic Agentic Framework (SAF)** puts teams and AI on rails to objectives. It is a framework for building self-evolving agentic organizations: a deterministic **harness** orchestrates workflows, resolves steps, models, skills and instructions, and authorizes what each agent may write, while an **organization** defines the roles, workflows and artifacts that do the work. Everything runs locally in your AI assistant — GitHub Copilot (the CLI, the app or VS Code with Session Target: Copilot), Claude Code or another — and produces schema-validated artifacts in a Git repository you own. Workflows end at human gates: agents draft, challenge and rewrite; the decision stays with you.
+The **Systemic Agentic Framework (SAF)** puts teams and AI on rails to objectives. It is a framework for building self-evolving agentic organizations: a deterministic **harness** orchestrates workflows, resolves steps, models, skills and instructions, and authorizes what each agent may write, while an **organization** defines the roles, workflows and artifacts that do the work. Everything runs locally in your AI assistant — GitHub Copilot (the CLI, the app or VS Code with Session Target: Copilot), Claude Code or another — and produces schema-validated artifacts in Git repositories you own. Workflows end at human gates: agents draft, challenge and rewrite; the decision stays with you.
 
 SAF ships with a ready-made **SAFe-shaped organization**, which is one organization among others you can build on the harness.
 
-The [SAF Agentic Harness](agentic-harness/README.md) and the [SAF Agentic Organization](safe-agentic-organization/README.md) are two plugins of your AI assistant, GitHub Copilot, Claude Code or another, on the preview channel of the Poesis marketplace, `poesis-saf-preview`; in GitHub Copilot, a one-line installer also installs them. The organization's plugin carries the [SAF Agentic Organization Manager](agentic-organization-manager/README.md), which builds, integrates and runs the organization.
+The [SAF Agentic Harness](agentic-harness/README.md) and the [SAF Agentic Organization](safe-agentic-organization/README.md) are two plugins of your AI assistant, GitHub Copilot, Claude Code or another, on the preview channel of the Poesis marketplace, `poesis-saf-preview`, from which each member installs them. The organization's plugin carries the [SAF Agentic Organization Manager](agentic-organization-manager/README.md), which builds, integrates and runs the organization.
 
 SAF complements **[OIP](../oip/README.md)** and is designed to integrate with **[SIE](../sie/README.md)**: its artifact templates can be sourced as GSM Archetypes.
 
@@ -20,9 +20,9 @@ SAF complements **[OIP](../oip/README.md)** and is designed to integrate with **
 Four properties make it work:
 
 1. **Local-first** — the agent loop runs on your machine, in your agent host, against a real Git working tree. Work state stays in your files; only what you push leaves through your Git host. (Model calls go to your agent host's model provider.)
-2. **Governed** — four layer orchestrators, SAFe role authors and an expert bench that challenges every main artifact, with a human gate at the end of every workflow. The harness resolves every step, authorizes and validates every write, and only accepts a step that delivered its artifact.
+2. **Governed** — four layer orchestrators, SAFe role authors and an expert bench that challenges every main artifact, with a human gate at the end of every workflow. The harness resolves every step, authorizes and validates every write, refuses every tool your team has not bound to the step, and only accepts a step that delivered its artifact.
 3. **Sovereign** — work state lives in your own files and Git history, not in a vendor's cloud. Nothing is trapped in an unmanaged chat.
-4. **Portable** — the harness is methodology- and host-agnostic: plain files, a fixed set of twelve functions, and host specifics isolated in thin adapters, one per host. The same workflows run on every host.
+4. **Portable** — the harness is methodology- and host-agnostic: plain files, a fixed set of twelve functions, and host specifics isolated in the Host Adapter, a folder per host over a shared base. The same workflows run on every host.
 
 You talk to the orchestrator of the layer your concern belongs to. A concern of another layer's grain is a handoff: the orchestrator tells you which orchestrator to invoke.
 
@@ -38,7 +38,7 @@ flowchart LR
       BENCH["Authors and experts<br/>one worker per step"]
       H["Agentic Harness<br/>resolves, checks, records"]
     end
-    WS["Workspace<br/>your Git repository"]
+    WS["Workspace<br/>your Git repositories"]
     GH["Your Git host"]
     U -->|"concern, assent, gate decision"| VMO
     U --> STE
@@ -64,7 +64,7 @@ flowchart LR
 
 ## Get started
 
-- **[Quickstart](agentic-transformation/pilot.md#install-it)** — install the ready-made organization, initialise a workspace, run a first workflow: the pilot of situation A.
+- **[Quickstart](agentic-transformation/pilot.md#install-it)** — install the ready-made organization, create its workspace, run a first workflow: the pilot of situation A.
 - **[Agentic transformation](agentic-transformation/README.md)** — the three stages of a transformation, design, pilot and scale, entered where its situation starts it: a ready-made organization to adopt, or one to generate from what is written down or from how your people work.
 - **[Running workflows](usage.md)** — how a run executes: a first workflow, continuing it, recovering an interrupted workflow instance.
 - **[The lifecycle of an agentic organization](agentic-organization-lifecycle/build/README.md)** — build, integrate and run it with the organization manager, at each scope of its transformation: its pilot, then each scope of its scaling.
@@ -77,5 +77,6 @@ flowchart LR
   - [Features](agentic-harness/features.md): what it does, feature by feature
 - **[SAF Agentic Organization Manager](agentic-organization-manager/README.md)**: the tool that builds, integrates and runs an organization.
   - [Features](agentic-organization-manager/features.md): step by step
+- **[SAF Host Adapter](agentic-harness/README.md#the-host-adapter)**: one product that adapts SAF to every host, each AI assistant an organization runs in.
 
 **Next: [Quickstart →](agentic-transformation/pilot.md#install-it)**

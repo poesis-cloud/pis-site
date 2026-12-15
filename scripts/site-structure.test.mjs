@@ -24,7 +24,7 @@ import { insightsTrail } from '../src/data/insights.ts';
 import { currentPath, forwardedPrefixes, milestonesPath } from '../src/data/addresses.ts';
 import { showsTargetAsDone } from '../src/data/target.ts';
 import { actorHref, painHref, poesisUsage, useCases, useCasesForSolution, usageValues, valueHasPage, valueHref } from '../src/data/usage.ts';
-import { safFullName, aiAssistants, prerequisites, cliVersionNote, claudeCodeFirstRunCommand, claudeCodeInstallCommands, claudeCodePreviewSettings, firstRunCommand, harness, installCommands, installOneLiner, knownLimits, latestPreRelease, marketplace, maturity, maturityLabel, orchestrators, organization, organizationCatalog, preReleases, safLinks, safProducts, claudeCodeHost, copilotHost, supportedHosts, verifiedOn } from '../src/data/saf.ts';
+import { safFullName, aiAssistants, prerequisites, cliVersionNote, claudeCodeFirstRunCommand, claudeCodeInstallCommands, claudeCodePreviewSettings, firstRunCommand, harness, installCommands, knownLimits, latestPreRelease, marketplace, maturity, maturityLabel, orchestrators, organization, organizationCatalog, preReleases, safLinks, safProducts, claudeCodeHost, copilotHost, supportedHosts, verifiedOn } from '../src/data/saf.ts';
 import { agentName, artifactOf, domainOpening, followOf, harnessCommands, harnessStatus, layers, linesOf, loopSteps, nextOf, openingProfile, orchestratorOf, profiles, roleName, scenes, shownOf, transitionSteps, workflowName } from '../src/data/agent-sessions.ts';
 import { commands as solutionCommands } from '../src/data/solution.ts';
 import { feedbackHtml, panelHtml, sidebarHtml, stepsHtml } from '../src/scripts/agent-transcript.ts';
@@ -142,8 +142,9 @@ test('Knowledge content and catalog data are byte-identical to the published bas
   // selects a model, by capability, the cheaper only between equals (Clément Cazaud, on the answer about AI costs); that
   // evening, the texts of the catalog, six insights and the comparisons said as done ("act as if it were done", then
   // "yes, everywhere"); on 5 December, a note added, V2R, the organizational model of the autonomous enterprise
-  // (Clément Cazaud: an article on that model, named V2R for Vision, Relations, Regulation).
-  assert.deepEqual(manifest.revisions.map((revision) => revision.date), ['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-04', '2026-12-04', '2026-12-05']);
+  // (Clément Cazaud: an article on that model, named V2R for Vision, Relations, Regulation); on 15 December, the lifecycle of
+  // SAF as decided that day (poesis#64: the two registries of Integrate, the workspace in Run, the one plugin).
+  assert.deepEqual(manifest.revisions.map((revision) => revision.date), ['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-04', '2026-12-04', '2026-12-05', '2026-12-15']);
   for (const revision of manifest.revisions) assert.deepEqual(revision.files.filter((path) => !(path in manifest.files)), [], revision.date);
   for (const revision of manifest.revisions) for (const path of revision.removed ?? []) {
     assert.ok(!(path in manifest.files), path);
@@ -297,7 +298,7 @@ test('FAQ covers the questions buyers and developers ask, and structured data re
   for (const step of methodSteps) for (const key of ['summary', 'what', 'who', 'saf', 'result', 'decision', 'phase']) assert.ok(step[key].trim(), `${step.title}: ${key}`);
   // What carries each step in SAF: no command for the design, the commands of the organization manager for the others, as
   // the documentation of the lifecycle names them.
-  assert.deepEqual(methodSteps.map((step) => step.phase), ['No command: the work of people', 'saf build: generate, validate, test, package, publish', 'saf integrate: contextualize, cognify, test', 'saf run: observe, feedback']);
+  assert.deepEqual(methodSteps.map((step) => step.phase), ['No command: the work of people', 'saf build: generate, validate, test, package, publish', 'saf integrate: contextualize, cognify, test', 'saf run: workspace, observe, feedback']);
   // Each step says what the roadmap defines as done, and nothing of the alpha (Clément Cazaud, 4 December 2026: "act as
   // if it were done", then "yes, everywhere").
   for (const step of methodSteps) assert.doesNotMatch(`${step.phase} ${step.saf}`, /\byet\b|alpha|as the roadmap of SAF defines/i, step.title);
@@ -958,7 +959,7 @@ builtTest('the home page states the offer with its category, opens on getting st
   const products = elements(runtimeFrame, (node) => hasClass(node, 'lv__product'));
   assert.deepEqual(products.map((node) => clean(text(node))), ['Agentic Organization', 'Agentic Harness', 'Agentic Workspace']);
   for (const heading of products) assert.equal(heading.tagName, 'h3');
-  assert.deepEqual(elements(runtimeFrame, (node) => hasClass(node, 'lv__label')).map((node) => clean(text(node))), ['Constituents', 'Commands', 'Your context tools']);
+  assert.deepEqual(elements(runtimeFrame, (node) => hasClass(node, 'lv__label')).map((node) => clean(text(node))), ['Constituents', 'Commands', 'Your Git repositories']);
   // What the visitor sees: no manager, no word on the adapter nor on what passes along a line (the same day: "enlève les
   // labels adapter et artifact i/o"). The adapter keeps its name for a screen reader.
   const visible = (node) => (node.nodeName === '#text' ? node.value : hasClass(node, 'sr-only') ? '' : (node.childNodes ?? []).map(visible).join(''));
@@ -993,15 +994,16 @@ builtTest('the home page states the offer with its category, opens on getting st
     for (const taken of (attr(item, 'data-takes') ?? '').split('|').filter(Boolean)) assert.ok(homeOrder.includes(taken), taken);
   }
   assert.equal(elements(solution, (node) => hasAttr(node, 'data-delivery-status') || node.tagName === 'a' && !hasClass(node, 'btn')).length, 0);
-  // Your context tools, behind the adapter (the visitor's own, as the window is "Your AI Assistant"; 2 December 2026),
-  // three since 3 December 2026, the reference framework "Ref framework" since 6 December 2026; each with its newest
-  // artifact, by its own name, its address a real URI (2 December 2026: "a real URI, technically conformant to the
-  // standards"), an issue's shortened (3 December 2026: "you can shorten it").
+  // The workspace, behind the adapter (the visitor's own, as the window is "Your AI Assistant"; 2 December 2026), three
+  // parts since 3 December 2026, the reference framework "Ref framework" since 6 December 2026, your Git repositories
+  // since 15 December 2026 (poesis#64, R14: the context tools, the backlog in your tracker among them until then, are
+  // outside it); each with its newest artifact, by its own name, its address a real URI (2 December 2026: "a real URI,
+  // technically conformant to the standards").
   const toolItems = elements(runtimeFrame, (node) => hasAttr(node, 'data-tool'));
-  assert.deepEqual(toolItems.map((node) => attr(node, 'data-tool')), ['backlog', 'reference-framework', 'code']);
-  assert.deepEqual(toolItems.map((node) => clean(visible(elements(node, (child) => hasClass(child, 'lv__tool-name'))[0]))), ['Backlog', 'Ref framework', 'Code']);
-  assert.deepEqual(toolItems.map((node) => elements(node, (child) => hasClass(child, 'lv__artifact')).map((child) => clean(text(child)))), [['PAY-142'], ['api-rules.md'], ['save-cart.ts']]);
-  const schemes = { backlog: 'https://acme.atlassian.net/PAY-', 'reference-framework': 'file:///', code: 'file:///' };
+  assert.deepEqual(toolItems.map((node) => attr(node, 'data-tool')), ['stories', 'reference-framework', 'code']);
+  assert.deepEqual(toolItems.map((node) => clean(visible(elements(node, (child) => hasClass(child, 'lv__tool-name'))[0]))), ['Stories', 'Ref framework', 'Code']);
+  assert.deepEqual(toolItems.map((node) => elements(node, (child) => hasClass(child, 'lv__artifact')).map((child) => clean(text(child)))), [['save-cart.md'], ['api-rules.md'], ['save-cart.ts']]);
+  const schemes = { stories: 'file:///', 'reference-framework': 'file:///', code: 'file:///' };
   for (const item of toolItems) {
     for (const artifact of elements(item, (child) => hasClass(child, 'lv__artifact'))) assert.ok(attr(artifact, 'data-uri').startsWith(schemes[attr(item, 'data-tool')]), attr(artifact, 'data-uri'));
   }
@@ -1549,7 +1551,7 @@ builtTest('the home page states the offer with its category, opens on getting st
   assert.ok(read('../src/scripts/outcome-deck.ts').includes("for (const hand of hands) hand.setAttribute('role', 'tablist')"));
   assert.ok(!existsSync(here('../src/scripts/tabset.ts')));
   // A command where one makes the item concrete: the install line of the ready-made organization, the sign-off of a commit.
-  assert.deepEqual(elements(app, (node) => hasClass(node, 'community__code')).map((node) => clean(text(node))), [installOneLiner, 'git commit -s']);
+  assert.deepEqual(elements(app, (node) => hasClass(node, 'community__code')).map((node) => clean(text(node))), [clean(installCommands.join('\n')), 'git commit -s']);
   // Help to get started is asked in the open, in a new discussion of the Q&A, not through the contact form (Clément
   // Cazaud, 29 November 2026), and measured as a visit to GitHub.
   const help = elements(oss, (node) => attr(node, 'href') === `${safLinks.discussions}/new?category=q-a`)[0];
@@ -1601,9 +1603,10 @@ builtTest('the home page states the offer with its category, opens on getting st
   const faqStyles = read('../src/styles/site.css');
   assert.match(faqStyles, /\n\.faq \{\n  max-width: 50rem;/);
   assert.match(faqStyles, /\n  \.faq--wide \{\n    grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
-  // The words: no former positioning, no Git, no defensive absence, nothing no check can back.
+  // The words: no former positioning, no defensive absence, nothing no check can back. Git is named again since the
+  // workspace is Git repositories (poesis#64, R14, 15 December 2026): the drawing's workspace, "Your Git repositories".
   const copy = clean(text(main));
-  for (const phrase of ['Organizational Intelligence Platform', 'OIP', 'Partnership', 'SaaS', 'No case is published', 'hosts nothing', 'For developers', 'For Developers', 'For organizations', 'For enterprises', 'For Enterprises', 'your Git', 'checks every write']) assert.ok(!copy.includes(phrase), phrase);
+  for (const phrase of ['Organizational Intelligence Platform', 'OIP', 'Partnership', 'SaaS', 'No case is published', 'hosts nothing', 'For developers', 'For Developers', 'For organizations', 'For enterprises', 'For Enterprises', 'checks every write']) assert.ok(!copy.includes(phrase), phrase);
   // Durations are said once, as an estimate of the time to build each path (Clément Cazaud, 26 November 2026), and nowhere else.
   // The words, not the code: what style and script elements hold is not read. The indicators of the grounding are counts
   // of what the repositories hold (Clément Cazaud, 1 December 2026: "give indicators, see at the repos"), backed by a
@@ -2572,8 +2575,10 @@ builtTest('each stage of the path is a page of the SAF documentation, leading to
   for (const href of ['#build-it', '#install-it']) assert.ok(pilotLinks.includes(href), href);
   assert.ok(clean(text(pilot)).includes('It is also the quickstart of SAF'));
   const blocks = elements(pilot, (node) => node.tagName === 'pre').map((node) => text(node).trim());
-  assert.deepEqual(blocks.filter((_, index) => index !== 2), [installCommands.join('\n'), installOneLiner, claudeCodeInstallCommands.join('\n'), `${firstRunCommand}\n${claudeCodeFirstRunCommand}`]);
-  assert.deepEqual(JSON.parse(blocks[2]), claudeCodePreviewSettings);
+  // The one-line installer retired on 15 December 2026 (poesis#64, Q12): each member installs from the marketplace.
+  assert.deepEqual(blocks.filter((_, index) => index !== 1), [installCommands.join('\n'), claudeCodeInstallCommands.join('\n'), `${firstRunCommand}\n${claudeCodeFirstRunCommand}`]);
+  assert.deepEqual(JSON.parse(blocks[1]), claudeCodePreviewSettings);
+  assert.doesNotMatch(clean(text(pilot)), /install\.sh|install\.ps1|one-line installer|`init`|initialise/);
   assert.equal(elements(pilot, (node) => attr(node, 'href') === safLinks.limitations).length, 1);
   assert.deepEqual(elements(pilot, (node) => node.tagName === 'a' && /^\/(pilot|contact|services|agentic-transformation)\//.test(attr(node, 'href') ?? '')).map((node) => attr(node, 'href')), ['/agentic-transformation/pilot/', '/agentic-transformation/discovery/', '/agentic-transformation/pilot/#faq', '/agentic-transformation/pilot/#contact']);
   // The scale: each next scope from where its situation enters the path; then, while it runs, the community and Support.
@@ -2599,7 +2604,7 @@ builtTest('each stage of the path is a page of the SAF documentation, leading to
   // Each phase holds its commands, one page each (Clément Cazaud, 1 December 2026: "one
   // command, one page, a sub-page of its phase; with all the parameters; what would serve the user"): what one can do
   // with it, its options, what one gets.
-  const commands = { build: ['generate', 'validate', 'test', 'package', 'publish'], integrate: ['contextualize', 'cognify', 'test'], run: ['observe', 'feedback'] };
+  const commands = { build: ['generate', 'validate', 'test', 'package', 'publish'], integrate: ['contextualize', 'cognify', 'test'], run: ['workspace', 'observe', 'feedback'] };
   for (const [phase, names] of Object.entries(commands)) {
     const phaseLinks = elements(first(mainOf(built(`/docs/saf/agentic-organization-lifecycle/${phase}/`)), 'article'), (node) => node.tagName === 'a').map((node) => attr(node, 'href'));
     for (const name of names) {
@@ -2619,11 +2624,12 @@ builtTest('each stage of the path is a page of the SAF documentation, leading to
   // 2 December 2026).
   assert.deepEqual(elements(first(buildPage, 'article'), (node) => node.tagName === 'h2').map((node) => clean(text(node))).slice(0, 6), ['What an organization is made of', '1. Generate', '2. Validate', '3. Test', '4. Package', '5. Publish']);
   assert.deepEqual(elements(first(mainOf(built('/docs/saf/agentic-organization-lifecycle/integrate/')), 'article'), (node) => node.tagName === 'h2').map((node) => clean(text(node))).slice(0, 3), ['1. Contextualize', '2. Cognify', '3. Test']);
-  // Run is the management of the organization, observe and feedback; running its workflows is its use, a page at the
+  // Run is the management of the organization, workspace (since 15 December 2026, poesis#64 R9), observe and feedback;
+  // running its workflows is its use, a page at the
   // root of the documentation, where it was until 2 December 2026 (Clément Cazaud, 3 December 2026: "take out running a
   // workflow from run; it is usage, not organization management; back where it was").
   const runMain = mainOf(built('/docs/saf/agentic-organization-lifecycle/run/'));
-  assert.deepEqual(elements(first(runMain, 'article'), (node) => node.tagName === 'h2').map((node) => clean(text(node))).slice(0, 2), ['1. Observe', '2. Feedback']);
+  assert.deepEqual(elements(first(runMain, 'article'), (node) => node.tagName === 'h2').map((node) => clean(text(node))).slice(0, 3), ['1. Workspace', '2. Observe', '3. Feedback']);
   assert.equal(elements(docsGroup(runMain, '/docs/saf/agentic-organization-lifecycle/run/'), (node) => node.tagName === 'a' && attr(node, 'href') === safLinks.usage).length, 0);
   assert.equal(safLinks.usage, '/docs/saf/usage/');
   assert.ok(elements(first(runMain, 'article'), (node) => attr(node, 'href') === safLinks.usage).length);
@@ -3161,7 +3167,7 @@ builtTest('every page says the same thing about the human gate: the end of each 
 
 builtTest('llms.txt is generated from the SAF facts the pages use', () => {
   const llms = read('../dist/llms.txt');
-  for (const fact of [verifiedOn, preReleases.harness.version, preReleases.organization.version, latestPreRelease.publishedOn, copilotHost.name, claudeCodeHost.name, aiAssistants, harness.repository, organization.repository, installOneLiner, ...serviceOrder.map((key) => services[key].name), 'a discovery, a design, as the situation needs, a pilot on one scope, then scale', 'build, integrate, run', 'Build agentic organizations', 'Running workflows', safLinks.usage, 'https://poesis.cloud/agentic-transformation/', 'https://poesis.cloud/agentic-transformation/pilot/', 'https://poesis.cloud/docs/saf/agentic-transformation/', ...stageRoutes.map((route) => `https://poesis.cloud${route}`), 'https://poesis.cloud/insights/', 'https://poesis.cloud/insights/thesis/']) assert.ok(llms.includes(fact), fact);
+  for (const fact of [verifiedOn, preReleases.harness.version, preReleases.organization.version, latestPreRelease.publishedOn, copilotHost.name, claudeCodeHost.name, aiAssistants, harness.repository, organization.repository, ...installCommands, ...serviceOrder.map((key) => services[key].name), 'a discovery, a design, as the situation needs, a pilot on one scope, then scale', 'build, integrate, run', 'Build agentic organizations', 'Running workflows', safLinks.usage, 'https://poesis.cloud/agentic-transformation/', 'https://poesis.cloud/agentic-transformation/pilot/', 'https://poesis.cloud/docs/saf/agentic-transformation/', ...stageRoutes.map((route) => `https://poesis.cloud${route}`), 'https://poesis.cloud/insights/', 'https://poesis.cloud/insights/thesis/']) assert.ok(llms.includes(fact), fact);
   assert.ok(!llms.includes('https://poesis.cloud/run/'));
   // The status is said as done (Clément Cazaud, 4 December 2026: "yes, everywhere"): no maturity, no assistant to come.
   assert.doesNotMatch(llms, /alpha preview|pre-releases|are planned|will follow/i);

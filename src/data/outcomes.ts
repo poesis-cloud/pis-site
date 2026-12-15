@@ -42,7 +42,8 @@
  *   claude-fable-5;
  * - a Markdown artifact's schema checks its front matter, not its body; a human gate ends each workflow that drafts
  *   work (the challenge loops), where the orchestrator stops and waits; logs stay on the machine that ran each session;
- * - the workspace is named, not Git (Clément Cazaud, 30 November 2026: a workspace is a group of context tools);
+ * - the workspace is named, not Git (Clément Cazaud, 30 November 2026: a workspace is a group of context tools; Git
+ *   repositories again since 7 December 2026, poesis#64 R14);
  * - the harness does not orchestrate (its README): the orchestrator proposes the workflow and starts on your assent;
  *   outside a workflow the harness lets everything through, and inside one it governs the edits of artifacts, so
  *   Security says "inside a workflow"; the Enterprise Architect may update the Lean Business Case it challenges, so the
@@ -114,7 +115,7 @@ export const outcomeSuits: OutcomeSuit[] = [
       { name: 'Drafting', without: 'Each person prompts in their own way, from their own notes, with uneven results.', with: 'You state the need in your own words; the orchestrator proposes the workflow and, on your assent, an owner agent drafts from its template and the work already decided.' },
       { name: 'Reviewing', without: 'Experts see the work at the end, when changing it is expensive, and each review takes their time.', with: 'Expert agents challenge each main artifact first: a person starts from their verdicts and the findings the owner rejected or deferred, not from a blank review.' },
       { name: 'Handing over', without: 'Each AI session starts from scratch: context is pasted from chat to chat, and lost when its holder moves on.', with: 'Each new workflow, whoever runs it, starts from the artifacts and decisions already in your workspace: nobody pastes context.' },
-      { name: 'Your tools', without: 'The AI’s output is copied by hand into your tools, or written there unchecked.', with: 'Agents write straight into the tools your team works in, each write checked before it is made: nothing is copied.' },
+      { name: 'Your tools', without: 'The AI’s output is copied by hand into your tools, or written there unchecked.', with: 'Agents write straight into the tools your team binds to their steps, and record what they did there in an artifact the harness checks: nothing is copied.' },
       { name: 'Your method', without: 'Turning your way of working into AI workflows is a project of its own, prompt by prompt.', with: 'An organization is drafted from your method’s documentation, or started from a ready-made one: SAFe, AI-Native SAFe or BMAD.' },
       { name: 'Improvement', without: 'What slows the work is noticed, then forgotten.', with: 'What made a run hard is recorded and becomes a change of the organization, tested, approved by people and published to the whole team.' },
     ],
@@ -151,7 +152,7 @@ export const outcomeSuits: OutcomeSuit[] = [
       { name: 'Access control', without: 'Every agent can rewrite any file its user can, whatever its task.', with: 'The access control list grants each role the artifact kinds it may create or update; inside a workflow, the harness refuses an edit outside them before it is made.' },
       { name: 'Separation of duties', without: 'Nothing separates who drafts, who checks and who approves: one chat does all three.', with: 'The owner agent drafts, expert agents challenge, a person decides, and the harness holds each agent to its role: a Security Expert can write only challenge packets.' },
       { name: 'Enforcement', without: 'The rules are written in prompts, which a model can ignore or be talked out of.', with: 'The harness applies access rights, schemas and step conditions outside the model, to the agent’s identity as the AI assistant reports it, and logs each refused write with its cause.' },
-      { name: 'Least privilege', without: 'An agent keeps every tool and right it was ever given.', with: 'At each step, an agent gets only the workspace tools that step needs, and the rights no workflow uses are reported.' },
+      { name: 'Least privilege', without: 'An agent keeps every tool and right it was ever given.', with: 'At each step, an agent calls only its own tools, the commands of SAF and the tools your team binds to that step: the harness refuses any other, and the rights no workflow uses are reported.' },
       { name: 'Supply chain', without: 'Prompts and plugins are taken from anywhere, unreviewed.', with: 'Packages are signed with their source and who built them, and third-party agents, skills and instructions are reviewed before the Poesis marketplace lists them.' },
     ],
   },

@@ -5,9 +5,9 @@ nav_order: 4
 
 # Write governance
 
-> This page describes write governance where the workspace is files under Git. The workspace also holds the other context tools you register at [Contextualize](../agentic-organization-lifecycle/integrate/contextualize.md): the agents write into them, and the harness checks each write before it is made.
+> This page describes write governance in a repository of the [workspace](../agentic-organization-lifecycle/run/workspace.md): the repositories of the organization and its artifacts, and the code repositories your team leaves governed. Your context tools are outside it: an agent reaches only those your team's tool registry binds to its step ([Contextualize](../agentic-organization-lifecycle/integrate/contextualize.md)), reads and writes there as it judges, and the harness answers for nothing there.
 
-The workspace is a Git repository, and **workspace state is its committed state**: the checked-out branch (`HEAD`), which the harness calls the workspace branch. Agents write in the working tree; the harness decides what becomes workspace state. Every artifact write happens inside a governed step instance, lands first on that step instance's own **step ref**, and enters workspace state only when the step instance passes and is **promoted**. These are the **step transactions** of the harness.
+Each repository of the workspace is a Git repository, and **workspace state is its committed state**: the checked-out branch (`HEAD`), which the harness calls the workspace branch. Agents write in the working tree; the harness decides what becomes workspace state. Every artifact write happens inside a governed step instance, lands first on that step instance's own **step ref**, and enters workspace state only when the step instance passes and is **promoted**. These are the **step transactions** of the harness.
 
 ---
 
@@ -34,14 +34,15 @@ Before every write, the hook asks `check-step-authorization` for each target pat
 - **Actors** map one or more roles to one framework agent, named by the `name` in its `.agent.md` frontmatter.
 - **Whole-resource.** The resource is the artifact kind, resolved from the path through the workspace layout; paths and properties are not modeled.
 - **No implicit grants.** A write is denied unless a role of the acting agent grants that action on that kind.
-- **Reads are not modeled.** Agents may read anything.
+- **Reads are not modeled.** Agents may read anything in the workspace.
+- **Free paths.** In a code repository the harness governs, the paths your team declares free, `src/**` for example, are written without a schema: their content is not validated, and the rest of this page applies to them. `*` matches within a segment, `**` only ends a free path, and an artifact path prevails over a free one. A code repository your team leaves ungoverned is not checked at all.
 
 A denied tool call never runs, and the adapters also deny a write tool call whose target paths they cannot extract. Every denial is a journaled `denied` outcome whose `failureMessage` names its cause:
 
 | Cause | Why |
 |---|---|
 | missing privilege | no role of the actor grants the action on the kind |
-| unresolvable resource | the path is outside the artifact layout, or not workspace-relative (absolute, drive, UNC, `..`) |
+| unresolvable resource | the path is neither an artifact nor a free path of the layout, or not workspace-relative (absolute, drive, UNC, `..`) |
 | logs path | the logs are harness-authored; no role can grant them |
 | no step in flight | the write comes from an orchestrator session, from a worker session without its own step ref, or after its step instance concluded |
 | unclean baseline | an unclaimed path is modified or untracked in the working tree, compared with `HEAD` |
