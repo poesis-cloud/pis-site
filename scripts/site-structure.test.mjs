@@ -3211,7 +3211,7 @@ builtTest('the sitemap and the noindex directives agree, and archived offers are
   const listed = new Set([...sitemap.matchAll(/<loc>https:\/\/poesis\.cloud([^<]*)<\/loc>/g)].map((match) => match[1]));
   const walk = (directory) => readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = new URL(`${entry.name}${entry.isDirectory() ? '/' : ''}`, directory);
-    return entry.isDirectory() ? (entry.name === 'pagefind' || entry.name.startsWith('oap-') ? [] : walk(path)) : entry.name === 'index.html' ? [path] : [];
+    return entry.isDirectory() ? (entry.name === 'pagefind' ? [] : walk(path)) : entry.name === 'index.html' ? [path] : [];
   });
   const root = here('../dist/');
   const archived = [];
@@ -3234,7 +3234,7 @@ builtTest('the sitemap and the noindex directives agree, and archived offers are
   // The current offer and the corpus stay indexed.
   assert.ok(![...listed].some((route) => route.startsWith('/catalog/')), 'the former views of the catalog only forward');
   for (const route of [...conversionPages, '/knowledge/', '/knowledge/platform/', '/insights/thesis/', '/knowledge/actors/delivery-agent/', '/knowledge/solutions/saf/', '/insights/agentic-safe/', '/knowledge/comparisons/leanix/']) assert.ok(listed.has(route), route);
-  assert.doesNotMatch(sitemap, /404|\/oap-|\/developers\/|architecture-practice-mirrored/);
+  assert.doesNotMatch(sitemap, /404|\/developers\/|architecture-practice-mirrored/);
   for (const route of ['/knowledge/case-studies/', '/knowledge/case-studies/poesis-runs-poesis-on-saf/']) assert.ok(!listed.has(route), route);
   // Nothing in robots.txt hides a page: a crawler must be able to read the noindex directive.
   assert.doesNotMatch(read('../dist/robots.txt'), /Disallow: \/\S/);
