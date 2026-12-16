@@ -4,13 +4,13 @@
     "src/content/insights/agentic-ai-governance-that-executes.md": "d770b86ac7f96763b2e2bac8ab56bc972a08a4bf5f689bd01f8a19dc25dac418",
     "src/content/insights/agentic-safe.md": "26cff2f172e4b5af3a964e4139027f97f4fe1aa5f4c6a07553aa8bb5544fdfd6",
     "src/content/insights/as-probabilistic-as-human-intelligence.md": "e52f642a52c4141b083ec8ed192d3f92a8f29d9576cef66c19c98ca277cbb066",
-    "src/content/insights/continuous-regulatory-compliance.md": "52bc1f0aa65fe95427d2bf0df89dc3f33cc7e158bd18e458b94a1a7712b8d653",
+    "src/content/insights/continuous-regulatory-compliance.md": "21ae9cafb5edbf77c53bdbb92a689e6503174a9673c04e15a31acd4c6f2b9075",
     "src/content/insights/definition-versus-description.md": "10c14d12275d53212f785aaeeb097c2e23ee88af947abaf3494690a019d2c36b",
     "src/content/insights/digital-twin-of-an-organization.md": "aa31e94bb9e8f1e3a85c9948b58fd7e3f1b379479767532ce7d583498db122fa",
-    "src/content/insights/governance-owns-the-concerns.md": "b1ec4de7b96ccad5c184355216f9d1c56e5d4bd62c6d54dcb62ea2f23c494916",
-    "src/content/insights/governed-context-versus-retrieval.md": "d25387452a98cf9198991deab5cb6bb9cb4ae0e3006cead623a8a79600025adc",
+    "src/content/insights/governance-owns-the-concerns.md": "0b4f0c87e938d82ea007b6faa134e695e0663d8e480b6206e9fe68178f7e42f9",
+    "src/content/insights/governed-context-versus-retrieval.md": "8175f5d4d7b9de3240b94e69740e6e3ed3d28015b6ae388928f75cf9bac1a03a",
     "src/content/insights/governed-synthetic-autopoiesis.md": "b73170b30c76d5e3993a2d9971df99909e67634d2db8235d53a11741129c22dc",
-    "src/content/insights/poesis-stack-as-research-system.md": "3ed37883cd1c03477c5a91dc65fda6de2748576ea534c5b80fa1cc0386cfdc2b",
+    "src/content/insights/poesis-stack-as-research-system.md": "0abf5e6d9e5e5130dabd341de2d87cda0893e76b738c38ba084094de1cf704ab",
     "src/content/insights/spec-driven-development-without-spec-drift.md": "bb937f0e89dea0264082705aae9f064fde532b0d0c615946451df9756b762a31",
     "src/content/insights/standardizing-the-think-layer.md": "fd0598b92e213f625778c19b6a5598e296cb860d2e2344345ccda40ea64a81bd",
     "src/content/insights/the-autonomous-enterprise.md": "ece67d3950be0402a46c89c00f3fb810aa320e36e0abfa717e6ff5ae2550c58e",
@@ -19,7 +19,7 @@
     "src/content/insights/the-governed-world-model.md": "a37c0ba67f543ccc0cbcea3c406cc0a526d43fa5da5e0568582030b779e8a84e",
     "src/content/insights/v2r-vision-relations-regulation.md": "837388738bb3d735a9e82e5d97a69e65612a45888dbb3fd005b3893f7f505cb6",
     "src/content/insights/what-is-an-agentic-harness.md": "e422f6d40b24342349c7179962ba39b3ca68f697673447ad98b4a05fccdb800c",
-    "src/content/insights/why-poesis-matters-for-language-models.md": "cc4949d46629c886bdbdd28b41b058622d5f5ba03dda6ae1f6caf5e265173b08",
+    "src/content/insights/why-poesis-matters-for-language-models.md": "4399b11a835e11bf5af73f0754d488d76a7988649c0b50e5d4b9da054d0743e0",
     "src/data/alternatives.ts": "1b3ffd93d5749904d277af360139e4d15fd6bbdb89eabfd16023c8e1c5c7ea0a",
     "src/data/authors.ts": "d3cf1865c4ac1f5f194831e6f2b4ed7e06cbb5316794e02c9e392e1bc2a4af8f",
     "src/data/catalog-card.ts": "151b39fb60daeb408e9de0692df11436bdad2f31b1b13d443767c3fe75e54cbb",
@@ -120,6 +120,17 @@
       "files": [
         "src/data/catalog/poesis-platform.json",
         "src/data/catalog/poesis-usage.json"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "why": "SIS merged into SIE (Clément Cazaud, 15 December 2026: « SIS and SIM merge into SIE »): the five articles that named the SIS Blackboard Manager name the SIE Blackboard Manager, at his « C'est corrigé? Publie. » of 16 December 2026; nothing else in them changes.",
+      "files": [
+        "src/content/insights/continuous-regulatory-compliance.md",
+        "src/content/insights/governance-owns-the-concerns.md",
+        "src/content/insights/governed-context-versus-retrieval.md",
+        "src/content/insights/poesis-stack-as-research-system.md",
+        "src/content/insights/why-poesis-matters-for-language-models.md"
       ]
     }
   ],

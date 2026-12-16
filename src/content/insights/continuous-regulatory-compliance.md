@@ -69,7 +69,7 @@ Framework concepts are organized by the source model's own taxonomy and retain p
 
 This is where framework-specific interpretation belongs. NIS2 entity classification must not be replaced by GDPR controller/processor roles, and neither should be approximated by a generic `regulatedEntity` field.
 
-Sourcing is also the step where language models are most useful and least trustworthy. They are well suited to proposing candidate definitions from regulatory text; they are not suited to deciding what becomes authoritative. The SIS Blackboard Manager accepts such proposals only with a confidence envelope and a provenance envelope attached, for deterministic reduction and governance review to accept or reject — the contribution pattern described in [Better context beats bigger models](/insights/why-poesis-matters-for-language-models/).
+Sourcing is also the step where language models are most useful and least trustworthy. They are well suited to proposing candidate definitions from regulatory text; they are not suited to deciding what becomes authoritative. The SIE Blackboard Manager accepts such proposals only with a confidence envelope and a provenance envelope attached, for deterministic reduction and governance review to accept or reject — the contribution pattern described in [Better context beats bigger models](/insights/why-poesis-matters-for-language-models/).
 
 ### 2. Determine applicability
 
