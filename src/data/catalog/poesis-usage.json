@@ -701,7 +701,7 @@
       ],
       "values": [
         "value:inspectable-acquisition-coverage",
-        "value:sis/code-sourcer/04"
+        "value:sie/code-sourcer/04"
       ],
       "features": [
         "oip/web-application/definitions-truth-sourcing-management"
@@ -738,7 +738,7 @@
       ],
       "values": [
         "value:inspectable-acquisition-coverage",
-        "value:sis/code-sourcer/02"
+        "value:sie/code-sourcer/02"
       ],
       "features": [
         "oip/web-application/definitions-truth-sourcing-management"
@@ -837,7 +837,7 @@
         "value:platform/governed-authority",
         "value:platform/audit-readiness",
         "value:sie/definition-manager/03",
-        "value:sis/blackboard-manager/03"
+        "value:sie/blackboard-manager/03"
       ],
       "features": [
         "sie/definition-manager/definitions-retention"
@@ -1103,7 +1103,7 @@
       "values": [
         "value:proportionate-evidence-preservation",
         "value:platform/audit-readiness",
-        "value:sis/code-sourcer/04",
+        "value:sie/code-sourcer/04",
         "value:sie/definition-manager/03"
       ],
       "features": [
@@ -1211,7 +1211,7 @@
       ],
       "values": [
         "value:qualified-runtime-selection",
-        "value:sis/code-sourcer/04",
+        "value:sie/code-sourcer/04",
         "value:saf/04",
         "value:saf/agentic-organization-manager/02"
       ],
@@ -1752,7 +1752,7 @@
         "value:sie/01",
         "value:sie/04",
         "value:sie/definition-manager/01",
-        "value:sis/blackboard-manager/02"
+        "value:sie/blackboard-manager/02"
       ],
       "capabilities": [
         "oip/governed-it-inventory"
@@ -1774,13 +1774,13 @@
       "values": [
         "value:oip/01",
         "value:oip/02",
-        "value:sis/code-sourcer/01",
-        "value:sis/code-sourcer/02",
-        "value:sis/code-sourcer/03",
+        "value:sie/code-sourcer/01",
+        "value:sie/code-sourcer/02",
+        "value:sie/code-sourcer/03",
         "value:sie/04",
-        "value:sis/blackboard-manager/01",
-        "value:sis/blackboard-manager/02",
-        "value:sis/blackboard-manager/03"
+        "value:sie/blackboard-manager/01",
+        "value:sie/blackboard-manager/02",
+        "value:sie/blackboard-manager/03"
       ],
       "affordances": [
         "truth-sourcing"
@@ -2018,10 +2018,10 @@
       ],
       "values": [
         "value:inspectable-acquisition-coverage",
-        "value:sis/code-sourcer/01"
+        "value:sie/code-sourcer/01"
       ],
       "features": [
-        "sis/code-sourcer/automatic-sourcing-from-code-repos"
+        "sie/code-sourcer/automatic-sourcing-from-code-repos"
       ]
     },
     {
@@ -2073,10 +2073,10 @@
         "it-truth-drift"
       ],
       "values": [
-        "value:sis/blackboard-manager/01"
+        "value:sie/blackboard-manager/01"
       ],
       "features": [
-        "sis/blackboard-manager/ks-contributions-management-api"
+        "sie/blackboard-manager/ks-contributions-management-api"
       ]
     },
     {
@@ -2091,10 +2091,10 @@
         "it-truth-drift"
       ],
       "values": [
-        "value:sis/blackboard-manager/02"
+        "value:sie/blackboard-manager/02"
       ],
       "features": [
-        "sis/blackboard-manager/ks-contributions-lifecycle-enforcement"
+        "sie/blackboard-manager/ks-contributions-lifecycle-enforcement"
       ]
     },
     {
@@ -2109,10 +2109,10 @@
         "it-audit-reconstruction"
       ],
       "values": [
-        "value:sis/blackboard-manager/03"
+        "value:sie/blackboard-manager/03"
       ],
       "features": [
-        "sis/blackboard-manager/ks-contributions-retention"
+        "sie/blackboard-manager/ks-contributions-retention"
       ]
     },
     {
@@ -2376,10 +2376,10 @@
       "values": [
         "value:oip/02",
         "value:inspectable-acquisition-coverage",
-        "value:sis/blackboard-manager/01"
+        "value:sie/blackboard-manager/01"
       ],
       "capabilities": [
-        "sis/automatic-it-truth-sourcing"
+        "sie/automatic-it-truth-sourcing"
       ]
     },
     {
@@ -2506,12 +2506,12 @@
         "manual-decision-handoff"
       ],
       "values": [
-        "value:sis/blackboard-manager/01",
-        "value:sis/blackboard-manager/02",
-        "value:sis/blackboard-manager/03"
+        "value:sie/blackboard-manager/01",
+        "value:sie/blackboard-manager/02",
+        "value:sie/blackboard-manager/03"
       ],
       "capabilities": [
-        "sis/collaborative-definition-sourcing"
+        "sie/collaborative-definition-sourcing"
       ]
     },
     {
@@ -2892,7 +2892,7 @@
       "values": [
         "value:oip/02",
         "value:inspectable-acquisition-coverage",
-        "value:sis/blackboard-manager/02"
+        "value:sie/blackboard-manager/02"
       ],
       "affordances": [
         "truth-sourcing"
@@ -3048,7 +3048,7 @@
         "value:gsm/research-lab/01"
       ],
       "features": [
-        "sim/lm/gsm-sie-grounded-training"
+        "sie/lm/gsm-sie-grounded-training"
       ]
     },
     {
@@ -3066,7 +3066,7 @@
         "value:gsm/research-lab/02"
       ],
       "capabilities": [
-        "sim/governed-context-grounded-models"
+        "sie/governed-context-grounded-models"
       ]
     }
   ],
@@ -3276,25 +3276,25 @@
       "body": "Use the copilot to find relevant definitions and inspect cited evidence, snapshot age and uncertainty alongside each answer."
     },
     {
-      "slug": "value:sis/code-sourcer/01",
+      "slug": "value:sie/code-sourcer/01",
       "originalTitle": "Definitions author themselves.",
       "title": "Reduce manual candidate authoring.",
       "body": "Prepare proposals through staged analysis and optional inference so experts can focus on reconciliation and acceptance."
     },
     {
-      "slug": "value:sis/code-sourcer/02",
+      "slug": "value:sie/code-sourcer/02",
       "originalTitle": "The model reflects what actually runs.",
       "title": "Relate definitions to inspected revisions.",
       "body": "Reconcile definitions against pinned source evidence. Relating them to running systems additionally requires deployed identity, configuration and fresh observations."
     },
     {
-      "slug": "value:sis/code-sourcer/03",
+      "slug": "value:sie/code-sourcer/03",
       "originalTitle": "Every definition is explainable.",
       "title": "Inspect the basis of proposals.",
       "body": "Review provenance and confidence alongside retained tool details, source revisions and competing evidence."
     },
     {
-      "slug": "value:sis/code-sourcer/04",
+      "slug": "value:sie/code-sourcer/04",
       "originalTitle": "Private by design.",
       "title": "Control sourcing data exposure.",
       "body": "Bound the sourcing workflow with explicit policies for tool/model egress, credentials, telemetry and retention, including any data leaving the local process."
@@ -3372,19 +3372,19 @@
       "body": "Trace execution to requested definition IDs. Coherent pinning distinguishes latest, historical and eligible snapshot policies explicitly."
     },
     {
-      "slug": "value:sis/blackboard-manager/01",
+      "slug": "value:sie/blackboard-manager/01",
       "originalTitle": "The whole picture, from every partial view.",
       "title": "Compare contributed partial views.",
       "body": "Bring conflicting candidates into shared panels so reviewers can compare evidence and identify gaps in the collected views."
     },
     {
-      "slug": "value:sis/blackboard-manager/02",
+      "slug": "value:sie/blackboard-manager/02",
       "originalTitle": "Thinking here, deciding there.",
       "title": "Separate exploration from acceptance.",
       "body": "Collect candidates on the board, reconcile them in a client and govern promoted drafts in the Definition Manager through an explicit integration handoff."
     },
     {
-      "slug": "value:sis/blackboard-manager/03",
+      "slug": "value:sie/blackboard-manager/03",
       "originalTitle": "You can always answer “why is this in the model?”",
       "title": "Trace retained proposal evidence.",
       "body": "Revisit captured actors and sources, with reducer decisions and Ascription links extending the trail from proposal to accepted definition."

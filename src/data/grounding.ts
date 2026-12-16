@@ -25,7 +25,11 @@
  * saf-agentic-harness 32,179 and 1,064; sie-definition-operator 6,618 and 215; saf-agentic-organization 4,472 and 108;
  * oip-web-frontend 3,081 and 35; oip-web-backend 1,997 and 52; gsm-ontology 280 and 8; sie-definition-database 73;
  * sie-otel-collector 63; gsm-specifications 27; gsm-research-lab, sie-definition-graph-database and sie-mcp none (prose,
- * data and configuration). With the repositories beside this one, CHECK_WORKSPACE_GROUNDING=1 counts the organization
+ * data and configuration). SIS and SIM merged into SIE on 15 December 2026 (Clément Cazaud: « SIS and SIM merge into
+ * SIE »), their products and repositories with them, counted on 16 December 2026 by the same rules at the head of each
+ * main branch (none had moved since 27 November; sie-lm's is `init`), the rules checked first on five repositories
+ * counted on 4 December, the same figures found: sie-blackboard-manager 2,325 and 58; sie-code-sourcer 1,033 and 39;
+ * sie-blackboard-database 73; sie-lm none (prose). With the repositories beside this one, CHECK_WORKSPACE_GROUNDING=1 counts the organization
  * again (scripts/site-structure.test.mjs).
  */
 import { platformSolutions } from './poesis-platform.ts';
@@ -168,8 +172,9 @@ const solutions = countedSolutions.map((slug) => platformSolutions.find((solutio
 const products = solutions.flatMap((solution) => solution.products);
 /** The repositories of their products, as the map names them. */
 export const repositories = products.flatMap((product) => (product.repos ?? []).map((repo) => repo.label));
-/** Those public on GitHub on 4 December 2026, said open source as the site says it. */
-export const publicRepositories = ['gsm-ontology', 'oip-web-frontend', 'oip-web-backend', 'sie-definition-manager', 'sie-definition-database', 'sie-definition-graph-database', 'sie-definition-operator', 'sie-otel-collector', 'sie-mcp', 'saf-agentic-harness', 'saf-agentic-organization'];
+/** Those public on GitHub on 4 December 2026, said open source as the site says it; and those of SIS and SIM, which
+ * merged into SIE, public on 16 December 2026. */
+export const publicRepositories = ['gsm-ontology', 'oip-web-frontend', 'oip-web-backend', 'sie-definition-manager', 'sie-definition-database', 'sie-definition-graph-database', 'sie-definition-operator', 'sie-otel-collector', 'sie-mcp', 'sie-code-sourcer', 'sie-blackboard-manager', 'sie-blackboard-database', 'sie-lm', 'saf-agentic-harness', 'saf-agentic-organization'];
 
 /** The features of those products, as the map gives them. */
 const features = products.flatMap((product) => product.features);
@@ -183,7 +188,10 @@ export const codeAndTests: { [repository: string]: { code: number; tests: number
   'oip-web-frontend': { code: 3081, tests: 35 },
   'oip-web-backend': { code: 1997, tests: 52 },
   'gsm-ontology': { code: 280, tests: 8 },
+  'sie-blackboard-manager': { code: 2325, tests: 58 },
+  'sie-code-sourcer': { code: 1033, tests: 39 },
   'sie-definition-database': { code: 73, tests: 0 },
+  'sie-blackboard-database': { code: 73, tests: 0 },
   'sie-otel-collector': { code: 63, tests: 0 },
   'gsm-specifications': { code: 27, tests: 0 },
 };

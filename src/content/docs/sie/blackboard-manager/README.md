@@ -1,6 +1,6 @@
 ---
 title: "Blackboard Manager"
-nav_order: 2
+nav_order: 6
 nav_section: Products
 ---
 

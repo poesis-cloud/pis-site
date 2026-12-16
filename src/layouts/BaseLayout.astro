@@ -124,7 +124,7 @@ const crumbs = trail ?? breadcrumbs;
 const indexable = !noindex && !knowledge.archive;
 const conversionDescription = 'Poesis helps organizations become agentic organizations: AI agents with roles, rules and a person who decides, built and run with SAF, its open source Systemic Agentic Framework.';
 /** Knowledge pages without their own description keep the wording they were published with. */
-const knowledgeDescription = 'Poesis develops the GSM standard, the SIE engine, SIS contribution intake and code sourcing, the SAF framework, the OIP workflows and SIM, a grounded language model.';
+const knowledgeDescription = 'Poesis develops the GSM standard, the SIE engine, with its definition sourcing and its grounded language model, the OIP workflows and the SAF framework.';
 const resolvedDescription = description ?? (knowledge.inKnowledge ? knowledgeDescription : conversionDescription);
 /** What a search result shows of it: about 160 characters (src/data/format.ts). */
 const metaDescription = clipText(resolvedDescription);

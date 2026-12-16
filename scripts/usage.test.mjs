@@ -60,7 +60,8 @@ const typeOfHref = (href) => Object.entries(knowledgeTypeOf).find(([, type]) => 
 import { platformOverviewPath } from '../src/data/knowledge.ts';
 test('usage is separate from platform and covers its stable identity ledger', () => {
   assert.deepEqual(Object.keys(poesisUsage).sort(), ['actorTypes', 'pains', 'useCases']);
-  assert.equal(poesisPlatform.solutions.length, 6);
+  // Four in the catalog since SIS and SIM merged into SIE (Clément Cazaud, 15 December 2026).
+  assert.equal(poesisPlatform.solutions.length, 4);
   assert.doesNotThrow(() => validateUsage());
   const coverage = usageCoverage();
   // 2 December 2026 (Clément Cazaud: the products of SAF aligned with its documentation): the SAF Agentic Organization
@@ -82,8 +83,8 @@ test('usage is separate from platform and covers its stable identity ledger', ()
 });
 
 test('constitutive compositions retain distinct function and whole-level use cases', () => {
-  // SIM LM has a single GitHub roadmap feature, so its sole capability is the one intended single-feature composition.
-  const singleFeatureCapabilities = ['sim/governed-context-grounded-models'];
+  // SIE LM (SIM LM until 15 December 2026) has a single GitHub roadmap feature, so its sole capability is the one intended single-feature composition.
+  const singleFeatureCapabilities = ['sie/governed-context-grounded-models'];
   for (const entry of usageCapabilities) {
     if (singleFeatureCapabilities.includes(entry.slug)) assert.deepEqual(entry.capability.relations.features, ['lm/gsm-sie-grounded-training'], entry.slug);
     else assert.ok(entry.capability.relations.features.length >= 2, entry.slug);
@@ -307,7 +308,7 @@ test('GitHub roadmap features stay planned, unshipped and served by their own us
     'sie/definition-manager/enhanced-dna-model': ['1.2', 'govern-any-primitive-with-obligations'],
     'sie/definition-manager/otel-signals': ['1.3', 'observe-definition-manager-operations'],
     'gsm/specifications/graduate-data-quality-conformance': ['1.1', 'specify-graded-draft-conformance'],
-    'sim/lm/gsm-sie-grounded-training': ['1.0', 'compare-grounded-language-models'],
+    'sie/lm/gsm-sie-grounded-training': ['1.0', 'compare-grounded-language-models'],
   };
   for (const [slug, [version, useCase]] of Object.entries(roadmapFeatures)) {
     const entry = usageFeatures.find((item) => item.slug === slug);
@@ -320,8 +321,8 @@ test('GitHub roadmap features stay planned, unshipped and served by their own us
     assert.ok(painsForUseCase(useCase).length, useCase);
     assert.ok(valuesForUseCase(useCase).length, useCase);
   }
-  assert.equal(usageFeatures.find((item) => item.slug === 'sim/lm/gsm-sie-grounded-training').feature.milestone.ga, true);
-  const grounded = usageCapabilities.find((item) => item.slug === 'sim/governed-context-grounded-models');
+  assert.equal(usageFeatures.find((item) => item.slug === 'sie/lm/gsm-sie-grounded-training').feature.milestone.ga, true);
+  const grounded = usageCapabilities.find((item) => item.slug === 'sie/governed-context-grounded-models');
   assert.equal(capabilityStatus(grounded.solution, grounded.capability), 'planned');
   assert.deepEqual(useCasesForItem(grounded.capability).map((item) => item.slug), ['review-grounded-model-evidence']);
   const events = usageFeatures.find((item) => item.slug === 'sie/definition-manager/lifecycle-events-mediation').feature;
@@ -488,8 +489,8 @@ test('catalog navigation exposes only qualified direct relations in the declared
     assert.deepEqual(group.previews.map((preview) => preview.label).length, catalogSnapshot.sources['actor:it-architect'].targets[typeOfHref(group.href)].length);
     assert.ok(group.previews.every((preview) => !preview.href.includes('?source=')));
   }
-  const source = 'capability:sis/automatic-it-truth-sourcing';
-  assert.equal(catalogHref('values', source), '/knowledge/?type=value&source=capability%3Asis%2Fautomatic-it-truth-sourcing');
+  const source = 'capability:sie/automatic-it-truth-sourcing';
+  assert.equal(catalogHref('values', source), '/knowledge/?type=value&source=capability%3Asie%2Fautomatic-it-truth-sourcing');
   const capability = usageCapabilities.find((entry) => `capability:${entry.slug}` === source);
   assert.deepEqual(catalogSnapshot.sources[source].targets.features, capability.capability.relations.features.map((reference) => `${capability.solution.slug}/${reference}`));
   for (const feature of catalogSnapshot.sources[source].targets.features) assert.equal(catalogSnapshot.sources[`feature:${feature}`].targets.capabilities.length, 0);

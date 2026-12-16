@@ -54,14 +54,14 @@ export const formerDocsPaths: [from: string, to: string][] = [
   ["/safe-agentic-framework/distributed-agentic-safe/", "/saf/safe-agentic-organization/"],
   ["/sie-definition/features/", "/sie/definition-manager/features/"],
   ["/sie-definition/", "/sie/definition-manager/"],
-  ["/sie-blackboard/features/", "/sis/blackboard-manager/features/"],
-  ["/sie/definition-blackboard-manager/features/", "/sis/blackboard-manager/features/"],
-  ["/sie-blackboard/", "/sis/blackboard-manager/"],
-  ["/sie/definition-blackboard-manager/", "/sis/blackboard-manager/"],
-  ["/itip-blackboard-sourcer/features/", "/sis/code-sourcer/features/"],
-  ["/itip/definition-blackboard-code-sourcer/features/", "/sis/code-sourcer/features/"],
-  ["/itip-blackboard-sourcer/", "/sis/code-sourcer/"],
-  ["/itip/definition-blackboard-code-sourcer/", "/sis/code-sourcer/"],
+  ["/sie-blackboard/features/", "/sie/blackboard-manager/features/"],
+  ["/sie/definition-blackboard-manager/features/", "/sie/blackboard-manager/features/"],
+  ["/sie-blackboard/", "/sie/blackboard-manager/"],
+  ["/sie/definition-blackboard-manager/", "/sie/blackboard-manager/"],
+  ["/itip-blackboard-sourcer/features/", "/sie/code-sourcer/features/"],
+  ["/itip/definition-blackboard-code-sourcer/features/", "/sie/code-sourcer/features/"],
+  ["/itip-blackboard-sourcer/", "/sie/code-sourcer/"],
+  ["/itip/definition-blackboard-code-sourcer/", "/sie/code-sourcer/"],
 ];
 
 /** The redirects of astro.config.mjs: each former path, under /docs/, to the page it became. */

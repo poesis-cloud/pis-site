@@ -5,7 +5,7 @@ nav_order: 5
 
 # SIE Engine Capabilities
 
-The capabilities the engine shares across the SIE products — the analytical and contextual layers SIE exposes over the governed model. Product-scoped capabilities live on each product's Features page: [Definition Manager](definition-manager/features.md), [Definition Operator](operator/features.md), [MCP](mcp/README.md). Definition-sourcing capabilities live with the SIS [Blackboard Manager](../sis/blackboard-manager/features.md).
+The capabilities the engine shares across the SIE products — the analytical and contextual layers SIE exposes over the governed model. Product-scoped capabilities live on each product's Features page: [Definition Manager](definition-manager/features.md), [Definition Operator](operator/features.md), [MCP](mcp/README.md). Definition-sourcing capabilities live with the [Code Sourcer](code-sourcer/features.md) and the [Blackboard Manager](blackboard-manager/features.md).
 
 ---
 

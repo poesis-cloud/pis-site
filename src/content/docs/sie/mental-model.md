@@ -207,7 +207,9 @@ and obligations — the state the four functions define, realize, evaluate, and 
   services emit — the shared telemetry pipeline of a deployment rather than a function of the loop.
 - **[MCP](mcp/README.md)** serves the governed definitions to AI
   agents through the Model Context Protocol.
-- The **[Blackboard Manager](../sis/blackboard-manager/README.md)**, part of
-  [SIS](../sis/README.md) rather than SIE, sources definitions collaboratively from
-  evidence, keeping the model anchored to the state plane instead of drifting from it.
+- The **[Code Sourcer](code-sourcer/README.md)** and the **[Blackboard Manager](blackboard-manager/README.md)**
+  source definitions collaboratively from evidence, starting with code repositories, keeping the model
+  anchored to the state plane instead of drifting from it.
+- **[LM](lm/README.md)** trains language models on the governed definitions and context the
+  loop keeps.
 </content>

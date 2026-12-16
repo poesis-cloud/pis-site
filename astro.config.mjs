@@ -55,8 +55,8 @@ export default defineConfig({
     '/insights/itip-compliance-proof': '/insights/continuous-regulatory-compliance/',
     '/solutions/itip': '/knowledge/solutions/oip/',
     '/solutions/itip/products/web-application': '/knowledge/solutions/oip/web-application/',
-    '/solutions/itip/products/definition-blackboard-code-sourcer': '/knowledge/solutions/sis/code-sourcer/',
-    '/solutions/sie/products/definition-blackboard-manager': '/knowledge/solutions/sis/blackboard-manager/',
+    '/solutions/itip/products/definition-blackboard-code-sourcer': '/knowledge/solutions/sie/code-sourcer/',
+    '/solutions/sie/products/definition-blackboard-manager': '/knowledge/solutions/sie/blackboard-manager/',
     // The lists of each type, the views of the catalog until 29 November 2026, are the Knowledge Catalog narrowed to it.
     '/actors': '/knowledge/?type=actor',
     '/affordances': '/knowledge/?type=affordance',
@@ -66,11 +66,6 @@ export default defineConfig({
     '/products': '/knowledge/?type=product',
     '/qualities': '/knowledge/?type=quality',
     '/values': '/knowledge/?type=value',
-    // A SAF product dropped by Poesis (Clément Cazaud, 27 November 2026), and the use cases only it carried.
-    '/solutions/saf/products/saf-sie-bridge': '/knowledge/solutions/saf/',
-    '/usage/reuse-delivery-evidence': '/knowledge/solutions/saf/',
-    '/usage/extract-delivery-history-candidates': '/knowledge/solutions/saf/',
-    '/usage/turn-delivery-history-into-candidates': '/knowledge/solutions/saf/',
     // The services are deleted, their records and their pages (Clément Cazaud, 29 November 2026): each former address
     // leads to what Poesis offers today, the agentic transformation (src/data/services.ts).
     ...Object.fromEntries([
@@ -81,7 +76,9 @@ export default defineConfig({
     // The Knowledge page is the catalog index, the Knowledge Catalog (Clément Cazaud, 29 November 2026); the Knowledge
     // of each solution is that catalog narrowed to the solution.
     '/catalog': '/knowledge/',
-    ...Object.fromEntries(['saf', 'oip', 'sie', 'sis', 'gsm', 'sim'].map((slug) => [`/knowledge/${slug}`, `/knowledge/?solution=${slug}`])),
+    // SIS and SIM merged into SIE on 15 December 2026, their former addresses forgotten with them (Clément Cazaud, 16 December
+    // 2026: « Pas besoin de redirection sur les anciennes URL de sites publics, SIS et SIM, on oublie complètement »).
+    ...Object.fromEntries(['saf', 'oip', 'sie', 'gsm'].map((slug) => [`/knowledge/${slug}`, `/knowledge/?solution=${slug}`])),
     // The former addresses of documentation pages, as they were on docs.poesis.cloud, under /docs/.
     ...docsRedirects,
   },

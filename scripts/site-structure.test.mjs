@@ -143,8 +143,9 @@ test('Knowledge content and catalog data are byte-identical to the published bas
   // evening, the texts of the catalog, six insights and the comparisons said as done ("act as if it were done", then
   // "yes, everywhere"); on 5 December, a note added, V2R, the organizational model of the autonomous enterprise
   // (Clément Cazaud: an article on that model, named V2R for Vision, Relations, Regulation); on 15 December, the lifecycle of
-  // SAF as decided that day (poesis#64: the two registries of Integrate, the workspace in Run, the one plugin).
-  assert.deepEqual(manifest.revisions.map((revision) => revision.date), ['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-04', '2026-12-04', '2026-12-05', '2026-12-15']);
+  // SAF as decided that day (poesis#64: the two registries of Integrate, the workspace in Run, the one plugin), and SIS and
+  // SIM merged into SIE (Clément Cazaud: « SIS and SIM merge into SIE »).
+  assert.deepEqual(manifest.revisions.map((revision) => revision.date), ['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-04', '2026-12-04', '2026-12-05', '2026-12-15', '2026-12-15']);
   for (const revision of manifest.revisions) assert.deepEqual(revision.files.filter((path) => !(path in manifest.files)), [], revision.date);
   for (const revision of manifest.revisions) for (const path of revision.removed ?? []) {
     assert.ok(!(path in manifest.files), path);
@@ -539,8 +540,11 @@ test('menu, call to action, footer and legal links point at distinct, well-forme
 // ---- 3. the built site ------------------------------------------------------------------------
 
 builtTest('every address the previous site served still resolves', () => {
+  // Less those of SIS and SIM, merged into SIE, and of the SAF SIE Bridge, dropped: forgotten, with no forward (Clément
+  // Cazaud, 16 December 2026: « Pas besoin de redirection sur les anciennes URL de sites publics, SIS et SIM, on oublie
+  // complètement »; « [SAF SIE Bridge] devrait être drop, il n'y a plus de ça »).
   const routes = read('./fixtures/legacy-routes.txt').split('\n').filter(Boolean);
-  assert.equal(routes.length, 213);
+  assert.equal(routes.length, 204);
   const missing = routes.filter((route) => !existsSync(here(distFile(route))));
   assert.deepEqual(missing, []);
 });
@@ -1347,13 +1351,14 @@ builtTest('the home page states the offer with its category, opens on getting st
     [4, 'Software solutions', 'Solutions of the Poesis platform, each a set of products, SAF itself among them.'],
     [countedProducts.length, 'Products', 'The products of those solutions, as the platform map gives them.'],
     [countedFeatures.length, 'Features', 'What those products do, feature by feature, on the platform map.'],
-    [13, 'Repositories', 'The repositories of those products, on GitHub.'],
-    [80204, 'Lines of code', 'Across those repositories, private and public.'],
-    [2595, 'Tests', 'Unit and functional, across those repositories.'],
+    // SIE with the products of SIS and SIM since 15 December 2026, their repositories counted on 16 December.
+    [17, 'Repositories', 'The repositories of those products, on GitHub.'],
+    [83635, 'Lines of code', 'Across those repositories, private and public.'],
+    [2692, 'Tests', 'Unit and functional, across those repositories.'],
   ]);
-  assert.deepEqual([Object.values(codeAndTests).reduce((total, entry) => total + entry.code, 0), Object.values(codeAndTests).reduce((total, entry) => total + entry.tests, 0)], [80204, 2595]);
+  assert.deepEqual([Object.values(codeAndTests).reduce((total, entry) => total + entry.code, 0), Object.values(codeAndTests).reduce((total, entry) => total + entry.tests, 0)], [83635, 2692]);
   assert.ok(Object.keys(codeAndTests).every((repo) => groundingRepositories.includes(repo)));
-  assert.equal(groundingBuilds.find((item) => item.name === 'Repositories').more, 'Eleven of them are open source, the SAF Agentic Harness and the SAF Agentic Organization among them.');
+  assert.equal(groundingBuilds.find((item) => item.name === 'Repositories').more, 'Fifteen of them are open source, the SAF Agentic Harness and the SAF Agentic Organization among them.');
   const safProducts = platformSolutions.find((solution) => solution.slug === 'saf').products;
   assert.equal(groundingBuilds.find((item) => item.name === 'Products').more, 'SAF’s are three: the SAF Agentic Harness, the SAF Agentic Organization and the SAF Agentic Organization Manager.');
   assert.deepEqual(safProducts.map((product) => product.name), ['SAF Agentic Harness', 'SAF Agentic Organization', 'SAF Agentic Organization Manager']);
@@ -1361,7 +1366,7 @@ builtTest('the home page states the offer with its category, opens on getting st
   assert.deepEqual([harnessFeatures.length, harnessFeatures[0], harnessFeatures.at(-1)], [6, 'Workflow & step resolution', 'Logging']);
   assert.equal(groundingBuilds.find((item) => item.name === 'Features').more, 'For example, the 6 of the SAF Agentic Harness, from workflow and step resolution to logging.');
   assert.ok(groundingBuilds.every((item) => !/open source repositories/.test(item.name)));
-  assert.equal(publicRepositories.length, 11);
+  assert.equal(publicRepositories.length, 15);
   assert.ok(['saf-agentic-harness', 'saf-agentic-organization'].every((repo) => publicRepositories.includes(repo)));
   // The pace of the delivery (Clément Cazaud, 4 December 2026: "the most telling sample… there is more than the
   // implementation"; "we extrapolate toward the target… act as if we already used SAF"): the rates measured in the
@@ -3773,7 +3778,7 @@ builtTest('the Knowledge Catalog chooses its solution with the switch of the doc
   assert.ok(hasClass(first(solutions, 'legend'), 'sr-only'));
   const labels = elements(solutions, (node) => node.tagName === 'label');
   // SAF first, as in the documentation, then the other solutions.
-  assert.deepEqual(labels.map((node) => clean(text(node.childNodes[0]))), ['All', 'SAF', 'OIP', 'SIE', 'SIS', 'GSM', 'SIM']);
+  assert.deepEqual(labels.map((node) => clean(text(node.childNodes[0]))), ['All', 'SAF', 'OIP', 'SIE', 'GSM']);
   for (const label of labels) assert.ok(clean(text(elements(label, (node) => hasClass(node, 'solution-switch__name'))[0])).length > 5, attr(label, 'for'));
   assert.equal(elements(parts[2], (node) => attr(node, 'name') === 'solution').length, 0);
   // One switch for both: its rules in site.css, none left in docs.css; the query of the catalog sized and held as the
@@ -3802,7 +3807,7 @@ builtTest('every page of the documentation has its menu, its trail, its sections
     const menu = elements(main, (node) => hasAttr(node, 'data-docs-menu'))[0];
     assert.deepEqual(menu.childNodes.filter((node) => node.tagName).map((node) => attr(node, 'class')), ['solution-switch', 'docs-nav'], route);
     const solutionLinks = elements(elements(menu, (node) => hasClass(node, 'solution-switch'))[0], (node) => node.tagName === 'a');
-    assert.deepEqual(solutionLinks.map((node) => clean(text(elements(node, (child) => hasClass(child, 'solution-switch__code'))[0]))), ['SAF', 'OIP', 'SIE', 'SIS', 'GSM', 'SIM'], route);
+    assert.deepEqual(solutionLinks.map((node) => clean(text(elements(node, (child) => hasClass(child, 'solution-switch__code'))[0]))), ['SAF', 'OIP', 'SIE', 'GSM'], route);
     for (const link of solutionLinks) assert.ok(clean(text(elements(link, (child) => hasClass(child, 'solution-switch__name'))[0])).length > 10, route);
     const inSolution = route !== '/docs/';
     assert.equal(solutionLinks.filter((node) => attr(node, 'aria-current')).length, inSolution ? 1 : 0, route);
@@ -3837,7 +3842,8 @@ builtTest('every page of the documentation has its menu, its trail, its sections
 
 builtTest('the documentation of each product is in the section "Products" of the menu of its solution', () => {
   // Clément Cazaud, 29 November 2026: the documentation of the products in a section of their own, "Products".
-  for (const solution of ['saf', 'oip', 'sie', 'sis', 'gsm', 'sim']) {
+  // SIS and SIM merged into SIE on 15 December 2026 (Clément Cazaud).
+  for (const solution of ['saf', 'oip', 'sie', 'gsm']) {
     // The agentic transformation and the lifecycle of an agentic organization are folders too, their stages and their
     // phases their pages (3 December 2026).
     const products = docsFiles().filter((file) => new RegExp(`^${solution}/[^/]+/README\\.md$`).test(file) && !/^saf\/(agentic-organization-lifecycle|agentic-transformation)\//.test(file)).map(docsRoute);

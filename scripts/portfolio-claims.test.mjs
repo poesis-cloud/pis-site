@@ -143,9 +143,9 @@ const roadmapAdditionalFeatures = {
   'oip/web-application': ['identity-provider-synchronization', 'governance-review-sessions', 'oidc-sso'],
   'sie/definition-manager': ['graduate-data-quality-conformance', 'enhanced-dna-model', 'otel-signals'],
   'gsm/specifications': ['graduate-data-quality-conformance'],
-  'sim/lm': ['gsm-sie-grounded-training'],
+  'sie/lm': ['gsm-sie-grounded-training'],
 };
-const roadmapAdditionalCapabilities = { sim: ['governed-context-grounded-models'] };
+const roadmapAdditionalCapabilities = { sie: ['governed-context-grounded-models'] };
 
 workspaceTest('all 188 frozen identities map once, including 65 stable values', () => {
   const source = readWorkspace('../../strategy/portfolio-audit/inventory.json');
@@ -218,15 +218,18 @@ workspaceTest('deferred promises stay planned', () => {
   }
 });
 
+/** A solution by its slug, not its place: SIS and SIM merged into SIE on 15 December 2026, and the places moved. */
+const solutionOf = (solutions, slug) => solutions.find((solution) => solution.slug === slug);
+
 test('shipped flags cannot inflate scope', () => {
   const web = platformSolutions[0].products[0];
   const inventoryFeature = web.features.find((feature) => feature.slug === 'definitions-management');
   assert.equal(inventoryFeature.milestone.shipped, true);
   assert.equal(featureStatus(inventoryFeature).state, 'planned');
-  const human = platformSolutions[4].capabilities.find((capability) => capability.slug === 'human-gated-advancement');
-  assert.equal(capabilityShipped(platformSolutions[4], human), false);
-  const grammar = platformSolutions[3].capabilities.find((capability) => capability.slug === 'governance-grammar-and-lifecycle');
-  assert.equal(capabilityStatus(platformSolutions[3], grammar), 'partial');
+  const human = solutionOf(platformSolutions, 'saf').capabilities.find((capability) => capability.slug === 'human-gated-advancement');
+  assert.equal(capabilityShipped(solutionOf(platformSolutions, 'saf'), human), false);
+  const grammar = solutionOf(platformSolutions, 'gsm').capabilities.find((capability) => capability.slug === 'governance-grammar-and-lifecycle');
+  assert.equal(capabilityStatus(solutionOf(platformSolutions, 'gsm'), grammar), 'partial');
 });
 
 test('scoped alternatives do not require optional future or hosted routes', () => {
@@ -362,12 +365,12 @@ test('delivery states and requirement members must be primitive strings and own 
 test('features need capability support while many-to-many and research informing remain valid', () => {
   const graph = structuredClone(platformSolutions);
   const reference = 'specifications/primitives';
-  const supporters = graph[3].capabilities.filter((capability) => capability.relations.features.includes(reference));
+  const supporters = solutionOf(graph, 'gsm').capabilities.filter((capability) => capability.relations.features.includes(reference));
   assert.ok(supporters.length > 1);
   supporters[0].relations.features = supporters[0].relations.features.filter((feature) => feature !== reference);
   assert.ok(supporters[0].relations.features.length);
   assert.doesNotThrow(() => validatePortfolio(graph));
-  for (const capability of graph[3].capabilities) capability.relations.features = capability.relations.features.filter((feature) => feature !== reference);
+  for (const capability of solutionOf(graph, 'gsm').capabilities) capability.relations.features = capability.relations.features.filter((feature) => feature !== reference);
   assert.throws(() => validatePortfolio(graph), /Orphan feature: gsm\/specifications\/primitives/);
   assert.ok(semanticEdges.some((edge) => edge.source === 'feature:gsm/research-lab/causal-model' && edge.kind === 'informs'));
   assert.ok(semanticEdges.some((edge) => edge.source === 'capability:gsm/research-tested-model-evolution' && edge.kind === 'informs'));

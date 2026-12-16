@@ -74,7 +74,6 @@
 /solutions/saf/
 /solutions/saf/products/agentic-harness/
 /solutions/saf/products/agentic-workspace/
-/solutions/saf/products/saf-sie-bridge/
 /solutions/saf/products/safe-agentic-organization/
 /solutions/sie/
 /solutions/sie/products/definition-blackboard-manager/
@@ -82,11 +81,6 @@
 /solutions/sie/products/mcp/
 /solutions/sie/products/operator/
 /solutions/sie/products/otel-collector/
-/solutions/sim/
-/solutions/sim/products/lm/
-/solutions/sis/
-/solutions/sis/products/blackboard-manager/
-/solutions/sis/products/code-sourcer/
 /usage/
 /usage/accept-service-baseline/
 /usage/adopt-agentic-safe-operating-model/
@@ -126,7 +120,6 @@
 /usage/evaluate-inputs-against-norms/
 /usage/execute-bounded-response/
 /usage/express-obligation-in-grammar/
-/usage/extract-delivery-history-candidates/
 /usage/gate-advancement-on-human-decision/
 /usage/generate-artifacts-through-workflows/
 /usage/generate-decision-pack/
@@ -175,7 +168,6 @@
 /usage/resolve-recovery-dependency-conflicts/
 /usage/restore-identity-synchronization/
 /usage/retrieve-decision-basis/
-/usage/reuse-delivery-evidence/
 /usage/reuse-governance-selection/
 /usage/reuse-review-lens/
 /usage/review-breaking-api-change/
@@ -204,7 +196,6 @@
 /usage/take-modeling-limit-to-decision/
 /usage/trace-incident-business-impact/
 /usage/transfer-service-ownership/
-/usage/turn-delivery-history-into-candidates/
 /usage/type-concern-with-primitives/
 /usage/upgrade-governance-packages/
 /usage/validate-mediated-write/

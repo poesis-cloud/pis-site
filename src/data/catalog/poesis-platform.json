@@ -234,9 +234,9 @@
       "tags": [
         "Engine"
       ],
-      "excerpt": "Governed definitions, their lifecycle and bounded execution.",
+      "excerpt": "Governed definitions: their sourcing, their lifecycle, bounded execution and grounded models.",
       "tagline": "The Systemic Intelligence Engine: a GSM reference implementation for governed definitions and bounded execution.",
-      "description": "Retained definitions, transition controls, pure Norm evaluation and authorized Mechanism execution. A regulator additionally needs identified observations and feedback.",
+      "description": "Retained definitions, transition controls, pure Norm evaluation and authorized Mechanism execution; contribution intake and code repository sourcing on a collaborative blackboard; language models trained on governed context. A regulator additionally needs identified observations and feedback.",
       "qualities": [
         "pure-verdicts",
         "bounded-execution",
@@ -313,6 +313,39 @@
           ],
           "optional": [
             "mcp/mcp"
+          ]
+        },
+        {
+          "slug": "automatic-it-truth-sourcing",
+          "name": "Evidence-backed IT definition sourcing",
+          "blurb": "Reconcile evidence-backed candidates from selected code revisions into reviewable IT definition drafts, with collection coverage, source age and recoverable runs visible throughout. Clients own draft registration; inspected source is not deployed reality.",
+          "state": "planned",
+          "kind": "implementation",
+          "features": [
+            "code-sourcer/automatic-sourcing-from-code-repos",
+            "blackboard-manager/ks-contributions-management-api"
+          ]
+        },
+        {
+          "slug": "collaborative-definition-sourcing",
+          "name": "Collaborative contribution intake",
+          "blurb": "Give collaborating sources a shared intake and retained evidence history so clients can compare contributions and revisit the basis for candidate selection, with end-to-end validation, complete auditing, client reconciliation and authorized draft promotion.",
+          "state": "partial",
+          "kind": "implementation",
+          "features": [
+            "blackboard-manager/ks-contributions-management-api",
+            "blackboard-manager/ks-contributions-lifecycle-enforcement",
+            "blackboard-manager/ks-contributions-retention"
+          ]
+        },
+        {
+          "slug": "governed-context-grounded-models",
+          "name": "Governed-context-grounded language models",
+          "blurb": "Ground language models in GSM definitions and SIE governed context, and evaluate them against the same models given other context under a shared, reviewable protocol. An advantage is claimed only once demonstrated.",
+          "state": "planned",
+          "kind": "research",
+          "features": [
+            "lm/gsm-sie-grounded-training"
           ]
         }
       ],
@@ -498,45 +531,7 @@
               }
             }
           ]
-        }
-      ]
-    },
-    {
-      "slug": "sis",
-      "name": "SIS",
-      "fullName": "Systemic Intelligence Sourcing",
-      "tags": [
-        "Definition Sourcing"
-      ],
-      "excerpt": "Contribution intake, with evidence-backed sourcing from code repositories.",
-      "tagline": "Systemic Intelligence Sourcing: evidence-backed GSM definition candidates from external artifacts, reviewed on a collaborative blackboard before SIE governs them.",
-      "description": "Blackboard panels, contribution intake, retention and sealing, with code repository sourcing, client reconciliation and draft promotion into the SIE Definition Manager.",
-      "capabilities": [
-        {
-          "slug": "automatic-it-truth-sourcing",
-          "name": "Evidence-backed IT definition sourcing",
-          "blurb": "Reconcile evidence-backed candidates from selected code revisions into reviewable IT definition drafts, with collection coverage, source age and recoverable runs visible throughout. Clients own draft registration; inspected source is not deployed reality.",
-          "state": "planned",
-          "kind": "implementation",
-          "features": [
-            "code-sourcer/automatic-sourcing-from-code-repos",
-            "blackboard-manager/ks-contributions-management-api"
-          ]
         },
-        {
-          "slug": "collaborative-definition-sourcing",
-          "name": "Collaborative contribution intake",
-          "blurb": "Give collaborating sources a shared intake and retained evidence history so clients can compare contributions and revisit the basis for candidate selection, with end-to-end validation, complete auditing, client reconciliation and authorized draft promotion.",
-          "state": "partial",
-          "kind": "implementation",
-          "features": [
-            "blackboard-manager/ks-contributions-management-api",
-            "blackboard-manager/ks-contributions-lifecycle-enforcement",
-            "blackboard-manager/ks-contributions-retention"
-          ]
-        }
-      ],
-      "products": [
         {
           "slug": "code-sourcer",
           "name": "Code Sourcer",
@@ -544,7 +539,7 @@
           "tagline": "Turn inspected code revisions into evidence-backed definition proposals.",
           "description": "The sourcer analyzes pinned repository revisions and prepares candidates for expert review. Source evidence describes the inspected revision; draft promotion and confirmation of deployed behavior are separate steps.",
           "repos": [
-            "sis-code-sourcer"
+            "sie-code-sourcer"
           ],
           "features": [
             {
@@ -568,8 +563,8 @@
           "tagline": "Bring evidence and competing proposals into a shared review space.",
           "description": "Panels, contribution intake, retention and sealing, with concurrent intake integrity and client integration. Clients reconcile candidates and promote drafts; sealing closes collection rather than approving a definition.",
           "repos": [
-            "sis-blackboard-manager",
-            "sis-blackboard-database"
+            "sie-blackboard-manager",
+            "sie-blackboard-database"
           ],
           "features": [
             {
@@ -608,6 +603,30 @@
                 "version": "1.0",
                 "label": "MVP/GA — contributions API, seal lifecycle, audit ledger",
                 "shipped": true,
+                "ga": true
+              }
+            }
+          ]
+        },
+        {
+          "slug": "lm",
+          "name": "LM",
+          "currentVersion": "0.0",
+          "tagline": "Explore a language model trained against governed GSM and SIE context.",
+          "description": "The SIE language model. Its 1.0 trains language models on GSM and SIE governed context and compares them with the same models given other context; an advantage is claimed only once demonstrated.",
+          "repos": [
+            "sie-lm"
+          ],
+          "features": [
+            {
+              "slug": "gsm-sie-grounded-training",
+              "name": "GSM/SIE-grounded language models",
+              "blurb": "Train language models on GSM definitions and SIE governed context and compare them with the same models given any other context, to establish whether governed grounding improves their results.",
+              "state": "planned",
+              "kind": "research",
+              "milestone": {
+                "version": "1.0",
+                "label": "MVP/GA — GSM/SIE-grounded language models",
                 "ga": true
               }
             }
@@ -1460,55 +1479,6 @@
           ]
         }
       ]
-    },
-    {
-      "slug": "sim",
-      "name": "SIM",
-      "fullName": "Systemic Intelligence Model",
-      "tags": [
-        "Language Model"
-      ],
-      "excerpt": "A language model grounded in GSM and SIE context.",
-      "tagline": "The Systemic Intelligence Model: a language model grounded in GSM definitions and SIE context.",
-      "description": "SIM’s first product, LM, trains language models on GSM and SIE governed context and tests whether they outperform the same models given any other context.",
-      "capabilities": [
-        {
-          "slug": "governed-context-grounded-models",
-          "name": "Governed-context-grounded language models",
-          "blurb": "Ground language models in GSM definitions and SIE governed context, and evaluate them against the same models given other context under a shared, reviewable protocol. An advantage is claimed only once demonstrated.",
-          "state": "planned",
-          "kind": "research",
-          "features": [
-            "lm/gsm-sie-grounded-training"
-          ]
-        }
-      ],
-      "products": [
-        {
-          "slug": "lm",
-          "name": "LM",
-          "currentVersion": "0.0",
-          "tagline": "Explore a language model trained against governed GSM and SIE context.",
-          "description": "The SIM language model. Its 1.0 trains language models on GSM and SIE governed context and compares them with the same models given other context; an advantage is claimed only once demonstrated.",
-          "repos": [
-            "sim-lm"
-          ],
-          "features": [
-            {
-              "slug": "gsm-sie-grounded-training",
-              "name": "GSM/SIE-grounded language models",
-              "blurb": "Train language models on GSM definitions and SIE governed context and compare them with the same models given any other context, to establish whether governed grounding improves their results.",
-              "state": "planned",
-              "kind": "research",
-              "milestone": {
-                "version": "1.0",
-                "label": "MVP/GA — GSM/SIE-grounded language models",
-                "ga": true
-              }
-            }
-          ]
-        }
-      ]
     }
   ],
   "qualityCategories": [
@@ -1908,7 +1878,7 @@
         "gsm/open-domain-typing",
         "gsm/protocol-and-domain-semantics-sourcing",
         "gsm/portable-conformance-testable-definitions",
-        "sim/governed-context-grounded-models"
+        "sie/governed-context-grounded-models"
       ]
     },
     {
@@ -1945,8 +1915,8 @@
       "state": "planned",
       "scope": "Acquisition and end-to-end review/promotion.",
       "capabilities": [
-        "sis/automatic-it-truth-sourcing",
-        "sis/collaborative-definition-sourcing"
+        "sie/automatic-it-truth-sourcing",
+        "sie/collaborative-definition-sourcing"
       ]
     },
     {
@@ -2172,10 +2142,10 @@
       "requires": {
         "all": [
           {
-            "ref": "sis/automatic-it-truth-sourcing"
+            "ref": "sie/automatic-it-truth-sourcing"
           },
           {
-            "ref": "sis/collaborative-definition-sourcing"
+            "ref": "sie/collaborative-definition-sourcing"
           }
         ]
       }

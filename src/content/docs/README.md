@@ -13,7 +13,7 @@ Poesis builds products that bring **systemic governance** to organizations — r
 
 ## Solutions
 
-Poesis is layered: the **GSM** standard, the **SIE** engine that implements it, **SIS** to source definitions into it, domain applications built on top such as **OIP** for the IT domain, **SAF** to build them, and **SIM**, a language model grounded in GSM and SIE context. Each solution below groups the products it ships.
+Poesis has five solutions. The **GSM** standard lies under the others, transversal to **SIE** and **SAF**. The **SIE** engine implements it, sources definitions into it and grounds language models in its context; **OIP**, for the IT domain, is built on top of SIE. **SAF** builds and runs agentic organizations, and **OAP** is built on top of SAF. Each solution below groups the products it ships.
 
 ### [OIP — Organizational Intelligence Platform](oip/README.md)
 
@@ -37,16 +37,12 @@ The reference implementation of GSM: the engine that hosts governed definitions,
   - [Features](sie/operator/features.md) — the capability catalogue
 - **[OTel Collector](sie/otel-collector/README.md)** — the shared OpenTelemetry collector for the SIE services. *Documentation in construction.*
 - **[MCP](sie/mcp/README.md)** — the Model Context Protocol server giving AI agents governed SIE context. *Documentation in construction.*
+- **[Code Sourcer](sie/code-sourcer/README.md)** — client pipeline that sources IT artifacts — code, API contracts, infrastructure — into governed GSM definitions on the Blackboard Manager. *Documentation in construction.*
+  - [Features](sie/code-sourcer/features.md) — the capability catalogue
+- **[Blackboard Manager](sie/blackboard-manager/README.md)** — collaborative definition-sourcing service with a sealed, byte-stable contribution lifecycle and an append-only audit ledger. *Documentation in construction.*
+  - [Features](sie/blackboard-manager/features.md) — the capability catalogue
+- **[LM](sie/lm/README.md)** — the SIE language model, grounded in GSM / SIE governed context. *Documentation in construction.*
 - [Engine capabilities](sie/roadmap.md) — the capabilities the engine shares across the SIE products
-
-### [SIS — Systemic Intelligence Sourcing](sis/README.md)
-
-Sources GSM definitions from external artifacts — starting with code repositories — through a collaborative blackboard, feeding the SIE Definition Manager.
-
-- **[Code Sourcer](sis/code-sourcer/README.md)** — client pipeline that sources IT artifacts — code, API contracts, infrastructure — into governed GSM definitions on the Blackboard Manager. *Documentation in construction.*
-  - [Features](sis/code-sourcer/features.md) — the capability catalogue
-- **[Blackboard Manager](sis/blackboard-manager/README.md)** — collaborative definition-sourcing service with a sealed, byte-stable contribution lifecycle and an append-only audit ledger. *Documentation in construction.*
-  - [Features](sis/blackboard-manager/features.md) — the capability catalogue
 
 ### [GSM — the standard](gsm/README.md)
 
@@ -73,9 +69,3 @@ A framework for building self-evolving agentic organizations — a deterministic
   - [Features](saf/agentic-harness/features.md) — what it does, feature by feature
 - **[SAF Agentic Organization Manager](saf/agentic-organization-manager/README.md)** — the tool that builds, integrates and runs an organization.
   - [Features](saf/agentic-organization-manager/features.md) — step by step
-
-### [SIM — Systemic Intelligence Model](sim/README.md)
-
-A language model grounded in GSM definitions and SIE governed context.
-
-- **[LM](sim/lm/README.md)** — the SIM language model, grounded in GSM / SIE governed context. *Documentation in construction.*

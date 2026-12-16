@@ -5,7 +5,7 @@ nav_order: 1
 
 # Definition Manager Features
 
-Capability catalogue for the Definition Manager, grouped by functional component. Capabilities of the other SIE products live on their own pages — see the [Definition Operator features](../operator/features.md), the [MCP](../mcp/README.md) product for Model Context Protocol access, the [SIE engine capabilities](../roadmap.md), and, for definition sourcing, the SIS [Blackboard Manager features](../../sis/blackboard-manager/features.md).
+Capability catalogue for the Definition Manager, grouped by functional component. Capabilities of the other SIE products live on their own pages — see the [Definition Operator features](../operator/features.md), the [MCP](../mcp/README.md) product for Model Context Protocol access, the [SIE engine capabilities](../roadmap.md), and, for definition sourcing, the [Code Sourcer features](../code-sourcer/features.md) and the [Blackboard Manager features](../blackboard-manager/features.md).
 
 ---
 
