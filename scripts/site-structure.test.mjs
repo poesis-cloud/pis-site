@@ -3647,7 +3647,7 @@ builtTest('the footer carries the name, the slogan, its columns and the copyrigh
     assert.equal(elements(mainOf(built(route)), (node) => hasClass(node, 'page-actions') || hasClass(node, 'page-edit')).length, 0, route);
     assert.deepEqual(elements(actions[0], (node) => node.tagName === 'a').map((node) => [clean(shown(node)), clean(text(node)), elements(node, (child) => child.tagName === 'svg').length]), [['Edit this page', 'Edit this page on GitHub', 1], ['Report an issue', 'Report an issue on GitHub', 1]], route);
   }
-  const repository = 'https://github.com/poesis-cloud/pis-corporate-site/edit/main/';
+  const repository = 'https://github.com/poesis-cloud/pis-site/edit/main/';
   for (const [route, file] of [['/', 'src/pages/index.astro'], ['/about/', 'src/pages/about.astro'], ['/contact/', 'src/pages/contact.astro'], ['/knowledge/', 'src/pages/knowledge/index.astro'], ['/legal/privacy/', 'src/pages/legal/privacy.astro'], ['/insights/agentic-ai-governance-that-executes/', 'src/content/insights/agentic-ai-governance-that-executes.md']]) {
     assert.deepEqual(editLinks(route), [repository + file], route);
   }
@@ -3832,7 +3832,7 @@ builtTest('every page of the documentation has its menu, its trail, its sections
     assert.ok(hasAttr(first(page, 'html'), 'data-trail'), route);
     // Its file, to edit on GitHub, as one edits a README: from the footer, as every page (3 December 2026).
     const edit = elements(elements(page, (node) => node.tagName === 'footer' && hasClass(node, 'site-footer'))[0], (node) => hasClass(node, 'docs-edit'))[0];
-    assert.equal(attr(edit, 'href'), `https://github.com/poesis-cloud/pis-corporate-site/edit/main/src/content/docs/${file}`, route);
+    assert.equal(attr(edit, 'href'), `https://github.com/poesis-cloud/pis-site/edit/main/src/content/docs/${file}`, route);
     // Its search is its own: the page is in the index of the documentation, never in the one of Knowledge.
     assert.equal(elements(page, (node) => hasAttr(node, 'data-docs-body')).length, 1, route);
     assert.equal(elements(page, (node) => hasAttr(node, 'data-pagefind-body')).length, 0, route);

@@ -49,8 +49,9 @@ export const docsHref = (slug: string) => (slug ? `/docs/${slug}/` : '/docs/');
 /** The documentation the Docs item of the menu opens (Clément Cazaud, 29 November 2026). */
 export const defaultDocs = 'saf';
 export const defaultDocsHref = docsHref(defaultDocs);
-/** Where the files of the documentation are edited. */
-export const docsRepository = 'https://github.com/poesis-cloud/pis-corporate-site';
+/** Where the files of the documentation are edited: the repository of the site, pis-corporate-site until 16 December
+ * 2026, then pis-site (Clément Cazaud: « renomme pis-corporate-site: pis-site »). */
+export const docsRepository = 'https://github.com/poesis-cloud/pis-site';
 /** A new issue on the repository of the site, naming the page it is about: for a reader who would rather say what is
  * wrong or missing than edit the file (Clément Cazaud, 2 December 2026: "also the option to just post an issue"). */
 export const issueHref = (title: string, path: string) =>
