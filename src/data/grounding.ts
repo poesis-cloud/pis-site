@@ -29,7 +29,9 @@
  * SIE »), their products and repositories with them, counted on 16 December 2026 by the same rules at the head of each
  * main branch (none had moved since 27 November; sie-lm's is `init`), the rules checked first on five repositories
  * counted on 4 December, the same figures found: sie-blackboard-manager 2,325 and 58; sie-code-sourcer 1,033 and 39;
- * sie-blackboard-database 73; sie-lm none (prose). With the repositories beside this one, CHECK_WORKSPACE_GROUNDING=1 counts the organization
+ * sie-blackboard-database 73; sie-lm none (prose). SAF Agent, a product of SAF on Clément Cazaud's architecture slide
+ * (16 December 2026), counted the same night by the same rules at the head of its main branch (283433f): saf-agent
+ * 2,322 and 15; private. With the repositories beside this one, CHECK_WORKSPACE_GROUNDING=1 counts the organization
  * again (scripts/site-structure.test.mjs).
  */
 import { platformSolutions } from './poesis-platform.ts';
@@ -185,6 +187,7 @@ export const codeAndTests: { [repository: string]: { code: number; tests: number
   'saf-agentic-harness': { code: 32179, tests: 1064 },
   'sie-definition-operator': { code: 6618, tests: 215 },
   'saf-agentic-organization': { code: 4472, tests: 108 },
+  'saf-agent': { code: 2322, tests: 15 },
   'oip-web-frontend': { code: 3081, tests: 35 },
   'oip-web-backend': { code: 1997, tests: 52 },
   'gsm-ontology': { code: 280, tests: 8 },

@@ -25,7 +25,7 @@
     "src/data/catalog-card.ts": "151b39fb60daeb408e9de0692df11436bdad2f31b1b13d443767c3fe75e54cbb",
     "src/data/catalog-query.ts": "dfc667c44b12af9a24da9a36a990b3a83457f9a810173d9baf0242f7e4c3c38a",
     "src/data/catalog.ts": "8130b32af9d4ad8c1c057034d9bfc7eb858d691c739fc91bdedbcf51c38562a9",
-    "src/data/catalog/poesis-platform.json": "04c188e0d2c613e8ff86e07c540f3e53906b0e5fdc9079107e24005158c6649e",
+    "src/data/catalog/poesis-platform.json": "6e4f3e37462df57d357f1a6010f39d9f85df82f5990c449fbab43073fc459b95",
     "src/data/catalog/poesis-usage.json": "7a4d6ef8efdfd1b60c50d6410fc310831da0d0dc73f3d5b47ca3fdda0b321603",
     "src/data/catalog/schemas/poesis-platform.schema.json": "35db805c563c0fe33f0cba25cc9aa2e8f2075b583e450f5ea1f77e446ede7826",
     "src/data/catalog/schemas/poesis-usage.schema.json": "4e4f843f212159ce84cb054274f3591cfb0781ecb80cf51933d14bcac544b07e",
@@ -131,6 +131,13 @@
         "src/content/insights/governed-context-versus-retrieval.md",
         "src/content/insights/poesis-stack-as-research-system.md",
         "src/content/insights/why-poesis-matters-for-language-models.md"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "why": "The products of each solution as Clément Cazaud reviewed them on the architecture slide (16 December 2026, relayed by the Platform Architecture session; poesis 6cf5db8): the SIE products in the order of the flow (Definition Manager, Definition Operator, MCP, Blackboard Manager, Code Sourcer, LM, OTel Collector), and OIP's Web Backend a product of its own beside the Web Application; SAF's four products in the order he set, SAF Agentic Organization, Agentic Organization Manager (kept: his « oui, dans saf »), Agentic Harness and SAF Agent (saf-agent, its native runtime, new), relayed by the Platform Architecture and SAF Roadmap sessions.",
+      "files": [
+        "src/data/catalog/poesis-platform.json"
       ]
     }
   ],

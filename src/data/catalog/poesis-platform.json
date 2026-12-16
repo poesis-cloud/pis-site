@@ -92,8 +92,7 @@
             "role-and-attribute-access"
           ],
           "repos": [
-            "oip-web-frontend",
-            "oip-web-backend"
+            "oip-web-frontend"
           ],
           "features": [
             {
@@ -224,6 +223,17 @@
               }
             }
           ]
+        },
+        {
+          "slug": "web-backend",
+          "name": "Web Backend",
+          "currentVersion": "0.1",
+          "tagline": "Serve the OIP web application its APIs, on governed definitions.",
+          "description": "The backend of the OIP web application: the REST APIs the application calls, under authenticated access, delegating governed data to the SIE Definition Manager.",
+          "repos": [
+            "oip-web-backend"
+          ],
+          "features": []
         }
       ]
     },
@@ -498,17 +508,6 @@
           ]
         },
         {
-          "slug": "otel-collector",
-          "name": "OTel Collector",
-          "currentVersion": "1.0",
-          "tagline": "Collect the traces and logs SIE services emit through one shared OpenTelemetry receiver.",
-          "description": "A stock OpenTelemetry Collector deployment shared by the SIE services of a deployment, receiving their OTLP traces and logs and forwarding them to a debug sink or one configured OTLP backend. Receiver authentication and production-tuned configurations remain out of scope.",
-          "repos": [
-            "sie-otel-collector"
-          ],
-          "features": []
-        },
-        {
           "slug": "mcp",
           "name": "MCP",
           "currentVersion": "0.1",
@@ -527,30 +526,6 @@
               "milestone": {
                 "version": "1.0",
                 "label": "MVP/GA — Governed AI context for agents via MCP",
-                "ga": true
-              }
-            }
-          ]
-        },
-        {
-          "slug": "code-sourcer",
-          "name": "Code Sourcer",
-          "currentVersion": "0.0",
-          "tagline": "Turn inspected code revisions into evidence-backed definition proposals.",
-          "description": "The sourcer analyzes pinned repository revisions and prepares candidates for expert review. Source evidence describes the inspected revision; draft promotion and confirmation of deployed behavior are separate steps.",
-          "repos": [
-            "sie-code-sourcer"
-          ],
-          "features": [
-            {
-              "slug": "automatic-sourcing-from-code-repos",
-              "name": "GSM Definitions candidate sourcing from code repos",
-              "blurb": "Prepare typed, evidence-backed candidates from staged repository analysis. Each language, API-contract, SBOM and infrastructure adapter declares its coverage; candidates pass through review before draft promotion.",
-              "state": "planned",
-              "kind": "implementation",
-              "milestone": {
-                "version": "1.0",
-                "label": "MVP/GA — GSM Definitions automatic sourcing from code repos",
                 "ga": true
               }
             }
@@ -609,6 +584,30 @@
           ]
         },
         {
+          "slug": "code-sourcer",
+          "name": "Code Sourcer",
+          "currentVersion": "0.0",
+          "tagline": "Turn inspected code revisions into evidence-backed definition proposals.",
+          "description": "The sourcer analyzes pinned repository revisions and prepares candidates for expert review. Source evidence describes the inspected revision; draft promotion and confirmation of deployed behavior are separate steps.",
+          "repos": [
+            "sie-code-sourcer"
+          ],
+          "features": [
+            {
+              "slug": "automatic-sourcing-from-code-repos",
+              "name": "GSM Definitions candidate sourcing from code repos",
+              "blurb": "Prepare typed, evidence-backed candidates from staged repository analysis. Each language, API-contract, SBOM and infrastructure adapter declares its coverage; candidates pass through review before draft promotion.",
+              "state": "planned",
+              "kind": "implementation",
+              "milestone": {
+                "version": "1.0",
+                "label": "MVP/GA — GSM Definitions automatic sourcing from code repos",
+                "ga": true
+              }
+            }
+          ]
+        },
+        {
           "slug": "lm",
           "name": "LM",
           "currentVersion": "0.0",
@@ -631,6 +630,17 @@
               }
             }
           ]
+        },
+        {
+          "slug": "otel-collector",
+          "name": "OTel Collector",
+          "currentVersion": "1.0",
+          "tagline": "Collect the traces and logs SIE services emit through one shared OpenTelemetry receiver.",
+          "description": "A stock OpenTelemetry Collector deployment shared by the SIE services of a deployment, receiving their OTLP traces and logs and forwarding them to a debug sink or one configured OTLP backend. Receiver authentication and production-tuned configurations remain out of scope.",
+          "repos": [
+            "sie-otel-collector"
+          ],
+          "features": []
         }
       ]
     },
@@ -1271,100 +1281,6 @@
       ],
       "products": [
         {
-          "slug": "agentic-harness",
-          "name": "SAF Agentic Harness",
-          "currentVersion": "1.0",
-          "tagline": "Give local agentic work explicit steps, artifact checks and traceable decisions.",
-          "description": "On supported host adapters, the harness resolves workflow steps and model profiles, supplies instructions, checks mediated writes and records invocations, consistently across hosts. Checks cover declared schemas and Markdown metadata; writes are atomic and human approval is authenticated.",
-          "qualities": [
-            "qualified-model-routes",
-            "disclosure-limits"
-          ],
-          "repos": [
-            "saf-agentic-harness"
-          ],
-          "features": [
-            {
-              "slug": "workflows-steps-resolution",
-              "name": "Workflow & step resolution",
-              "blurb": "Resolve eligible workflow steps from configuration and journal outcomes on supported adapters, with dispatch handled by the host.",
-              "state": "delivered",
-              "kind": "implementation",
-              "milestone": {
-                "version": "1.0",
-                "label": "MVP/GA — resolution, injection, LLM routing, validation, authorization, logging",
-                "shipped": true,
-                "ga": true
-              }
-            },
-            {
-              "slug": "skills-instructions-prompt-injection",
-              "name": "Skill and instruction prompt injection",
-              "blurb": "Supply resolved instructions and skill-loading directives through supported adapters. Qualify delivery of pinned guidance and declared checks on target hosts; receiving instructions does not establish model adherence.",
-              "state": "delivered",
-              "kind": "implementation",
-              "milestone": {
-                "version": "1.0",
-                "label": "MVP/GA — resolution, injection, LLM routing, validation, authorization, logging",
-                "shipped": true,
-                "ga": true
-              }
-            },
-            {
-              "slug": "llm-resolution",
-              "name": "LLM resolution",
-              "blurb": "Select each step's model profile by its score on the capabilities the step needs, with the cost ranking, then the slug, breaking ties, and adapter mappings. Qualify routes using retained workload-specific quality, cost and disclosure evidence supplied by evaluators; ranking alone does not establish suitability.",
-              "state": "delivered",
-              "kind": "implementation",
-              "milestone": {
-                "version": "1.0",
-                "label": "MVP/GA — resolution, injection, LLM routing, validation, authorization, logging",
-                "shipped": true,
-                "ga": true
-              }
-            },
-            {
-              "slug": "artifact-validation",
-              "name": "Artifact validation",
-              "blurb": "Check mediated write sets against matched schemas before writing, with contract resolution and atomic writes. Scope: structured data and Markdown metadata; prose quality has a separate boundary.",
-              "state": "delivered",
-              "kind": "implementation",
-              "milestone": {
-                "version": "1.0",
-                "label": "MVP/GA — resolution, injection, LLM routing, validation, authorization, logging",
-                "shipped": true,
-                "ga": true
-              }
-            },
-            {
-              "slug": "step-authorization",
-              "name": "Agent write authorization",
-              "blurb": "Check registered-agent resource/action grants and reject dirty target baselines. Mandate review binds least-authority grants to scope and expiry; authenticated human approval remains a separate decision gate.",
-              "state": "delivered",
-              "kind": "implementation",
-              "milestone": {
-                "version": "1.0",
-                "label": "MVP/GA — resolution, injection, LLM routing, validation, authorization, logging",
-                "shipped": true,
-                "ga": true
-              }
-            },
-            {
-              "slug": "logging",
-              "name": "Logging",
-              "blurb": "Trace applicable harness invocations in correlated per-session JSONL journals. Coverage is limited to captured calls; synchronization, integrity and recovery are separate controls.",
-              "state": "delivered",
-              "kind": "implementation",
-              "milestone": {
-                "version": "1.0",
-                "label": "MVP/GA — resolution, injection, LLM routing, validation, authorization, logging",
-                "shipped": true,
-                "ga": true
-              }
-            }
-          ]
-        },
-        {
           "slug": "safe-agentic-organization",
           "name": "SAF Agentic Organization",
           "currentVersion": "1.0.0",
@@ -1477,6 +1393,111 @@
               }
             }
           ]
+        },
+        {
+          "slug": "agentic-harness",
+          "name": "SAF Agentic Harness",
+          "currentVersion": "1.0",
+          "tagline": "Give local agentic work explicit steps, artifact checks and traceable decisions.",
+          "description": "On supported host adapters, the harness resolves workflow steps and model profiles, supplies instructions, checks mediated writes and records invocations, consistently across hosts. Checks cover declared schemas and Markdown metadata; writes are atomic and human approval is authenticated.",
+          "qualities": [
+            "qualified-model-routes",
+            "disclosure-limits"
+          ],
+          "repos": [
+            "saf-agentic-harness"
+          ],
+          "features": [
+            {
+              "slug": "workflows-steps-resolution",
+              "name": "Workflow & step resolution",
+              "blurb": "Resolve eligible workflow steps from configuration and journal outcomes on supported adapters, with dispatch handled by the host.",
+              "state": "delivered",
+              "kind": "implementation",
+              "milestone": {
+                "version": "1.0",
+                "label": "MVP/GA — resolution, injection, LLM routing, validation, authorization, logging",
+                "shipped": true,
+                "ga": true
+              }
+            },
+            {
+              "slug": "skills-instructions-prompt-injection",
+              "name": "Skill and instruction prompt injection",
+              "blurb": "Supply resolved instructions and skill-loading directives through supported adapters. Qualify delivery of pinned guidance and declared checks on target hosts; receiving instructions does not establish model adherence.",
+              "state": "delivered",
+              "kind": "implementation",
+              "milestone": {
+                "version": "1.0",
+                "label": "MVP/GA — resolution, injection, LLM routing, validation, authorization, logging",
+                "shipped": true,
+                "ga": true
+              }
+            },
+            {
+              "slug": "llm-resolution",
+              "name": "LLM resolution",
+              "blurb": "Select each step's model profile by its score on the capabilities the step needs, with the cost ranking, then the slug, breaking ties, and adapter mappings. Qualify routes using retained workload-specific quality, cost and disclosure evidence supplied by evaluators; ranking alone does not establish suitability.",
+              "state": "delivered",
+              "kind": "implementation",
+              "milestone": {
+                "version": "1.0",
+                "label": "MVP/GA — resolution, injection, LLM routing, validation, authorization, logging",
+                "shipped": true,
+                "ga": true
+              }
+            },
+            {
+              "slug": "artifact-validation",
+              "name": "Artifact validation",
+              "blurb": "Check mediated write sets against matched schemas before writing, with contract resolution and atomic writes. Scope: structured data and Markdown metadata; prose quality has a separate boundary.",
+              "state": "delivered",
+              "kind": "implementation",
+              "milestone": {
+                "version": "1.0",
+                "label": "MVP/GA — resolution, injection, LLM routing, validation, authorization, logging",
+                "shipped": true,
+                "ga": true
+              }
+            },
+            {
+              "slug": "step-authorization",
+              "name": "Agent write authorization",
+              "blurb": "Check registered-agent resource/action grants and reject dirty target baselines. Mandate review binds least-authority grants to scope and expiry; authenticated human approval remains a separate decision gate.",
+              "state": "delivered",
+              "kind": "implementation",
+              "milestone": {
+                "version": "1.0",
+                "label": "MVP/GA — resolution, injection, LLM routing, validation, authorization, logging",
+                "shipped": true,
+                "ga": true
+              }
+            },
+            {
+              "slug": "logging",
+              "name": "Logging",
+              "blurb": "Trace applicable harness invocations in correlated per-session JSONL journals. Coverage is limited to captured calls; synchronization, integrity and recovery are separate controls.",
+              "state": "delivered",
+              "kind": "implementation",
+              "milestone": {
+                "version": "1.0",
+                "label": "MVP/GA — resolution, injection, LLM routing, validation, authorization, logging",
+                "shipped": true,
+                "ga": true
+              }
+            }
+          ]
+        },
+        {
+          "slug": "saf-agent",
+          "name": "SAF Agent",
+          "currentVersion": "0.1",
+          "tagline": "The native runtime of SAF: a Python host of the Agentic Harness.",
+          "description": "The agent runtime of SAF: a Python host of the Agentic Harness, imported natively, that runs the agents of an agentic organization and a conversational dispatcher on one loop, with the SAF workspace (Git) as its only persistence.",
+          "repos": [
+            "saf-agent"
+          ],
+          "features": []
         }
       ]
     }

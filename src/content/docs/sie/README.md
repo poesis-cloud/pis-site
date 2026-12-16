@@ -13,11 +13,11 @@ What Kubernetes is to software infrastructures, the Systemic Intelligence Engine
 
 - **[Definition Manager](definition-manager/README.md)** — the authoritative API, lifecycle enforcer, and store of every governed GSM Definition; the heart of the engine.
 - **[Definition Operator](operator/README.md)** — the GSM Definition runtime, evaluating Norms and executing Mechanisms. *Documentation in construction.*
-- **[OTel Collector](otel-collector/README.md)** — the shared OpenTelemetry collector receiving the traces and logs of the SIE services. *Documentation in construction.*
 - **[MCP](mcp/README.md)** — the Model Context Protocol server giving AI agents governed SIE context. *Documentation in construction.*
-- **[Code Sourcer](code-sourcer/README.md)** — sources definitions from code repositories, API contracts, and infrastructure, posting them as contributions to the Blackboard Manager. *Documentation in construction.*
 - **[Blackboard Manager](blackboard-manager/README.md)** — the collaborative definition-sourcing service, with sealed blackboards, a byte-stable contribution lifecycle, and an append-only audit ledger; every sourced definition enters the model as an evidence-backed DRAFT contribution, so a human remains the trust boundary. *Documentation in construction.*
+- **[Code Sourcer](code-sourcer/README.md)** — sources definitions from code repositories, API contracts, and infrastructure, posting them as contributions to the Blackboard Manager. *Documentation in construction.*
 - **[LM](lm/README.md)** — the SIE language model: language models trained on GSM / SIE governed context and tested against the same models given any other context. *Documentation in construction.*
+- **[OTel Collector](otel-collector/README.md)** — the shared OpenTelemetry collector receiving the traces and logs of the SIE services. *Documentation in construction.*
 
 ## Engine capabilities
 

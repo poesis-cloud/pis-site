@@ -35,13 +35,13 @@ The reference implementation of GSM: the engine that hosts governed definitions,
   - [Features](sie/definition-manager/features.md) — the capability catalogue
 - **[Definition Operator](sie/operator/README.md)** — the GSM Definition runtime for Norms and Mechanisms. *Documentation in construction.*
   - [Features](sie/operator/features.md) — the capability catalogue
-- **[OTel Collector](sie/otel-collector/README.md)** — the shared OpenTelemetry collector for the SIE services. *Documentation in construction.*
 - **[MCP](sie/mcp/README.md)** — the Model Context Protocol server giving AI agents governed SIE context. *Documentation in construction.*
-- **[Code Sourcer](sie/code-sourcer/README.md)** — client pipeline that sources IT artifacts — code, API contracts, infrastructure — into governed GSM definitions on the Blackboard Manager. *Documentation in construction.*
-  - [Features](sie/code-sourcer/features.md) — the capability catalogue
 - **[Blackboard Manager](sie/blackboard-manager/README.md)** — collaborative definition-sourcing service with a sealed, byte-stable contribution lifecycle and an append-only audit ledger. *Documentation in construction.*
   - [Features](sie/blackboard-manager/features.md) — the capability catalogue
+- **[Code Sourcer](sie/code-sourcer/README.md)** — client pipeline that sources IT artifacts — code, API contracts, infrastructure — into governed GSM definitions on the Blackboard Manager. *Documentation in construction.*
+  - [Features](sie/code-sourcer/features.md) — the capability catalogue
 - **[LM](sie/lm/README.md)** — the SIE language model, grounded in GSM / SIE governed context. *Documentation in construction.*
+- **[OTel Collector](sie/otel-collector/README.md)** — the shared OpenTelemetry collector for the SIE services. *Documentation in construction.*
 - [Engine capabilities](sie/roadmap.md) — the capabilities the engine shares across the SIE products
 
 ### [GSM — the standard](gsm/README.md)

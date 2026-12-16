@@ -145,8 +145,8 @@ test('Knowledge content and catalog data are byte-identical to the published bas
   // (Clément Cazaud: an article on that model, named V2R for Vision, Relations, Regulation); on 15 December, the lifecycle of
   // SAF as decided that day (poesis#64: the two registries of Integrate, the workspace in Run, the one plugin), and SIS and
   // SIM merged into SIE (Clément Cazaud: « SIS and SIM merge into SIE »); on 16 December, the articles name the SIE Blackboard
-  // Manager.
-  assert.deepEqual(manifest.revisions.map((revision) => revision.date), ['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-04', '2026-12-04', '2026-12-05', '2026-12-15', '2026-12-15', '2026-12-16']);
+  // Manager, and the products of each solution follow his architecture slide (SIE by flow, OIP's Web Backend).
+  assert.deepEqual(manifest.revisions.map((revision) => revision.date), ['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-04', '2026-12-04', '2026-12-05', '2026-12-15', '2026-12-15', '2026-12-16', '2026-12-16']);
   for (const revision of manifest.revisions) assert.deepEqual(revision.files.filter((path) => !(path in manifest.files)), [], revision.date);
   for (const revision of manifest.revisions) for (const path of revision.removed ?? []) {
     assert.ok(!(path in manifest.files), path);
@@ -1352,18 +1352,19 @@ builtTest('the home page states the offer with its category, opens on getting st
     [4, 'Software solutions', 'Solutions of the Poesis platform, each a set of products, SAF itself among them.'],
     [countedProducts.length, 'Products', 'The products of those solutions, as the platform map gives them.'],
     [countedFeatures.length, 'Features', 'What those products do, feature by feature, on the platform map.'],
-    // SIE with the products of SIS and SIM since 15 December 2026, their repositories counted on 16 December.
-    [17, 'Repositories', 'The repositories of those products, on GitHub.'],
-    [83635, 'Lines of code', 'Across those repositories, private and public.'],
-    [2692, 'Tests', 'Unit and functional, across those repositories.'],
+    // SIE with the products of SIS and SIM since 15 December 2026, their repositories counted on 16 December; SAF Agent
+    // counted that night.
+    [18, 'Repositories', 'The repositories of those products, on GitHub.'],
+    [85957, 'Lines of code', 'Across those repositories, private and public.'],
+    [2707, 'Tests', 'Unit and functional, across those repositories.'],
   ]);
-  assert.deepEqual([Object.values(codeAndTests).reduce((total, entry) => total + entry.code, 0), Object.values(codeAndTests).reduce((total, entry) => total + entry.tests, 0)], [83635, 2692]);
+  assert.deepEqual([Object.values(codeAndTests).reduce((total, entry) => total + entry.code, 0), Object.values(codeAndTests).reduce((total, entry) => total + entry.tests, 0)], [85957, 2707]);
   assert.ok(Object.keys(codeAndTests).every((repo) => groundingRepositories.includes(repo)));
   assert.equal(groundingBuilds.find((item) => item.name === 'Repositories').more, 'Fifteen of them are open source, the SAF Agentic Harness and the SAF Agentic Organization among them.');
   const safProducts = platformSolutions.find((solution) => solution.slug === 'saf').products;
-  assert.equal(groundingBuilds.find((item) => item.name === 'Products').more, 'SAF’s are three: the SAF Agentic Harness, the SAF Agentic Organization and the SAF Agentic Organization Manager.');
-  assert.deepEqual(safProducts.map((product) => product.name), ['SAF Agentic Harness', 'SAF Agentic Organization', 'SAF Agentic Organization Manager']);
-  const harnessFeatures = safProducts[0].features.map((feature) => feature.name);
+  assert.equal(groundingBuilds.find((item) => item.name === 'Products').more, 'SAF’s are four: the SAF Agentic Organization, the SAF Agentic Organization Manager, the SAF Agentic Harness and the SAF Agent.');
+  assert.deepEqual(safProducts.map((product) => product.name), ['SAF Agentic Organization', 'SAF Agentic Organization Manager', 'SAF Agentic Harness', 'SAF Agent']);
+  const harnessFeatures = safProducts.find((product) => product.slug === 'agentic-harness').features.map((feature) => feature.name);
   assert.deepEqual([harnessFeatures.length, harnessFeatures[0], harnessFeatures.at(-1)], [6, 'Workflow & step resolution', 'Logging']);
   assert.equal(groundingBuilds.find((item) => item.name === 'Features').more, 'For example, the 6 of the SAF Agentic Harness, from workflow and step resolution to logging.');
   assert.ok(groundingBuilds.every((item) => !/open source repositories/.test(item.name)));
