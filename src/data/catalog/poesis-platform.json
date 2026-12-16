@@ -86,13 +86,14 @@
           "name": "Web Application",
           "currentVersion": "0.1",
           "tagline": "Bring IT definitions, evidence and decisions into one shared workspace.",
-          "description": "The authenticated application connects inventory authoring, ontology composition, scoped appraisal, impact analysis and cited copilot answers through the BFF and SIE, with tenant/object access controls.",
+          "description": "The authenticated web application, its frontend and its backend in one product: it connects inventory authoring, ontology composition, scoped appraisal, impact analysis and cited copilot answers through its backend and SIE, with tenant/object access controls.",
           "qualities": [
             "authenticated-by-default",
             "role-and-attribute-access"
           ],
           "repos": [
-            "oip-web-frontend"
+            "oip-web-frontend",
+            "oip-web-backend"
           ],
           "features": [
             {
@@ -223,17 +224,6 @@
               }
             }
           ]
-        },
-        {
-          "slug": "web-backend",
-          "name": "Web Backend",
-          "currentVersion": "0.1",
-          "tagline": "Serve the OIP web application its APIs, on governed definitions.",
-          "description": "The backend of the OIP web application: the REST APIs the application calls, under authenticated access, delegating governed data to the SIE Definition Manager.",
-          "repos": [
-            "oip-web-backend"
-          ],
-          "features": []
         }
       ]
     },
@@ -509,7 +499,7 @@
         },
         {
           "slug": "mcp",
-          "name": "MCP",
+          "name": "MCP Server",
           "currentVersion": "0.1",
           "tagline": "Give AI agents governed definition context through the Model Context Protocol.",
           "description": "The Model Context Protocol server for SIE: MCP access to policy-filtered, pinned definitions and bounded operations.",
