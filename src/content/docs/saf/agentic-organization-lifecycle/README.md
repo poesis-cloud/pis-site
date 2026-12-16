@@ -7,7 +7,7 @@ nav_order: 1
 
 The lifecycle of an agentic organization, the same at each scope of [the agentic transformation](../agentic-transformation/README.md): it is built, integrated with your environment, then run, and what its runs show goes back to its build. One tool carries the three phases, the organization manager, a command for each step.
 
-> An organization is built, integrated and run with one tool, the organization manager, which the organization's plugin carries.
+> An organization is built, integrated and run with one tool, the organization manager, installed on its own.
 
 | Phase | What it does | Its commands |
 | --- | --- | --- |

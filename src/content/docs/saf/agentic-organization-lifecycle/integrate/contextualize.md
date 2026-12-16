@@ -15,7 +15,7 @@ saf integrate contextualize <command> [options]
 
 - **Bind a tool to steps.** `saf integrate contextualize add tracker --mcp-server jira --step delivery/plan-sprint --step delivery/review-sprint --instruction ./tools/jira.md --skill jira-search` binds your tracker to two steps of the delivery workflow. A tool is reached one of three ways: an MCP server, by the name your team's AI assistants give it (`--mcp-server`); a tool of the AI assistant itself (`--host-tool`); or a program run in the shell (`--program`).
 - **Say how to use it.** A tool comes with its instructions and its skills, which say how to use the tool, never what a step delivers: that stays the organization's. At each step bound to the tool, the harness gives the step's agent these instructions and skills; whether the agent uses the tool there is its own judgment.
-- **Keep everything else out.** At a step, an agent calls only its own tools, the commands of SAF and the tools the registry binds to that step: the harness refuses any other, a program run in the shell included. An agent gets a tool only at the steps it owns.
+- **Keep everything else out.** At a step, an agent calls only its own tools, the harness's commands and the tools the registry binds to that step: the harness refuses any other, a program run in the shell included. An agent gets a tool only at the steps it owns. The organization manager is one of these tools: declare it as a program and bind it to the steps that need it, those of autopoiesis for example.
 - **Keep it tidy.** `list`, `edit` and `remove` change the registry only. A binding that does not resolve, a step, an instruction or a skill the registry names and cannot find, is refused.
 
 ## Options

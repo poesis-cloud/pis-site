@@ -7,7 +7,7 @@ nav_order: 2
 
 Fit an organization to your environment before your team runs it, in three commands: the context tools bound to its steps, the intelligence models it uses, and a test. The organization itself does not change: the two registries Integrate writes are your team's, in its [workspace](../run/workspace.md). Your team's members integrate nothing: they run the organization as it was integrated.
 
-> An organization is built, integrated and run with one tool, the organization manager, which the organization's plugin carries.
+> An organization is built, integrated and run with one tool, the organization manager, installed on its own.
 
 ## 1. Contextualize
 

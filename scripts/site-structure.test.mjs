@@ -145,8 +145,9 @@ test('Knowledge content and catalog data are byte-identical to the published bas
   // (Clément Cazaud: an article on that model, named V2R for Vision, Relations, Regulation); on 15 December, the lifecycle of
   // SAF as decided that day (poesis#64: the two registries of Integrate, the workspace in Run, the one plugin), and SIS and
   // SIM merged into SIE (Clément Cazaud: « SIS and SIM merge into SIE »); on 16 December, the articles name the SIE Blackboard
-  // Manager, and the products of each solution follow his architecture slide (SIE by flow, OIP's Web Backend).
-  assert.deepEqual(manifest.revisions.map((revision) => revision.date), ['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-04', '2026-12-04', '2026-12-05', '2026-12-15', '2026-12-15', '2026-12-16', '2026-12-16']);
+  // Manager, the products of each solution follow his architecture slide (SIE by flow, OIP's Web Backend, SAF's four),
+  // and the organization manager is installed on its own (SAF's R21 of 16 December).
+  assert.deepEqual(manifest.revisions.map((revision) => revision.date), ['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-04', '2026-12-04', '2026-12-05', '2026-12-15', '2026-12-15', '2026-12-16', '2026-12-16', '2026-12-16']);
   for (const revision of manifest.revisions) assert.deepEqual(revision.files.filter((path) => !(path in manifest.files)), [], revision.date);
   for (const revision of manifest.revisions) for (const path of revision.removed ?? []) {
     assert.ok(!(path in manifest.files), path);

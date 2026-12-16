@@ -1269,7 +1269,7 @@
         {
           "slug": "organization-lifecycle",
           "name": "Build, integrate and run an organization",
-          "blurb": "Build an organization (generate, validate, test, package, publish), integrate it into its environment (its context tools bound to its steps, its intelligence models, a trial) and run it (its workspace, observe the runs, feed back what they show) with one tool, the organization manager, which the organization’s plugin carries.",
+          "blurb": "Build an organization (generate, validate, test, package, publish), integrate it into its environment (its context tools bound to its steps, its intelligence models, a trial) and run it (its workspace, observe the runs, feed back what they show) with one tool, the organization manager, installed on its own.",
           "state": "planned",
           "kind": "implementation",
           "features": [
@@ -1357,7 +1357,7 @@
           "name": "SAF Agentic Organization Manager",
           "currentVersion": "0.0",
           "tagline": "Build, integrate and run an agentic organization with one tool.",
-          "description": "The one tool that builds an organization (generate, validate, test, package, publish), integrates it into your environment (your context tools bound to its steps, your intelligence models, a trial) and runs it (your team’s workspace, observe the runs, feed back what they show), used by a person, a pipeline or the organization’s own agents, which never run the workspace and never write a registry; the organization’s plugin carries it.",
+          "description": "The one tool that builds an organization (generate, validate, test, package, publish), integrates it into your environment (your context tools bound to its steps, your intelligence models, a trial) and runs it (your team’s workspace, observe the runs, feed back what they show), used by a person, a pipeline or the organization’s own agents, which never run the workspace and never write a registry; it is installed on its own.",
           "features": [
             {
               "slug": "build",

@@ -7,7 +7,7 @@ nav_order: 1
 
 Build an agentic organization with the organization manager, in five commands, from what defines it: written procedures, templates and role descriptions, as they are today.
 
-> An organization is built, integrated and run with one tool, the organization manager, which the organization's plugin carries.
+> An organization is built, integrated and run with one tool, the organization manager, installed on its own.
 
 ## What an organization is made of
 
@@ -45,7 +45,7 @@ Run every workflow end to end through the real harness, on a scripted model: no 
 
 ## 4. Package
 
-Package one plugin, which carries your organization and everything else of SAF. [`saf build package`](package.md)
+Package one plugin for each AI assistant you name, which carries your organization, the harness and the Host Adapter. [`saf build package`](package.md)
 
 ## 5. Publish
 

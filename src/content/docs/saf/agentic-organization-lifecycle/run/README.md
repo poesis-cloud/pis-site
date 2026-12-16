@@ -7,7 +7,7 @@ nav_order: 3
 
 Run the organization on real work, and let it develop itself from what its runs show: your team runs it in its AI assistant, in its workspace, and the run phase has three steps, workspace, observe and feedback. How a run executes, from a request to its human gate, is its use, not its management: [Running workflows](../../usage.md).
 
-> An organization is built, integrated and run with one tool, the organization manager, which the organization's plugin carries.
+> An organization is built, integrated and run with one tool, the organization manager, installed on its own.
 
 ## 1. Workspace
 

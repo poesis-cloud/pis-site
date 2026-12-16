@@ -6,7 +6,7 @@ nav_section: Products
 
 # SAF Agentic Organization Manager
 
-The **SAF Agentic Organization Manager** is the one tool that builds, integrates and runs an agentic organization. A builder uses it, and so do the people and the pipelines of a team that runs an organization, and the organization's own agents, when it develops itself. The organization's plugin carries it: whoever installs an organization has its manager.
+The **SAF Agentic Organization Manager** is the one tool that builds, integrates and runs an agentic organization. A builder uses it, and so do the people and the pipelines of a team that runs an organization, and the organization's own agents, when it develops itself. It is a Python package installed on its own: by whoever builds, by the CI, and where agents use it. A team declares it in its tool registry and binds it to the steps that need it, those of autopoiesis for example; agents reach it nowhere else. An organization declares the versions of the manager it works with, and a manager outside them refuses it.
 
 ---
 
@@ -28,7 +28,9 @@ Every command takes the same options (`--json`, `--dry-run`, `--yes`) and ends w
 
 ## Modules and extensions
 
-Each command of a phase is a module of the manager, served by one command of its command line: `saf build package` is the Package module. Every module can be extended. An extension of a module is a Python library that implements a Python interface the module defines: the module depends on that interface, never on an extension. Each AI assistant, for example, is an extension of Package, which the [Host Adapter](../agentic-harness/README.md#the-host-adapter) provides. The manager is written in object-oriented Python.
+Each command of a phase is a module of the manager, served by one command of its command line: `saf build package` is the Package module. Every module can be extended. An extension of a module is a Python library that implements a Python interface the module defines: the module depends on that interface, never on an extension. Each AI assistant, for example, is a host: an extension of the manager that the [Host Adapter](../agentic-harness/README.md#the-host-adapter) provides, used by Package and by the other modules that need the host. The manager is written in object-oriented Python.
+
+A command chooses its extensions by flags only, for example `saf build package --host claude-code --host github-copilot`: nothing is declared in advance. A module opens a point of extension only where its use cases show value: today a host (Package, both Tests, Contextualize, Cognify and Workspace), a Git platform (Workspace, GitHub first), a marketplace (Publish, a marketplace in a Git repository first) and rules (Validate, the manager's own analysis first).
 
 ## In this section
 
