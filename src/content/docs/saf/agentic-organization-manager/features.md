@@ -23,7 +23,7 @@ What the manager does, step by step. Each step has its page in the lifecycle of 
 
 | Step | Features |
 |---|---|
-| [Contextualize](../agentic-organization-lifecycle/integrate/contextualize.md) | The registry of the context tools that make up the workspace; the set-up of the workspace for a team; a pipeline that checks the artifacts of the workspace on each pull request, and an optional hook before a commit |
+| [Contextualize](../agentic-organization-lifecycle/integrate/contextualize.md) | The set-up of the workspace, Git repositories of its own, for a team; the registry of your context tools, outside the workspace; a pipeline that checks the artifacts of the workspace on each pull request, and an optional hook before a commit |
 | [Cognify](../agentic-organization-lifecycle/integrate/cognify.md) | Ratings of your intelligence models on the capabilities the harness exposes, by your own judgment |
 | [Test](../agentic-organization-lifecycle/integrate/test.md) | A trial of the organization with your tools and your models, before your team runs it |
 

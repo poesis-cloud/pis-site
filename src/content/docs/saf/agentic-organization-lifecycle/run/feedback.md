@@ -15,7 +15,7 @@ saf run feedback contribute <change> [options]
 
 - **Let the organization find its pain points.** Its orchestrators record, at the end of a run, what was hard: the step, the signal, the evidence. You can also tell an orchestrator what was hard; it writes it down as a pain point. These workflows, their thresholds and their artifact kinds are part of the organization, written by its publisher, and run in your AI assistant.
 - **Turn one into a change.** The change workflow of the organization runs on a branch of your fork: its agents generate the files of the change with [`saf build generate --from-feedback`](../build/generate.md), then validate and test it with [`saf build validate`](../build/validate.md) and [`saf build test`](../build/test.md). The holder of the organization's gate decides, and another person reviews the pull request.
-- **Ship it to the whole team.** On the merge, the pipeline of your team runs [`saf build`](../build/README.md), then [`saf build publish --marketplace`](../build/publish.md): no agent holds that right. The folder of artifact files records the version it expects, each member is told which update to take, and runs in flight finish on the version they started with.
+- **Ship it to the whole team.** On the merge, the pipeline of your team runs [`saf build`](../build/README.md), then [`saf build publish --marketplace`](../build/publish.md): no agent holds that right. The workspace records the version it expects, each member is told which update to take, and runs in flight finish on the version they started with.
 - **Give back.** `saf run feedback contribute <change>` proposes a change that is useful beyond your team to the publisher of the organization you started from, as an open source contribution.
 
 ## Options

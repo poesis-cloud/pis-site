@@ -3555,7 +3555,7 @@
       "slug": "value:saf/agentic-organization-manager/02",
       "originalTitle": "Your tools, your models.",
       "title": "Integrate it with your own tools and models.",
-      "body": "Register the context tools that make up its workspace and rate your own intelligence models: no tool and no model catalog imposed."
+      "body": "Set up its workspace in your own Git repositories, register the context tools its steps need, and rate your own intelligence models: no tool and no model catalog imposed."
     },
     {
       "slug": "value:saf/agentic-organization-manager/03",

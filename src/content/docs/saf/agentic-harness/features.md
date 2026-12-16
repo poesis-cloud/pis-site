@@ -16,9 +16,10 @@ What the harness does, feature by feature. Where its controls stop is in [Limits
 | LLM resolution | `resolve-step-model` scores the model catalog against each step's capability weights; each adapter binds the profile to a host model and refuses an unbound catalog |
 | Condition checks | Preconditions gate the dispatch; delivery and postconditions decide the step outcome; a typed [condition language](conditions.md) checked when the configuration loads |
 | Organization contracts | A contract for every kind of constituent of an organization, its agents, skills, instructions, workflows, artifact kinds and access control list, which [Validate](../agentic-organization-lifecycle/build/validate.md) checks |
-| A workspace of context tools | The workspace made of the tools registered at [Contextualize](../agentic-organization-lifecycle/integrate/contextualize.md): each write into a tool checked before it is made, the tools read to evaluate the conditions of a step; the harness never writes into a tool |
+| A workspace of Git repositories | The artifacts of the organization in Git repositories of its own, several when it needs them, whose consistency the harness ensures; every step delivers one artifact there, and conditions read nothing else |
+| Context tools outside the workspace | The tools registered at [Contextualize](../agentic-organization-lifecycle/integrate/contextualize.md), MCP servers of a tracker, a wiki or a code host: agents read and write in them as they want, and the harness answers for nothing there; a step records what it did there in the artifact it delivers |
 | Tools given to each step | Each step receives the tools its declared context needs |
-| Agent write authorization | Every write authorized per path and per action, creation, update or deletion, against the access control list |
+| Agent write authorization | Every write into the workspace authorized per path and per action, creation, update or deletion, against the access control list |
 | Artifact validation | The writes of one tool call validated as one set against JSON Schema contracts; a valid set becomes one commit, an invalid one is reverted whole |
 | Step transactions | Step refs, artifact locks, and promotion of a passing step instance by one compare-and-swap ([Write governance](write-governance.md)) |
 | Logging | One append-only JSONL log per orchestrator or worker session; one entry per completed function call |

@@ -45,7 +45,7 @@ Each part of the definition becomes a part of the agentic organization ([what an
 | A rule | Instructions the agents follow, and the checks the harness makes before each write |
 | A decision | The human gate that ends the workflow |
 | Who may do what | The rights of each role |
-| A tool | A context tool of its workspace, registered when it is [integrated](../agentic-organization-lifecycle/integrate/README.md) |
+| A tool | A context tool, registered when the organization is [integrated](../agentic-organization-lifecycle/integrate/README.md); what is done there is recorded in an artifact |
 
 What is written becomes what the agents follow, under the control of the harness. Much of what people find wrong in a way of working, its waits and its hand-offs, fades once agents carry it; what remains shows in the runs, and the organization changes it with everyone who works in it.
 

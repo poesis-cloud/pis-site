@@ -142,8 +142,9 @@ test('Knowledge content and catalog data are byte-identical to the published bas
   // selects a model, by capability, the cheaper only between equals (Clément Cazaud, on the answer about AI costs); that
   // evening, the texts of the catalog, six insights and the comparisons said as done ("act as if it were done", then
   // "yes, everywhere"); on 5 December, a note added, V2R, the organizational model of the autonomous enterprise
-  // (Clément Cazaud: an article on that model, named V2R for Vision, Relations, Regulation).
-  assert.deepEqual(manifest.revisions.map((revision) => revision.date), ['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-04', '2026-12-04', '2026-12-05']);
+  // (Clément Cazaud: an article on that model, named V2R for Vision, Relations, Regulation); on 9 December, the workspace
+  // as Git repositories, the context tools outside it (Clément Cazaud, 7 December 2026, and « Go selon tes recos »).
+  assert.deepEqual(manifest.revisions.map((revision) => revision.date), ['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-04', '2026-12-04', '2026-12-05', '2026-12-09']);
   for (const revision of manifest.revisions) assert.deepEqual(revision.files.filter((path) => !(path in manifest.files)), [], revision.date);
   for (const revision of manifest.revisions) for (const path of revision.removed ?? []) {
     assert.ok(!(path in manifest.files), path);
@@ -952,13 +953,14 @@ builtTest('the home page states the offer with its category, opens on getting st
   // "Agent runtime et SAF as plugin: met les en pastille sur le bord de leur cadre respectif"); the plugin "SAF as nerve
   // plugin" since that evening (« label: SAF as nerf plugin (if english) »: nerf, in English, is nerve).
   assert.equal(elements(runtimeFrame, (node) => hasClass(node, 'plugin')).length, 1);
-  assert.deepEqual(elements(runtimeFrame, (node) => hasClass(node, 'lv__pill')).map((node) => clean(text(node))), ['SAF as nerve plugin', 'Agent Runtime']);
+  // Your context tools in a frame of their own under the agent runtime, named the same way (9 December 2026).
+  assert.deepEqual(elements(runtimeFrame, (node) => hasClass(node, 'lv__pill')).map((node) => clean(text(node))), ['SAF as nerve plugin', 'Agent Runtime', 'Your context tools']);
   // The three products of SAF, without their prefix (the same day: "Enlève SAF en tant que prefix des 3 composants du
   // plugin"), each a title, each with what it shows of itself.
   const products = elements(runtimeFrame, (node) => hasClass(node, 'lv__product'));
   assert.deepEqual(products.map((node) => clean(text(node))), ['Agentic Organization', 'Agentic Harness', 'Agentic Workspace']);
   for (const heading of products) assert.equal(heading.tagName, 'h3');
-  assert.deepEqual(elements(runtimeFrame, (node) => hasClass(node, 'lv__label')).map((node) => clean(text(node))), ['Constituents', 'Commands', 'Your context tools']);
+  assert.deepEqual(elements(runtimeFrame, (node) => hasClass(node, 'lv__label')).map((node) => clean(text(node))), ['Constituents', 'Commands', 'Artifacts in your Git repositories']);
   // What the visitor sees: no manager, no word on the adapter nor on what passes along a line (the same day: "enlève les
   // labels adapter et artifact i/o"). The adapter keeps its name for a screen reader.
   const visible = (node) => (node.nodeName === '#text' ? node.value : hasClass(node, 'sr-only') ? '' : (node.childNodes ?? []).map(visible).join(''));
@@ -993,22 +995,39 @@ builtTest('the home page states the offer with its category, opens on getting st
     for (const taken of (attr(item, 'data-takes') ?? '').split('|').filter(Boolean)) assert.ok(homeOrder.includes(taken), taken);
   }
   assert.equal(elements(solution, (node) => hasAttr(node, 'data-delivery-status') || node.tagName === 'a' && !hasClass(node, 'btn')).length, 0);
-  // Your context tools, behind the adapter (the visitor's own, as the window is "Your AI Assistant"; 2 December 2026),
-  // three since 3 December 2026, the reference framework "Ref framework" since 6 December 2026; each with its newest
-  // artifact, by its own name, its address a real URI (2 December 2026: "a real URI, technically conformant to the
-  // standards"), an issue's shortened (3 December 2026: "you can shorten it").
+  // The workspace and your context tools apart (Clément Cazaud, 7 December 2026: « on va distinguer workspace qui est un
+  // ensemble de repos git dont le harness assure la consistence [...] et les serveurs MCP sur lesquels les agents font ce
+  // qu'ils veulent, en lecture ou écriture, lesquels le harness n'est responsable de rien »). Behind the adapter, the
+  // workspace, the artifacts in your Git repositories, by kind; under the agent runtime, your context tools, the
+  // visitor's own (2 December 2026), three since 3 December 2026, the reference framework "Ref framework" since 6
+  // December 2026. Each with its newest artifact or record, by its own name, its address a real URI (2 December 2026: "a
+  // real URI, technically conformant to the standards"), an issue's shortened (3 December 2026: "you can shorten it").
   const toolItems = elements(runtimeFrame, (node) => hasAttr(node, 'data-tool'));
-  assert.deepEqual(toolItems.map((node) => attr(node, 'data-tool')), ['backlog', 'reference-framework', 'code']);
-  assert.deepEqual(toolItems.map((node) => clean(visible(elements(node, (child) => hasClass(child, 'lv__tool-name'))[0]))), ['Backlog', 'Ref framework', 'Code']);
-  assert.deepEqual(toolItems.map((node) => elements(node, (child) => hasClass(child, 'lv__artifact')).map((child) => clean(text(child)))), [['PAY-142'], ['api-rules.md'], ['save-cart.ts']]);
-  const schemes = { backlog: 'https://acme.atlassian.net/PAY-', 'reference-framework': 'file:///', code: 'file:///' };
+  assert.deepEqual(toolItems.map((node) => [attr(node, 'data-place'), attr(node, 'data-tool')]), [
+    ['workspace', 'feature'], ['workspace', 'story'], ['workspace', 'code-change'],
+    ['context', 'backlog'], ['context', 'reference-framework'], ['context', 'code-host'],
+  ]);
+  assert.deepEqual(toolItems.map((node) => clean(visible(elements(node, (child) => hasClass(child, 'lv__tool-name'))[0]))), ['Features', 'Stories', 'Code changes', 'Backlog', 'Ref framework', 'Code host']);
+  assert.deepEqual(toolItems.map((node) => elements(node, (child) => hasClass(child, 'lv__artifact')).map((child) => clean(text(child)))), [['save-cart.md'], ['cart-ttl.md'], ['cart-api.md'], ['PAY-142'], ['api-rules'], ['pull/407']]);
+  const schemes = { feature: 'file:///features/', story: 'file:///stories/', 'code-change': 'file:///code-changes/', backlog: 'https://acme.atlassian.net/PAY-', 'reference-framework': 'https://acme.atlassian.net/wiki/', 'code-host': 'https://github.com/acme/payments/pull/' };
   for (const item of toolItems) {
     for (const artifact of elements(item, (child) => hasClass(child, 'lv__artifact'))) assert.ok(attr(artifact, 'data-uri').startsWith(schemes[attr(item, 'data-tool')]), attr(artifact, 'data-uri'));
   }
+  // The frame of your context tools is apart from the plugin: none of them is in it.
+  const pluginFrame = elements(runtimeFrame, (node) => hasClass(node, 'plugin'))[0];
+  assert.deepEqual(elements(pluginFrame, (node) => attr(node, 'data-place') === 'context'), []);
   const replay = read('../src/scripts/solution-levels.ts');
   const data = read('../src/data/solution.ts');
   assert.doesNotMatch(data + replay, /'(jira|sharepoint|confluence):\/\/|atlassian\.net\/browse\/|sharepoint\.com/);
-  for (const match of replay.slice(replay.indexOf('const WRITES'), replay.indexOf('const TOOLS')).matchAll(/tool: '([^']+)', resource: '([^']+)'/g)) assert.ok(match[2].startsWith(schemes[match[1]]), match[2]);
+  // Every step delivers its artifact into the workspace (« une étape est toujours obligée de produire un artefact sur ce
+  // workspace »); a step whose work is in a context tool does it first, its hooks calling no command.
+  const steps = replay.slice(replay.indexOf('const STEPS'), replay.indexOf('const FILE_TOOL'));
+  const delivered = [...steps.matchAll(/artifact: \{ tool: '([^']+)', resource: '([^']+)' \}/g)];
+  assert.equal(delivered.length, 3);
+  for (const match of delivered) assert.ok(match[2].startsWith(schemes[match[1]]), match[2]);
+  for (const match of steps.matchAll(/work: \{ tool: '([^']+)'[^}]*?(?:record: '([^']+)')?[^}]*\}/g)) if (match[2]) assert.ok(match[2].startsWith(schemes[match[1]]), match[2]);
+  assert.ok(replay.includes("{ gate: 'pre-subcall', tool: work.call, calls: [], quick },"));
+  assert.ok(replay.includes("if (free.has(slug)) settleWrite(slug, true);"));
   // The process of the agent runtime under the plugin, on one line, without its loops (6 December 2026: « enleve les
   // boucle du process agent runtime »): you, its hooks in the order they fire, as the adapter's specification observes
   // them, and the tool a call runs.
@@ -1598,9 +1617,11 @@ builtTest('the home page states the offer with its category, opens on getting st
   const faqStyles = read('../src/styles/site.css');
   assert.match(faqStyles, /\n\.faq \{\n  max-width: 50rem;/);
   assert.match(faqStyles, /\n  \.faq--wide \{\n    grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
-  // The words: no former positioning, no Git, no defensive absence, nothing no check can back.
+  // The words: no former positioning, no defensive absence, nothing no check can back. Git is named again since the
+  // workspace is Git repositories (Clément Cazaud, 7 December 2026: « workspace qui est un ensemble de repos git »;
+  // from 30 November it was your context tools, and the home page did not name Git).
   const copy = clean(text(main));
-  for (const phrase of ['Organizational Intelligence Platform', 'OIP', 'Partnership', 'SaaS', 'No case is published', 'hosts nothing', 'For developers', 'For Developers', 'For organizations', 'For enterprises', 'For Enterprises', 'your Git', 'checks every write']) assert.ok(!copy.includes(phrase), phrase);
+  for (const phrase of ['Organizational Intelligence Platform', 'OIP', 'Partnership', 'SaaS', 'No case is published', 'hosts nothing', 'For developers', 'For Developers', 'For organizations', 'For enterprises', 'For Enterprises', 'checks every write']) assert.ok(!copy.includes(phrase), phrase);
   // Durations are said once, as an estimate of the time to build each path (Clément Cazaud, 26 November 2026), and nowhere else.
   // The words, not the code: what style and script elements hold is not read. The indicators of the grounding are counts
   // of what the repositories hold (Clément Cazaud, 1 December 2026: "give indicators, see at the repos"), backed by a

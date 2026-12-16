@@ -1240,7 +1240,7 @@
         {
           "slug": "organization-lifecycle",
           "name": "Build, integrate and run an organization",
-          "blurb": "Build an organization (generate, validate, test, package, publish), integrate it into its environment (its context tools, its intelligence models, a trial) and run it (observe the runs, feed back what they show) with one tool, the organization manager, which the organization’s plugin carries.",
+          "blurb": "Build an organization (generate, validate, test, package, publish), integrate it into its environment (its workspace, its context tools, its intelligence models, a trial) and run it (observe the runs, feed back what they show) with one tool, the organization manager, which the organization’s plugin carries.",
           "state": "planned",
           "kind": "implementation",
           "features": [
@@ -1422,7 +1422,7 @@
           "name": "SAF Agentic Organization Manager",
           "currentVersion": "0.0",
           "tagline": "Build, integrate and run an agentic organization with one tool.",
-          "description": "The one tool that builds an organization (generate, validate, test, package, publish), integrates it into your environment (your context tools, your intelligence models, a trial) and runs it (observe the runs, feed back what they show), used alike by a person, a pipeline or the organization’s own agents; the organization’s plugin carries it.",
+          "description": "The one tool that builds an organization (generate, validate, test, package, publish), integrates it into your environment (its workspace, your context tools, your intelligence models, a trial) and runs it (observe the runs, feed back what they show), used alike by a person, a pipeline or the organization’s own agents; the organization’s plugin carries it.",
           "features": [
             {
               "slug": "build",
@@ -1438,7 +1438,7 @@
             {
               "slug": "integrate",
               "name": "Integrate",
-              "blurb": "Register the context tools that make up the workspace and set it up for a team, check its artifacts on each pull request, rate your intelligence models by your own judgment, and try the organization with your tools and your models.",
+              "blurb": "Set up the workspace, Git repositories of its own, for a team, register the context tools its steps need, check its artifacts on each pull request, rate your intelligence models by your own judgment, and try the organization with your tools and your models.",
               "state": "planned",
               "kind": "implementation",
               "milestone": {

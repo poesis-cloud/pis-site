@@ -5,13 +5,13 @@ nav_order: 2
 
 # Integrate an agentic organization
 
-Fit an organization to your environment once, before your team runs it, in three commands: the context tools that make up its workspace, the intelligence models it uses, and a test. The organization itself does not change, and your team's members integrate nothing: they run it as it was integrated.
+Fit an organization to your environment once, before your team runs it, in three commands: its workspace and your context tools, the intelligence models it uses, and a test. The organization itself does not change, and your team's members integrate nothing: they run it as it was integrated.
 
 > An organization is built, integrated and run with one tool, the organization manager, which the organization's plugin carries.
 
 ## 1. Contextualize
 
-Register the context tools the workflows need, the folder of its artifact files, a Git repository of its own apart from code, and your tracker or your code host where a workflow needs them; then set the workspace up for your team. [`saf integrate contextualize`](contextualize.md)
+Set up its workspace, Git repositories of its own apart from code, where every step delivers its artifact, and bring your team into it; register the context tools its workflows need, your tracker, your wiki or your code host, reached through their MCP servers. [`saf integrate contextualize`](contextualize.md)
 
 ## 2. Cognify
 

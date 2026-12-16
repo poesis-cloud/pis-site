@@ -25,8 +25,8 @@
     "src/data/catalog-card.ts": "151b39fb60daeb408e9de0692df11436bdad2f31b1b13d443767c3fe75e54cbb",
     "src/data/catalog-query.ts": "dfc667c44b12af9a24da9a36a990b3a83457f9a810173d9baf0242f7e4c3c38a",
     "src/data/catalog.ts": "8130b32af9d4ad8c1c057034d9bfc7eb858d691c739fc91bdedbcf51c38562a9",
-    "src/data/catalog/poesis-platform.json": "66f480e6e915c1794b672f49eb1e1114375064442507647aa639d89b09b360e4",
-    "src/data/catalog/poesis-usage.json": "b4f652833289c4d0f0c16cbb8ec733abc7b18413aeb1b5c29470a702b82770fd",
+    "src/data/catalog/poesis-platform.json": "fd4170adeff28edd109ee70616d2e3af14a11133f5926f8101d1cfadfd0bef37",
+    "src/data/catalog/poesis-usage.json": "c92f9d13198d138ca330d0d6ba7247a27143eb4d40fb6dbc1983d122dd66a05e",
     "src/data/catalog/schemas/poesis-platform.schema.json": "35db805c563c0fe33f0cba25cc9aa2e8f2075b583e450f5ea1f77e446ede7826",
     "src/data/catalog/schemas/poesis-usage.schema.json": "4e4f843f212159ce84cb054274f3591cfb0781ecb80cf51933d14bcac544b07e",
     "src/data/domains.ts": "6875f572ffd22a88ac6e252eb29d942c70d3b44ff0ee45f58df387b784b9e6c9",
@@ -104,6 +104,14 @@
       "why": "A research note added, V2R — Vision, Relations, Regulation: the organizational model of the autonomous enterprise (Clément Cazaud, 5 December 2026: an article on an organizational model of the autonomous enterprise, named V2R for Vision, Relations, Regulation): the three directions people hold when the enterprise operates itself, how they articulate, how an organization reaches them from its current one, with Poesis as the example, and how the stack and the transformation services lead there.",
       "files": [
         "src/content/insights/v2r-vision-relations-regulation.md"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "why": "The workspace of an organization is a set of Git repositories whose consistency the harness ensures, and the MCP servers its agents use stay outside it (Clément Cazaud, 7 December 2026: « on va distinguer workspace qui est un ensemble de repos git dont le harness assure la consistence [...] et les serveurs MCP sur lesquels les agents font ce qu'ils veulent, en lecture ou écriture, lesquels le harness n'est responsable de rien »; several repositories per organization, « Plusieurs dépôts »; « Go selon tes recos », 9 December 2026). The texts that said Integrate registers the context tools that make up the workspace say it sets up the workspace and registers the context tools.",
+      "files": [
+        "src/data/catalog/poesis-platform.json",
+        "src/data/catalog/poesis-usage.json"
       ]
     }
   ],

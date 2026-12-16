@@ -20,23 +20,30 @@
  * auto descriptives, pas besoin de les alterner à l'interaction avec une description! seulement leur statut. » Then:
  * « enlève les labels adapter et artifact i/o. rend l'adapter carré aussi. les flows du worspace se rejoignent trop tard, ce qui enlève de la finesse aux courbes. renomme artifacts schemas & templates: artifact schemas. Enlève le (ACL) à la suite de Access Control List. Renomme reference framework: ref framework. »
  * And, the evening of the same day: « au bord du cadre de plugin, là ou ce trouve le carré "port" des flows entre le runtime et le plugin, intègre lui l'icone de la prise du carré au centre actuellement des flows du plugin. dans ce carré au centre, à la place de l'icone de prise, intègre lui l'icone de Poesis. Agrandit un peu le carré du port, pas trop, pas tant que celui du l'icone du logo Poesis »
+ * Then the workspace and your context tools came apart (Clément Cazaud, 7 December 2026, src/data/solution.ts): the
+ * workspace stays behind the adapter, as the artifacts in your Git repositories, which the harness checks; your context
+ * tools, MCP servers, stand under the agent runtime, reached by its tool alone, past no adapter and no command. How
+ * they are drawn is a proposal of 9 December 2026, not his yet.
  *
  * What stays of his words of 5 December 2026: the process of the plugin is the sequence of the commands of the harness,
  * driven by the hooks of the agent runtime; each command is linked to the constituents it takes from the organization
  * (through a junction point, until he had it removed, above); the adapter joins every flow between the agent runtime
- * and the harness; the tool of the agent runtime reaches your context tools the same way; no feature of the harness, no
+ * and the harness; the tool of the agent runtime reaches the workspace the same way; no feature of the harness, no
  * name on a link, the name of a command on its node, the name of the tool called on the node of the tool.
  *
  * - The adapter stands at the centre of the frame of the plugin. Four things reach it, each from its side.
  * - At its left, the constituents of the organization, one under the other: a line from the adapter to each.
  * - At its right, the harness, as the sequence of its commands (src/data/solution.ts): a line from the adapter to
  *   each.
- * - Behind it, read here as on its far side from the agent runtime, over it: your context tools, on one row, each with
- *   its newest artifact under its name. The line of the tool goes on behind the disc of the adapter to reach them.
+ * - Behind it, read here as on its far side from the agent runtime, over it: the workspace, the artifacts in your Git
+ *   repositories, by kind on one row, each with its newest artifact under its name. The line of the tool goes on behind
+ *   the disc of the adapter to reach them.
  * - Those three fans have one shape: their lines leave the adapter as one line, and part. No point where they meet
  *   before it.
  * - Under it, the agent runtime: its hooks in the order they fire and the tool a call runs, on one line, without its
  *   loops. Each goes up to one point on the edge of the plugin, and from there one line goes up to the adapter.
+ * - Under the agent runtime, in a frame of their own: your context tools, on one row, each with its newest record. One
+ *   line goes down from its tool, behind the name of the tool called, and parts to each: it meets no adapter.
  * - Every node is a square, the adapter too; you, a diamond. No name on the adapter, none on the lines. On the
  *   adapter, the icon of Poesis; on the port, the point on the edge of the plugin where the agent runtime's lines meet,
  *   the plug, in a square larger than a node and smaller than the adapter.
@@ -49,7 +56,7 @@
  */
 import Icon from './Icon.astro';
 import '../styles/solution-levels.css';
-import { adapter, assistant, binding, callersOf, commands, contextTools, harness, organization, runtime, workspace } from '../data/solution.ts';
+import { adapter, assistant, binding, callersOf, commands, contextTools, harness, organization, runtime, shortOf, workspace, workspaceKinds } from '../data/solution.ts';
 
 const list = (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0] ?? '');
 /** A product of the plugin, named without "SAF", its family apart: on a narrow screen its own name is enough. */
@@ -57,16 +64,15 @@ const named = (product: string) => {
   const [, family = '', own = product] = /^(?:SAF )?(Agentic )(.*)$/.exec(product) ?? [];
   return { family, own, whole: `${family}${own}` };
 };
-/** An artifact by its own name: the last part of its URI. */
-const lastOf = (uri: string) => uri.replace(/\/+$/, '').split('/').pop() ?? uri;
 const hooks = runtime.nodes.filter((node) => node.kind === 'hook');
 const told = [
   'The AI assistant holds one plugin, SAF as nerve plugin, and under it its agent runtime.',
-  `In the plugin, the adapter stands at the centre. At its left, the constituents of the ${named(organization.product).whole}: ${list(organization.features.map((feature) => feature.name))}; they are declared to it. At its right, the ${named(harness.product).whole}, as the sequence of its commands: ${list(commands.map((command) => command.slug))}. Behind it, the ${named(workspace.product).whole}: your context tools, ${list(contextTools.map((tool) => `${tool.name} (${tool.kind})`))}, each with its newest artifact.`,
+  `In the plugin, the adapter stands at the centre. At its left, the constituents of the ${named(organization.product).whole}: ${list(organization.features.map((feature) => feature.name))}; they are declared to it. At its right, the ${named(harness.product).whole}, as the sequence of its commands: ${list(commands.map((command) => command.slug))}. Behind it, the ${named(workspace.product).whole}: the artifacts of the organization in your Git repositories, ${list(workspaceKinds.map((kind) => kind.name.toLowerCase()))}, each with its newest artifact.`,
   `Under the plugin, the process of the agent runtime: you ask; its hooks fire in turn, ${list([...new Set(hooks.map((node) => node.name.join('')))])}, those of a tool call before and after each tool call of the agent and of its subagent; the tool a call runs; and the result comes back to you, who decide.`,
   `Every hook reaches the adapter, which calls the commands bound to it: ${hooks.map((node) => `${node.name.join('')} calls ${list(binding[node.slug] ?? [])}`).join('; ')}. The hooks of a read call none.`,
   `A command that has answered shows its status in the place of its name, then its name again. What each takes from the organization: ${commands.map((command) => `${command.slug} takes ${command.takes.length ? list(command.takes) : 'nothing'}`).join('; ')}. Their statuses when all is well: ${list([...new Set(commands.map((command) => command.status))])}.`,
-  'The tool of the agent runtime reads your context tools and writes into them, behind the adapter. The harness checks each write at the hooks, before it is made and after: a write that fails is reverted.',
+  'Each step writes its artifact into the workspace, through the tool of the agent runtime, behind the adapter. The harness checks each write at the hooks, before it is made and after: a write that fails is reverted.',
+  `Under the agent runtime, your context tools: ${list(contextTools.map((tool) => `${tool.name} (${tool.kind})`))}, each with its newest record. Its tool reads and writes in them directly, as the agent wants: the hooks around those calls call no command, and the harness answers for nothing there. A step whose work is in a tool records it in the artifact it delivers: a code change names its pull request.`,
 ].join(' ');
 ---
 <div class="components components--runtime lv" data-solution-levels>
@@ -131,13 +137,13 @@ const told = [
             <h3 class="lv__product"><span class="lv__family">{named(workspace.product).family}</span>{named(workspace.product).own}</h3>
             <p class="lv__label">{workspace.label}</p>
           </div>
-          <ul class="lv__list lv__list--tools" aria-label={`Your context tools, in the ${named(workspace.product).whole}`}>
-            {contextTools.map((tool) => (
-              <li class="lv__tool" data-tool={tool.slug} title={`${tool.name}: ${tool.kind}.`}>
-                <p class="lv__tool-name"><span class="lv__name">{tool.name}</span><span class="sr-only"> ({tool.kind})</span></p>
-                {/* Its newest artifact, by its own name: the one a read takes, the one a write replaces. */}
-                <ul class="lv__artifacts" data-artifacts aria-label={`The newest artifact in ${tool.name}`}>
-                  {tool.artifacts.slice(0, 1).map((artifact) => <li class="lv__artifact" data-uri={artifact} title={artifact}>{lastOf(artifact)}</li>)}
+          <ul class="lv__list lv__list--tools" aria-label={`The artifacts of the ${named(workspace.product).whole}, by kind`}>
+            {workspaceKinds.map((kind) => (
+              <li class="lv__tool" data-tool={kind.slug} data-place="workspace" title={`${kind.name}: artifacts of the kind ${kind.kind}, in your Git repositories. Every write is checked by the harness before it is made.`}>
+                <p class="lv__tool-name"><span class="lv__name">{kind.name}</span></p>
+                {/* Its newest artifact, by its own name: the one a write replaces. */}
+                <ul class="lv__artifacts" data-artifacts aria-label={`The newest of the ${kind.name.toLowerCase()}`}>
+                  {kind.artifacts.slice(0, 1).map((artifact) => <li class="lv__artifact" data-uri={artifact} title={artifact}>{shortOf(artifact)}</li>)}
                 </ul>
                 <i class="lv__at" data-at></i>
               </li>
@@ -162,6 +168,23 @@ const told = [
           </li>
         ))}
       </ol>
+    </div>
+    {/* The room of the lines between the agent runtime and your context tools. */}
+    <div class="lv__gap lv__gap--context" aria-hidden="true"></div>
+    <div class="lv__context" data-part="context">
+      <p class="lv__pill">Your context tools</p>
+      <ul class="lv__list lv__list--context" aria-label="Your context tools, MCP servers, outside the harness">
+        {contextTools.map((tool) => (
+          <li class="lv__tool" data-tool={tool.slug} data-place="context" title={`${tool.name}: ${tool.kind}. Agents read and write in it as they want; the harness answers for nothing there.`}>
+            <i class="lv__at" data-at></i>
+            <p class="lv__tool-name"><span class="lv__name">{tool.name}</span><span class="sr-only"> ({tool.kind})</span></p>
+            {/* Its newest record, by its own name: the one a read takes, the one a write replaces, at once. */}
+            <ul class="lv__artifacts" data-artifacts aria-label={`The newest record in ${tool.name}`}>
+              {tool.records.slice(0, 1).map((record) => <li class="lv__artifact" data-uri={record} title={record}>{shortOf(record)}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
   {/* On a narrow screen the nodes stand alone: what happens is said under the drawing. */}

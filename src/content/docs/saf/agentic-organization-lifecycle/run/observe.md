@@ -17,7 +17,7 @@ saf run observe <command> [options]
 - **Understand a refusal.** `saf run observe explain <code>` gives the cause of a refusal and its fix.
 - **Know what did not pass.** `saf run observe not-passed` lists the steps that did not pass and what each wrote: the tool, the resource, and whether the tool undid it. No other step builds on them.
 - **Reproduce a failure.** `saf run observe replay <run>` replays a journaled run on a scripted model, step by step.
-- **Recover.** `saf run observe recover <run>` resumes an interrupted workflow; `locks`, `release <lock>` and `prune` show and free what an interrupted session left in the folder of artifact files.
+- **Recover.** `saf run observe recover <run>` resumes an interrupted workflow; `locks`, `release <lock>` and `prune` show and free what an interrupted session left in the workspace.
 
 ## Options
 
@@ -29,7 +29,7 @@ saf run observe <command> [options]
 | `not-passed` | Lists the steps that did not pass, and what each wrote. |
 | `replay <run>` | Replays a run on a scripted model. |
 | `recover <run>` | Resumes an interrupted workflow. |
-| `locks`, `release <lock>`, `prune` | Show and free what interrupted sessions hold in the folder of artifact files. |
+| `locks`, `release <lock>`, `prune` | Show and free what interrupted sessions hold in the workspace. |
 
 ## What you get
 

@@ -75,6 +75,6 @@ copilot --agent poesis-saf-agentic-organization:value-management-officer
 claude --agent poesis-saf-agentic-organization:value-management-officer
 ```
 
-State a real need in your own words: agents take the steps, the harness checks each write before it is made, experts challenge, and a person decides at the human gate. [Running workflows](../usage.md) follows one run, step by step; [Run an organization](../agentic-organization-lifecycle/run/README.md) covers what comes after.
+State a real need in your own words: agents take the steps, the harness checks each write into the workspace before it is made, experts challenge, and a person decides at the human gate. [Running workflows](../usage.md) follows one run, step by step; [Run an organization](../agentic-organization-lifecycle/run/README.md) covers what comes after.
 
 > SAF, the open source Systemic Agentic Framework, ends every workflow at a person's decision: nothing is accepted until a person decides. [Its limits](../agentic-harness/limitations.md).

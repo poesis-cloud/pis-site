@@ -59,12 +59,13 @@ export const whatIsPoesis: FaqItem = {
 export const whatIsSaf: FaqItem = {
   question: 'What is SAF?',
   answer: [
-    // Rewritten on 30 November 2026 (Clément Cazaud): the SAF Agentic Workspace is no longer a Git repository but the
-    // context tools of the organization, which its agents read and write into and the harness checks (saf#19). The
-    // other tools than files under Git, the target of that work item, are said as done since 4 December 2026 (Clément
-    // Cazaud, asked whether the statuses left should read as done: "yes, everywhere").
+    // Rewritten on 30 November 2026 (Clément Cazaud): the workspace was then the context tools of the organization, which
+    // its agents wrote into and the harness checked. Rewritten again on 9 December 2026 on his principle of 7 December:
+    // « on va distinguer workspace qui est un ensemble de repos git dont le harness assure la consistence [...] et les
+    // serveurs MCP sur lesquels les agents font ce qu'ils veulent, en lecture ou écriture, lesquels le harness n'est
+    // responsable de rien »; several repositories per organization (« Plusieurs dépôts »).
     `SAF, the ${safFullName}, is an open source agentic framework. The SAF Agentic Organization declares an organization's agents, skills, instructions, workflows, artifact schemas and templates, and its access control list; the SAF Agentic Harness resolves, checks and records each step of their execution, deterministically. Both install as plugins in your AI assistant: ${aiAssistants}.`,
-    'Its agents work in the SAF Agentic Workspace: the context tools your people already use, each holding its artifacts. They read those tools and write into them, and the harness checks each write against the access control list and validates each artifact against its schema, whether it lives in files under Git, in a tracker, a code host or a wiki.',
+    'Its agents deliver their work into the SAF Agentic Workspace: your Git repositories, which hold the artifacts of the organization and the organization itself. The harness checks each write into them against the access control list and validates each artifact against its schema, before it is made. Agents also read and write in the tools your people already use, a tracker, a wiki, a code host, through their MCP servers: the harness answers for nothing there, and each step records what it did in an artifact of the workspace.',
   ],
 };
 

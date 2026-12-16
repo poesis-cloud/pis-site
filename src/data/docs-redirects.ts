@@ -14,7 +14,7 @@ export const formerDocsPaths: [from: string, to: string][] = [
   ["/saf/path-b-generate-from-explicit-definition/", "/saf/agentic-transformation/design/"],
   ["/saf/path-c-generate-from-implicit-definition/", "/saf/agentic-transformation/design/"],
   ["/saf/create-your-own-organization/", "/saf/agentic-organization-lifecycle/build/"],
-  // Agentic Workspace is no longer a product (Clément Cazaud, 2 December 2026): the workspace is the context tools
+  // Agentic Workspace is no longer a product (Clément Cazaud, 2 December 2026): its set-up is at Contextualize (the workspace was then the context tools; since 7 December 2026, Git repositories)
   // registered at Contextualize; what its features announced is the harness's and the organization manager's.
   ["/saf/agentic-workspace/", "/saf/agentic-organization-lifecycle/integrate/contextualize/"],
   ["/saf/agentic-workspace/features/", "/saf/agentic-organization-manager/features/"],

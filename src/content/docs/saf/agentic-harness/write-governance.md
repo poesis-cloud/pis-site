@@ -5,7 +5,7 @@ nav_order: 4
 
 # Write governance
 
-> This page describes write governance where the workspace is files under Git. The workspace also holds the other context tools you register at [Contextualize](../agentic-organization-lifecycle/integrate/contextualize.md): the agents write into them, and the harness checks each write before it is made.
+> This page describes write governance in a repository of the workspace, the Git repositories that hold the organization's artifacts. Your context tools, registered at [Contextualize](../agentic-organization-lifecycle/integrate/contextualize.md), are outside it: agents read and write in them as they want, and the harness answers for nothing there.
 
 The workspace is a Git repository, and **workspace state is its committed state**: the checked-out branch (`HEAD`), which the harness calls the workspace branch. Agents write in the working tree; the harness decides what becomes workspace state. Every artifact write happens inside a governed step instance, lands first on that step instance's own **step ref**, and enters workspace state only when the step instance passes and is **promoted**. These are the **step transactions** of the harness.
 

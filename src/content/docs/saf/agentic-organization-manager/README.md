@@ -15,7 +15,7 @@ The **SAF Agentic Organization Manager** is the one tool that builds, integrates
 | Phase | Commands | What they do |
 |---|---|---|
 | [Build](../agentic-organization-lifecycle/build/README.md) | [`generate`](../agentic-organization-lifecycle/build/generate.md), [`validate`](../agentic-organization-lifecycle/build/validate.md), [`test`](../agentic-organization-lifecycle/build/test.md), [`package`](../agentic-organization-lifecycle/build/package.md), [`publish`](../agentic-organization-lifecycle/build/publish.md) | Write every constituent of an organization from what defines it, check it against the contracts of the harness, run every workflow end to end on a scripted model, package one plugin, publish it. `saf build` alone validates, tests and packages, on each pull request. |
-| [Integrate](../agentic-organization-lifecycle/integrate/README.md) | [`contextualize`](../agentic-organization-lifecycle/integrate/contextualize.md), [`cognify`](../agentic-organization-lifecycle/integrate/cognify.md), [`test`](../agentic-organization-lifecycle/integrate/test.md) | Register the context tools that make up the workspace, rate your intelligence models, try the organization with your tools and your models. |
+| [Integrate](../agentic-organization-lifecycle/integrate/README.md) | [`contextualize`](../agentic-organization-lifecycle/integrate/contextualize.md), [`cognify`](../agentic-organization-lifecycle/integrate/cognify.md), [`test`](../agentic-organization-lifecycle/integrate/test.md) | Set up the workspace and register your context tools, rate your intelligence models, try the organization with your tools and your models. |
 | [Run](../agentic-organization-lifecycle/run/README.md) | [`observe`](../agentic-organization-lifecycle/run/observe.md), [`feedback`](../agentic-organization-lifecycle/run/feedback.md) | Read what the runs of the whole team did and recover a run that stopped; take what the runs show back to Build. |
 
 Every command takes the same options (`--json`, `--dry-run`, `--yes`) and ends with 0 when it did its job, 1 when it found something to fix, and 2 when it could not run: a person, a pipeline and an agent run it alike.
@@ -23,7 +23,7 @@ Every command takes the same options (`--json`, `--dry-run`, `--yes`) and ends w
 ## What it holds
 
 - **To build:** the generators, the patterns and the skeleton of an organization, the import of a published organization as a seed; validation and static analysis; a test kit with a scripted model; the packager, which makes one plugin per AI assistant carrying the organization, the harness, the adapter of the assistant and the manager itself; publication.
-- **To integrate:** the registry of context tools and the set-up of the workspace; the ratings of your intelligence models.
+- **To integrate:** the set-up of the workspace and the registry of context tools; the ratings of your intelligence models.
 - **To run:** the shared logs of the runs, their replay and recovery; publishing the organization again once a change is merged.
 
 ## In this section

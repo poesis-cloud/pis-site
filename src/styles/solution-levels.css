@@ -1,5 +1,6 @@
 /* The drawing of the solution on the home page, around the adapter (src/components/SolutionLevels.astro). In the plugin: the adapter at the centre, the organization at its left, the
-   commands of the harness at its right, your context tools over it; under the plugin, the agent runtime. The window of
+   commands of the harness at its right, the workspace over it; under the plugin, the agent runtime; under the agent
+   runtime, your context tools. The window of
    the AI assistant, the frame of the plugin and the flows are the home page's (site.css); here, the lists of nodes and
    their names. The script draws the nodes and the lines over them (src/scripts/solution-levels.ts). Sizes are in
    em: on a wide screen the whole drawing follows the width of the page. */
@@ -39,9 +40,9 @@
   min-width: 0;
 }
 
-/* The name of a frame, the plugin's and the agent runtime's: a pill on its top edge, at its left, its words over
-   where what the frame holds starts. No room is kept for it inside the frame. */
-.lv :is(.plugin, .lv__host) > .lv__pill {
+/* The name of a frame, the plugin's, the agent runtime's and your context tools': a pill on its top edge, at its left,
+   its words over where what the frame holds starts. No room is kept for it inside the frame. */
+.lv :is(.plugin, .lv__host, .lv__context) > .lv__pill {
   position: absolute;
   z-index: 1;
   top: 0;
@@ -164,7 +165,7 @@
   grid-auto-rows: var(--lv-row);
 }
 
-/* Your context tools, on one row over the adapter, the one in the middle straight over it. */
+/* The workspace, by kind on one row over the adapter, the one in the middle straight over it. */
 .lv .lv__list--tools {
   grid-column: 2 / 5;
   justify-self: center;
@@ -186,8 +187,9 @@
   gap: .55em;
 }
 
-/* A context tool: its name, its newest artifact, and under them its node, where its line arrives from below. Its
-   column is as wide as its place in the row, whatever its words: they stand centred over its node. */
+/* A kind of the workspace: its name, its newest artifact, and under them its node, where its line arrives from below.
+   A context tool: its node, where its line arrives from above, then its name and its newest record. Its column is as
+   wide as its place in the row, whatever its words: they stand centred on its node. */
 .lv .lv__tool {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -303,9 +305,44 @@
   70%, 100% { opacity: 0; transform: scale(1.5); }
 }
 
-/* The room of the lines between the plugin and the agent runtime. */
+/* The room of the lines between the plugin and the agent runtime, and between the agent runtime and your context
+   tools. */
 .lv__gap {
   height: 2.2em;
+}
+
+/* Your context tools: their frame under the agent runtime, its edge dashed, as their lines: the harness answers for
+   nothing there. Their row in the columns of the agent runtime's, the one in the middle straight under its tool, the
+   seventh of its eleven nodes. */
+.lv__context {
+  position: relative;
+  display: grid;
+  grid-template-columns: subgrid;
+  padding: 1.1em 0 .9em;
+  border: 1px dashed var(--line-strong);
+  background: var(--card-bg);
+}
+
+.lv .lv__list--context {
+  grid-column: content-start / content-end;
+  grid-row: auto;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+}
+
+.lv .lv__list--context > :nth-child(1) {
+  grid-column: 6;
+}
+
+.lv .lv__list--context > :nth-child(2) {
+  grid-column: 7;
+}
+
+.lv .lv__list--context > :nth-child(3) {
+  grid-column: 8;
+}
+
+.lv .lv__list--context > .lv__tool {
+  align-content: start;
 }
 
 /* The agent runtime: its box under the plugin, its process in it, on one line. */
@@ -383,6 +420,11 @@
    from the node of the model. */
 .lv-line--trunk {
   stroke-opacity: .8;
+}
+
+/* The lines to your context tools: dashed, as their frame. */
+.lv-line--free {
+  stroke-dasharray: 2 3;
 }
 
 
@@ -686,6 +728,32 @@
 
   .lv__gap {
     height: 2.9em;
+  }
+
+  /* A context tool: its node, then its name and its newest record. */
+  .lv__context {
+    padding: 1.2em 0 .85em;
+  }
+
+  .lv .lv__list--context {
+    contain: inline-size;
+    min-width: 49.5em;
+  }
+
+  .lv .lv__list--context .lv__tool-name {
+    margin-top: .4em;
+  }
+
+  .lv .lv__list--context .lv__artifacts {
+    margin-bottom: 0;
+  }
+
+  /* The name of the tool called: over the line that goes down from its node to your context tools. */
+  .lv .lv__gate--tool .lv__gate-name {
+    position: relative;
+    z-index: 2;
+    padding-inline: .35em;
+    background: var(--card-bg);
   }
 
   /* The agent runtime: its name on its top edge, at its left, where no line passes; each hook named as the agent

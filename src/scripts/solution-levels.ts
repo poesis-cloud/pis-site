@@ -22,12 +22,16 @@
  * the lines of a fan leave the adapter as one line, and part. No point where they meet before it.
  * - At its left, what the organization declares: a line to each constituent.
  * - At its right, the calls: a line to each command.
- * - Over it, your context tools: a line to each. The line of the tool of the agent runtime reaches them behind the
- *   disc of the adapter.
+ * - Over it, the workspace, the artifacts in your Git repositories by kind: a line to each. The line of the tool of the
+ *   agent runtime reaches them behind the disc of the adapter.
  * - Under it, the agent runtime: a line from each of its hooks, and from its tool, up to the port on the edge of the
  *   plugin, a square with the plug on it, and from there one line up to the adapter.
  * - The agent runtime has its own line, from node to node, without its loops: where it goes back, it goes back along
  *   that line.
+ * - Under it, your context tools, MCP servers (Clément Cazaud, 7 December 2026: « les serveurs MCP sur lesquels les
+ *   agents font ce qu'ils veulent, en lecture ou écriture, lesquels le harness n'est responsable de rien »): one line
+ *   down from the tool of the agent runtime, behind the name of the tool called, which parts to each. It meets no
+ *   adapter: a proposal of 9 December 2026.
  *
  * The replay follows the adapter's table (saf-agentic-harness, def/adapter/github-copilot/spec.md, "Hook → boundary
  * binding"), the sequence of the harness (def/harness.sd.puml) and the outcomes of its functions (def/core/spec.md:
@@ -35,11 +39,15 @@
  * - It comes to a hook, which reaches the adapter. The adapter calls each command bound to that hook, in order: the
  *   command lights, and what it takes comes from the organization, along its lines; then, in the place of its name,
  *   its status, for a while; then its name again. Then the answer goes back down to the hook. Nothing is kept.
- * - It comes to its tool: a read comes back from a context tool; a write goes out to one, and stays there as staged
- *   until the harness has checked it, valid (kept) or reverted (the artifact before it is back).
- * - The hooks of a read call no command.
- * Three steps are replayed: the first hook by hook, with a read and a write reverted once; the next two faster. Then
- * the harness has no next step, the agent stops, and the result comes back to you.
+ * - It comes to its tool. A write into the workspace goes out to it, and stays there as staged until the harness has
+ *   checked it, valid (kept) or reverted (the artifact before it is back). In a context tool, a read comes back from
+ *   it, and a write is its newest record at once: nothing checks it.
+ * - The hooks of a read, and of a call to a context tool, call no command.
+ * Every step delivers one artifact into the workspace (« une étape est toujours obligée de produire un artefact sur ce
+ * workspace »). Three steps are replayed: the first hook by hook, reading the ref framework, its feature reverted once;
+ * the next two faster, each doing its work in a context tool first, then delivering the artifact that names what it
+ * did there: a story its issue, a code change its pull request. Then the harness has no next step, the agent stops,
+ * and the result comes back to you.
  */
 type Point = { x: number; y: number };
 type Mark = Point & { r: number };
@@ -50,7 +58,8 @@ type Pace = { speed: number; least: number; most: number };
 type Call = { command: string; status: string; refused?: boolean };
 type Write = { tool: string; resource: string };
 /** One move of the agent runtime: the node it comes to; the tool the call is for; the commands the adapter calls there;
- * at its tool, the context tool it reads, or what it writes and where; after a write, what the harness made of it. */
+ * at its tool, the context tool it reads, or what it writes and where; after a write into the workspace, what the
+ * harness made of it. */
 type Beat = {
   gate: string;
   tool?: string;
@@ -64,7 +73,8 @@ type Beat = {
 };
 /** A command that has answered shows its status in the place of its name, for a while: whether it refuses. */
 type Said = { refused: boolean };
-/** What a context tool shows: its newest artifact; a write on its way, not yet checked. */
+/** What a kind of the workspace shows: its newest artifact; a write on its way, not yet checked. What a context tool
+ * shows: its newest record. */
 type Shelf = { kept: string; staged?: string; state: '' | 'new' | 'reverted' };
 /** What is lit: by the replay, or under the pointer. */
 type Lit = {
@@ -84,8 +94,9 @@ const DASH = 10;
  * keeps the direction it leaves in, and the one it arrives in. */
 const LEAVE = 4;
 const BEND = .58;
-/** Your context tools stand closer to the adapter than the lists at its sides are long: their lines keep together from
- * the adapter longer, and part nearer the tools, so that they meet early, as the lines of the other fans do. */
+/** The workspace stands closer to the adapter than the lists at its sides are long: its lines keep together from the
+ * adapter longer, and part nearer the kinds, so that they meet early, as the lines of the other fans do. Your context
+ * tools' lines part the same way under the agent runtime. */
 const JOIN = [.85, .42] as const;
 /** The plug, on the port where the agent runtime meets the plugin (it stood on the adapter until 6 December 2026), on a
  * square of 24; the port's side, by the adapter's; the plug's, by the port's. */
@@ -106,19 +117,15 @@ const WAYS = [
   { from: 'agent-stop', to: 'you' },
   { from: 'pre-call', to: 'agent-stop' },
 ];
-/** What the steps write, in turn, and the tools of the agent runtime that read and write each context tool (as the
- * drawing of the home page wrote them until 6 December 2026). */
-const WRITES: Write[] = [
-  { tool: 'backlog', resource: 'https://acme.atlassian.net/PAY-151' },
-  { tool: 'code', resource: 'file:///src/pay/guest-pay.ts' },
-  { tool: 'backlog', resource: 'https://acme.atlassian.net/PAY-152' },
-  { tool: 'code', resource: 'file:///src/pay/guest-pay.test.ts' },
+/** What each step does, in turn: its work in one of your context tools, if any, through the tool of the agent runtime
+ * that calls that tool's MCP server (Atlassian's and GitHub's names), what it reads there or the record it writes; then
+ * the artifact it delivers into the workspace, with the tool that writes a file, which names that record. */
+const STEPS: { work?: { tool: string; call: string; read?: boolean; record?: string }; artifact: Write }[] = [
+  { work: { tool: 'reference-framework', call: 'getConfluencePage', read: true }, artifact: { tool: 'feature', resource: 'file:///features/guest-pay.md' } },
+  { work: { tool: 'backlog', call: 'createJiraIssue', record: 'https://acme.atlassian.net/PAY-151' }, artifact: { tool: 'story', resource: 'file:///stories/pay-form.md' } },
+  { work: { tool: 'code-host', call: 'create_pull_request', record: 'https://github.com/acme/payments/pull/412' }, artifact: { tool: 'code-change', resource: 'file:///code-changes/pay-api.md' } },
 ];
-const TOOLS: Record<string, { read: string; write?: string }> = {
-  backlog: { read: 'getJiraIssue', write: 'createJiraIssue' },
-  'reference-framework': { read: 'view' },
-  code: { read: 'view', write: 'create' },
-};
+const FILE_TOOL = 'create';
 
 /** The moves of a request over a workflow of so many steps. */
 const replayOf = (steps: number): Beat[] => {
@@ -129,8 +136,8 @@ const replayOf = (steps: number): Beat[] => {
     { gate: 'prompt-transformed', calls: [ok('resolve-workflow-instructions', 'resolved'), ok('resolve-workflow-skills', 'resolved')] },
   ];
   for (let step = 1; step <= steps; step += 1) {
-    const write = WRITES[(step - 1) % WRITES.length];
-    const tool = TOOLS[write.tool]?.write ?? 'create';
+    const { work, artifact } = STEPS[(step - 1) % STEPS.length];
+    const tool = FILE_TOOL;
     const quick = step > 1;
     beats.push(
       // Two requests to the harness, which the hook runs itself and answers; then the tool that starts a subagent.
@@ -139,24 +146,28 @@ const replayOf = (steps: number): Beat[] => {
       { gate: 'pre-call', tool: 'task', calls: [ok('check-step-preconditions', 'pass')], quick },
       { gate: 'subagent-start', tool: 'task', calls: [ok('start-session', 'started'), ok('resolve-step-instructions', 'resolved'), ok('resolve-step-skills', 'resolved')], quick },
     );
-    if (step === 1) {
-      const read = 'reference-framework';
-      const view = TOOLS[read].read;
+    if (work) {
+      // Its work in a context tool: its hooks call no command, and what it writes there is there at once.
       beats.push(
-        // A read: its hooks call no command.
-        { gate: 'pre-subcall', tool: view, calls: [] },
-        { gate: 'tool', tool: view, read },
-        { gate: 'post-subcall', tool: view, calls: [] },
-        // A write the harness reverts.
+        { gate: 'pre-subcall', tool: work.call, calls: [], quick },
+        work.read
+          ? { gate: 'tool', tool: work.call, read: work.tool, quick }
+          : { gate: 'tool', tool: work.call, write: { tool: work.tool, resource: work.record ?? '' }, quick },
+        { gate: 'post-subcall', tool: work.call, calls: [], quick },
+      );
+    }
+    if (step === 1) {
+      // A write into the workspace the harness reverts.
+      beats.push(
         { gate: 'pre-subcall', tool, calls: [ok('check-step-authorization', 'allowed')] },
-        { gate: 'tool', tool, write },
-        { gate: 'post-subcall', tool, calls: [{ command: 'check-step-artifact', status: 'reverted', refused: true }], settles: { tool: write.tool, kept: false } },
+        { gate: 'tool', tool, write: artifact },
+        { gate: 'post-subcall', tool, calls: [{ command: 'check-step-artifact', status: 'reverted', refused: true }], settles: { tool: artifact.tool, kept: false } },
       );
     }
     beats.push(
       { gate: 'pre-subcall', tool, calls: [ok('check-step-authorization', 'allowed')], quick },
-      { gate: 'tool', tool, write, quick },
-      { gate: 'post-subcall', tool, calls: [ok('check-step-artifact', 'valid')], settles: { tool: write.tool, kept: true }, quick },
+      { gate: 'tool', tool, write: artifact, quick },
+      { gate: 'post-subcall', tool, calls: [ok('check-step-artifact', 'valid')], settles: { tool: artifact.tool, kept: true }, quick },
       { gate: 'subagent-stop', tool: 'task', calls: [ok('end-session', 'ended')], quick },
       { gate: 'post-call', tool: 'task', calls: [ok('check-step-postconditions', 'pass')], quick },
     );
@@ -220,11 +231,19 @@ const vertical = (a: Point, b: Point, leaves = BEND, arrives = BEND) => {
 const tail = (d: string) => d.replace(/^M[-\d.]+[ ,][-\d.]+/, '');
 /** How long something takes along a flow: by its length, within bounds. */
 const tripOf = (item: Flow | undefined, pace: Pace) => (item ? Math.round(Math.min(pace.most, Math.max(pace.least, item.length / pace.speed))) : 0);
-/** An artifact by its own name: the last part of its URI. */
-const lastOf = (uri: string) => uri.replace(/\/+$/, '').split('/').pop() ?? uri;
-/** The name of a tool on two lines, as the agent runtime's names of its hooks: cut before its first capital. */
+/** A record or an artifact by its own name: the last part of its URI; a numbered one, with what it is numbered in (as
+ * src/data/solution.ts names them). */
+const lastOf = (uri: string) => {
+  const parts = uri.replace(/\/+$/, '').split('/');
+  const last = parts.pop() ?? uri;
+  return /^\d+$/.test(last) && parts.length ? `${parts.pop()}/${last}` : last;
+};
+/** The name of a tool on two lines, as the agent runtime's names of its hooks: cut before its first capital, or after
+ * its first underscore. */
 const linesOf = (name: string) => {
-  const cut = name.search(/(?<=[a-z0-9])[A-Z]/);
+  const capital = name.search(/(?<=[a-z0-9])[A-Z]/);
+  const under = name.indexOf('_') + 1;
+  const cut = capital > 0 ? capital : under > 0 && under < name.length ? under : -1;
   return cut > 0 ? [name.slice(0, cut), name.slice(cut)] : [name];
 };
 const listOf = (value?: string) => (value ?? '').split('|').filter(Boolean);
@@ -238,11 +257,12 @@ function setUp(root: HTMLElement) {
   const disc = one('[data-hub-at]');
   const commandList = one('[data-commands]');
   const row = one('[data-runtime]');
+  const host = one('[data-host]');
   const constituents = all('[data-constituent]');
   const tools = all('[data-tool]');
   const commandItems = all('[data-command]');
   const gateItems = all('[data-gate]');
-  if (!svg || !plugin || !hub || !disc || !commandList || !row || !constituents.length || !tools.length || commandItems.length < 2 || gateItems.length < 2) return;
+  if (!svg || !plugin || !hub || !disc || !commandList || !row || !host || !constituents.length || !tools.length || commandItems.length < 2 || gateItems.length < 2) return;
   const caption = one('[data-caption]');
   const told = { runtime: one('[data-caption-runtime]'), harness: one('[data-caption-harness]'), takes: one('[data-caption-takes]') };
   const toolLabel = one('[data-gate="tool"] [data-gate-name]');
@@ -255,6 +275,10 @@ function setUp(root: HTMLElement) {
   const nameOf = (item: HTMLElement) => item.dataset.constituent ?? '';
   const slugOf = (item: HTMLElement) => item.dataset.command ?? '';
   const toolOf = (item: HTMLElement) => item.dataset.tool ?? '';
+  /** Your context tools, apart from the kinds of the workspace: nothing checks what is written there. */
+  const free = new Set(tools.filter((item) => item.dataset.place === 'context').map(toolOf));
+  const kinds = tools.filter((item) => !free.has(toolOf(item)));
+  const ours = tools.filter((item) => free.has(toolOf(item)));
   const taken = new Map(commandItems.map((item) => [slugOf(item), listOf(item.dataset.takes)]));
   const takesOf = (command: string | null) => (command ? taken.get(command) ?? [] : []);
   const statusOf = new Map(commandItems.map((item) => [slugOf(item), item.querySelector<HTMLElement>('[data-status]')]));
@@ -263,7 +287,7 @@ function setUp(root: HTMLElement) {
   const callsOf = (index: number) => listOf(gateItems[index]?.dataset.calls);
   const replay = replayOf(3);
 
-  // What the replay has left: what each context tool shows; where the agent runtime is; whether the result is back
+  // What the replay has left: what each kind of the workspace and each context tool shows; where the agent runtime is; whether the result is back
   // with you; the tool the call in progress is for.
   const stocked = new Map(tools.map((item) => [toolOf(item), item.querySelector<HTMLElement>('.lv__artifact')?.dataset.uri ?? '']));
   const shelves = new Map<string, Shelf>();
@@ -403,23 +427,35 @@ function setUp(root: HTMLElement) {
     faint(fired);
     faint([`M${port.x} ${port.y}${trunk}`], 'trunk');
 
-    // Your context tools, over the adapter: a line from it up to each of them, as the calls at its side. The line of
-    // the tool of the agent runtime goes on behind its disc, and up one of them.
-    const shelvesAt = tools.map((item) => markOf(item));
+    // The workspace, over the adapter: a line from it up to each kind, as the calls at its side. The line of the tool
+    // of the agent runtime goes on behind its disc, and up one of them.
+    const shelvesAt = kinds.map((item) => markOf(item));
     const rise0 = { x: centre.x, y: tenth(north - LEAVE) };
     const branches = shelvesAt.map((mark) => vertical(rise0, { x: mark.x, y: tenth(mark.y + mark.r + 2) }, ...JOIN));
     faint(branches);
     if (toolIndex >= 0) {
       const up = upFrom(toolIndex);
-      tools.forEach((item, index) => io.set(toolOf(item), flow(`${up}V${rise0.y}${tail(branches[index])}`, 'io')));
+      kinds.forEach((item, index) => io.set(toolOf(item), flow(`${up}V${rise0.y}${tail(branches[index])}`, 'io')));
     }
 
-    // The nodes, over the lines: a constituent, a command, a context tool, a hook, each a square; the tool of the agent
+    // Your context tools, under the agent runtime: one line down from its tool, behind the name of the tool called, to
+    // under the edge of its frame, where it parts to each of them. It meets no adapter.
+    const recordsAt = ours.map((item) => markOf(item));
+    if (toolIndex >= 0 && recordsAt.length) {
+      const below = { x: gates[toolIndex].x, y: tenth(line + edgeOf(toolIndex)) };
+      const fork = { x: below.x, y: tenth(box(host).b) };
+      const down = recordsAt.map((mark) => vertical(fork, { x: mark.x, y: tenth(mark.y - mark.r - 2) }, ...JOIN));
+      faint([`M${below.x} ${below.y}V${fork.y}`, ...down], 'free');
+      ours.forEach((item, index) => io.set(toolOf(item), flow(`M${below.x} ${below.y}V${fork.y}${tail(down[index])}`, 'io')));
+    }
+
+    // The nodes, over the lines: a constituent, a command, a kind of the workspace, a context tool, a hook, each a square; the tool of the agent
     // runtime, a larger one; the port where its lines meet on the edge of the plugin, larger still, the plug on it; you,
     // a diamond.
     constituents.forEach((item, index) => node(`constituent:${nameOf(item)}`, from[index]));
     commandItems.forEach((item, index) => node(`command:${slugOf(item)}`, heads[index]));
-    tools.forEach((item, index) => node(`tool:${toolOf(item)}`, shelvesAt[index]));
+    kinds.forEach((item, index) => node(`tool:${toolOf(item)}`, shelvesAt[index]));
+    ours.forEach((item, index) => node(`tool:${toolOf(item)}`, recordsAt[index]));
     plugIn('port', port, tenth(radius * PORT));
     gates.forEach((mark, index) => {
       const slug = gateItems[index].dataset.gate ?? '';
@@ -480,7 +516,7 @@ function setUp(root: HTMLElement) {
       dot?.classList.toggle('is-no', no);
       rise.get(index)?.group.classList.toggle('is-lit', lit.risen.has(index));
     });
-    nodes.get('port')?.classList.toggle('is-on', lit.risen.size > 0 || lit.tools.size > 0);
+    nodes.get('port')?.classList.toggle('is-on', lit.risen.size > 0 || [...lit.tools].some((slug) => !free.has(slug)));
     youNode?.classList.toggle('is-home', home);
     for (const item of yours) {
       const mine = (item.dataset.does === '1') === home;
@@ -540,7 +576,7 @@ function setUp(root: HTMLElement) {
     fades.clear();
     said.clear();
   };
-  /** What a context tool shows: a write on its way, or its newest artifact. */
+  /** What a kind of the workspace shows: a write on its way, or its newest artifact; a context tool, its newest record. */
   const shelve = (slug: string) => {
     const shelf = shelves.get(slug);
     const list = tools.find((item) => toolOf(item) === slug)?.querySelector<HTMLElement>('[data-artifacts]');
@@ -560,8 +596,8 @@ function setUp(root: HTMLElement) {
     shelf.state = '';
     shelve(write.tool);
   };
-  /** What the harness makes of a write: valid, it stays, the newest artifact of its context tool; reverted, the one
-   * before it is back. */
+  /** What the harness makes of a write into the workspace: valid, it stays, the newest artifact of its kind; reverted,
+   * the one before it is back. A write in a context tool stays at once: nothing checks it. */
   const settleWrite = (slug: string, kept: boolean) => {
     const shelf = shelves.get(slug);
     if (!shelf?.staged) return;
@@ -615,7 +651,10 @@ function setUp(root: HTMLElement) {
   const settle = (move: Beat) => {
     head = gateOf(move.gate);
     toolName = move.tool ?? '';
-    if (move.write) stage(move.write);
+    if (move.write) {
+      stage(move.write);
+      if (free.has(move.write.tool)) settleWrite(move.write.tool, true);
+    }
     if (move.settles) settleWrite(move.settles.tool, move.settles.kept);
     if (move.back) {
       home = true;
@@ -696,8 +735,8 @@ function setUp(root: HTMLElement) {
     return Math.max(end, held);
   };
 
-  /** Its tool runs: what it reads comes back from the context tool; what it writes goes out to it, and stays there as
-   * staged until the harness has checked it. */
+  /** Its tool runs: what it reads comes back from the context tool; what it writes goes out, and stays in the workspace
+   * as staged until the harness has checked it, or in a context tool at once. */
   const runTool = (move: Beat, tempo: Tempo) => {
     const slug = move.read ?? move.write?.tool;
     const wire = slug ? io.get(slug) : undefined;
@@ -715,7 +754,10 @@ function setUp(root: HTMLElement) {
       later(() => send(wire, travel), 60);
       later(() => {
         touched = slug;
-        if (move.write) stage(move.write);
+        if (move.write) {
+          stage(move.write);
+          if (free.has(slug)) settleWrite(slug, true);
+        }
         paint();
         swell(nodes.get(`tool:${slug}`));
       }, 60 + Math.max(0, travel - 140));
@@ -797,7 +839,7 @@ function setUp(root: HTMLElement) {
   };
 
   /** The drawing as the moves before one leave it: the agent runtime at its node, every command under its name, what
-   * each context tool shows. */
+   * each kind of the workspace and each context tool shows. */
   const seek = (index: number) => {
     stop();
     hush();

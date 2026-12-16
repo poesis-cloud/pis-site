@@ -54,7 +54,7 @@ Read from the public repositories on ${verifiedOn}: both products are open sourc
 - [Scale](${site}/docs/saf/agentic-transformation/scale/): the fourth stage: scope after scope, each from where its situation enters the path, while the organization develops itself from its runs; support while it runs
 - [The lifecycle of an agentic organization](${site}/docs/saf/agentic-organization-lifecycle/): build, integrate and run, at each scope, with the organization manager, a page each
 - [Build an agentic organization](${site}/docs/saf/agentic-organization-lifecycle/build/): generate, validate, test, package and publish an organization with the organization manager
-- [Integrate an agentic organization](${site}/docs/saf/agentic-organization-lifecycle/integrate/): register the context tools of its workspace, rate its intelligence models, test
+- [Integrate an agentic organization](${site}/docs/saf/agentic-organization-lifecycle/integrate/): set up its workspace and register its context tools, rate its intelligence models, test
 - [Run an agentic organization](${site}/docs/saf/agentic-organization-lifecycle/run/): run its workflows, observe them, and feed what the runs show back into its build
 - [Running workflows](${site}${safLinks.usage}): run the workflows of an organization, whatever situation it started from: a need, the steps, the checks, the decision, the memory; getting help
 - [SAF documentation](${site}${safLinks.docs}): the agentic transformation, the lifecycle of an organization (build, integrate, run) and the products

@@ -1,7 +1,7 @@
 /**
  * The drawing of the solution on the home page (src/components/SolutionLevels.astro): what it shows. The constituents
- * of the SAF Agentic Organization as the home page lists them, its context tools, the process of the agent runtime, the
- * adapter, the commands of the harness and what binds them. Drawn on branch lab/solution-ux from 5 to 6 December 2026,
+ * of the SAF Agentic Organization as the home page lists them, the artifacts of its workspace, your context tools, the
+ * process of the agent runtime, the adapter, the commands of the harness and what binds them. Drawn on branch lab/solution-ux from 5 to 6 December 2026,
  * then put on the home page at Clément Cazaud's word (6 December 2026: « puis on intègre dans le site... »).
  */
 import { platformSolutions, type DeliveryState, type Feature } from './poesis-platform.ts';
@@ -43,7 +43,36 @@ const featuresOf = (slug: string) => {
 
 export const organization = { icon: 'org-agents', product: 'SAF Agentic Organization', label: 'Constituents', features: featuresOf('safe-agentic-organization') } as const;
 export const harness = { icon: 'shield-check', product: 'SAF Agentic Harness' } as const;
-export const workspace = { icon: 'database', product: 'SAF Agentic Workspace', label: 'Your context tools' } as const;
+/**
+ * The workspace and your context tools, apart (Clément Cazaud, 7 December 2026: « on va distinguer workspace qui est un
+ * ensemble de repos git dont le harness assure la consistence (une étape est toujours obligée de produire un artefact
+ * sur ce workspace), et les serveurs MCP sur lesquels les agents font ce qu'ils veulent, en lecture ou écriture,
+ * lesquels le harness n'est responsable de rien... Le workspace contient les artefacts de l'org agentic. On peut dériver
+ * d'un artefact des enregistrements dans un serveur MCP, et vice versa. »; « Plusieurs dépôts », of one organization).
+ * Until then the workspace was your context tools (30 November 2026).
+ * - The workspace: the artifacts of the organization, in your Git repositories, by the kinds the replay writes, each
+ *   with its newest artifact. Which repository holds which kind is not decided: none is named.
+ * - Your context tools: MCP servers of your environment, a tracker, a wiki, a code host, each with its newest record.
+ *   Agents read and write in them as they want; the harness checks, reads and undoes nothing there. A step whose work is
+ *   in a tool delivers into the workspace an artifact that records it: a code change names its pull request.
+ */
+export const workspace = { icon: 'database', product: 'SAF Agentic Workspace', label: 'Artifacts in your Git repositories' } as const;
+export const workspaceKinds = [
+  { slug: 'feature', name: 'Features', kind: 'feature', artifacts: ['file:///features/save-cart.md'] },
+  { slug: 'story', name: 'Stories', kind: 'story', artifacts: ['file:///stories/cart-ttl.md'] },
+  { slug: 'code-change', name: 'Code changes', kind: 'code-change', artifacts: ['file:///code-changes/cart-api.md'] },
+];
+export const contextTools = [
+  { slug: 'backlog', name: 'Backlog', kind: 'Jira, through its MCP server', records: ['https://acme.atlassian.net/PAY-142'] },
+  { slug: 'reference-framework', name: 'Ref framework', kind: 'Confluence, through its MCP server', records: ['https://acme.atlassian.net/wiki/spaces/ARCH/pages/api-rules'] },
+  { slug: 'code-host', name: 'Code host', kind: 'GitHub, through its MCP server', records: ['https://github.com/acme/payments/pull/407'] },
+];
+/** A record or an artifact by its own name: the last part of its URI; a numbered one, with what it is numbered in. */
+export const shortOf = (uri: string) => {
+  const parts = uri.replace(/\/+$/, '').split('/');
+  const last = parts.pop() ?? uri;
+  return /^\d+$/.test(last) && parts.length ? `${parts.pop()}/${last}` : last;
+};
 /**
  * The AI assistant, as its window names it, the use cases' and the solution's (Clément Cazaud, 6 December 2026: "your AI
  * assistant with SAF plugged in", and « Met en gras Your AI Assistant que l'utilisateur comprenne dès le premier coup
@@ -52,11 +81,6 @@ export const workspace = { icon: 'database', product: 'SAF Agentic Workspace', l
  */
 export const assistant = { name: 'Your AI Assistant', plugged: 'with SAF plugged in', runtime: 'Agent Runtime' };
 
-export const contextTools = [
-  { slug: 'backlog', name: 'Backlog', kind: 'MCP server', artifacts: ['https://acme.atlassian.net/PAY-142', 'https://acme.atlassian.net/PAY-97'] },
-  { slug: 'reference-framework', name: 'Ref framework', kind: 'Files', artifacts: ['file:///reference/api-rules.md', 'file:///reference/secure-coding.md'] },
-  { slug: 'code', name: 'Code', kind: 'Files', artifacts: ['file:///src/cart/save-cart.ts', 'file:///src/cart/cart.test.ts'] },
-];
 
 /**
  * The process of the agent runtime and the adapter, on the plugin's side, between it and the harness (Clément Cazaud,
@@ -87,9 +111,9 @@ export const runtime = {
     { slug: 'prompt-transformed', kind: 'hook', name: ['userPrompt', 'Transformed'], hint: 'Fires as the agent runtime prepares your request. The adapter asks the harness for what the workflow declares for its orchestrator, and adds it to the prompt (resolve-workflow-instructions, resolve-workflow-skills).' },
     { slug: 'pre-call', kind: 'hook', name: ['preTool', 'Use'], hint: 'Fires before each tool call of the agent. A request to the harness, the hook runs itself, and answers with its result (resolve-step, resolve-step-model). Before the tool that starts a subagent: may the step start? (check-step-preconditions).' },
     { slug: 'subagent-start', kind: 'hook', name: ['subagent', 'Start'], hint: 'Fires as a subagent starts. The adapter opens the session of the step\'s agent, and adds what the step declares for it (start-session, resolve-step-instructions, resolve-step-skills).' },
-    { slug: 'pre-subcall', kind: 'hook', name: ['preTool', 'Use'], hint: 'Fires before each tool call of the subagent. Before a write: is it a privilege of the acting agent? (check-step-authorization). A read asks nothing.' },
-    { slug: 'tool', kind: 'tool', name: ['tool'], hint: 'The tool runs: it reads one of your context tools, or writes into it.' },
-    { slug: 'post-subcall', kind: 'hook', name: ['postTool', 'Use'], hint: 'Fires after each tool call of the subagent. After a write: is what was written valid? (check-step-artifact). A write that fails is reverted.' },
+    { slug: 'pre-subcall', kind: 'hook', name: ['preTool', 'Use'], hint: 'Fires before each tool call of the subagent. Before a write into the workspace: is it a privilege of the acting agent? (check-step-authorization). A read, or a call to one of your context tools, asks nothing.' },
+    { slug: 'tool', kind: 'tool', name: ['tool'], hint: 'The tool runs. Into the workspace it writes the artifact of the step, which the harness checks at the hooks around it. In one of your context tools it reads or writes as the agent wants: the harness answers for nothing there.' },
+    { slug: 'post-subcall', kind: 'hook', name: ['postTool', 'Use'], hint: 'Fires after each tool call of the subagent. After a write into the workspace: is what was written valid? (check-step-artifact). A write that fails is reverted. After a call to one of your context tools, nothing.' },
     { slug: 'subagent-stop', kind: 'hook', name: ['subagent', 'Stop'], hint: 'Fires as the subagent returns. The adapter closes the session of the step\'s agent (end-session).' },
     { slug: 'post-call', kind: 'hook', name: ['postTool', 'Use'], hint: 'Fires after each tool call of the agent. After the tool that ran the subagent: did the step deliver? (check-step-postconditions).' },
     { slug: 'agent-stop', kind: 'hook', name: ['agent', 'Stop'], hint: 'Fires as the agent stops. The adapter closes the session of the orchestrator (end-session).' },
