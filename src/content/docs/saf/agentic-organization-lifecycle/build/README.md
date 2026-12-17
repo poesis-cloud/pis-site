@@ -18,7 +18,7 @@ your-organization/
 ├── agents/          one per agent: the orchestrators you talk to, the specialists that each take one step
 ├── skills/          one craft skill per agent, given to it at each step it takes
 ├── instructions/    the shared ones (the step contract, the step patterns, the duties of an orchestrator), one brief per workflow
-├── workflows/       the steps of each workflow: its actor, its instructions and skills, the artifact it delivers
+├── workflows/       the steps of each workflow: its actor, its instructions and skills, the artifacts it delivers
 ├── artifacts/       one JSON Schema per kind of artifact
 ├── templates/       one template per kind of artifact
 └── conf/            the rights of each role, and the layout of the workspace: where the organization's files and its work lie
@@ -26,7 +26,7 @@ your-organization/
 
 A few rules keep it sound:
 
-- **One step, one agent, one artifact.** Each step names its actor and the one artifact it must deliver; the harness accepts the step only when it did.
+- **One step, one agent, one commit.** Each step names its actor and the kinds of artifact it must deliver, at least one of each, in one commit; the harness accepts the step only when it did.
 - **Keep each step's context small.** What an agent is given at a step is paid for at every run: a few short instructions and one skill.
 - **Let experts challenge.** Expert agents challenge each main artifact before a person sees it, and every workflow ends at a human gate.
 - **Generate, then edit.** The generators of the organization manager write every file from the description of the organization; edit any of them, and the checks say when the files no longer hold together.

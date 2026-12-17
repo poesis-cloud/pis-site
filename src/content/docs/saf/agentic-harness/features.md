@@ -19,8 +19,8 @@ What the harness does, feature by feature. Where its controls stop is in [Limits
 | A workspace of Git repositories | The organization's repository, the repositories of its artifacts and the code repositories attached to it, governed or not as your team declares, whose consistency the harness ensures ([Workspace](../agentic-organization-lifecycle/run/workspace.md)); every step produces an artifact there, and conditions read nothing else |
 | Tools bound to each step | At each step, the instructions and skills of the tools your team's tool registry binds to it ([Contextualize](../agentic-organization-lifecycle/integrate/contextualize.md)); the agent calls only its own tools, the harness's commands and those tools, every other refused, a program run in the shell included; in a bound tool, the harness checks, reads and undoes nothing |
 | Agent write authorization | Every write into the workspace authorized per path and per action, creation, update or deletion, against the access control list |
-| Artifact validation | The writes of one tool call validated as one set against JSON Schema contracts; a valid set becomes one commit, an invalid one is reverted whole |
-| Step transactions | Step refs, artifact locks, and promotion of a passing step instance by one compare-and-swap ([Write governance](write-governance.md)) |
+| Artifact validation | The writes of one tool call validated as one set against JSON Schema contracts; a valid set becomes one commit on the step ref, an invalid one is reverted whole; the workspace branch receives one commit per step |
+| Step transactions | Step refs, artifact locks, and promotion of a passing step instance as one commit, by one compare-and-swap ([Write governance](write-governance.md)) |
 | Logging | One append-only JSONL log per orchestrator or worker session; one entry per completed function call |
 | Shared logs | The logs of every session shared in full, for [Observe](../agentic-organization-lifecycle/run/observe.md) |
 | Recovery | `workflow-instance-busy` names the holding orchestrator session and prints the `end-session` command that releases the workflow instance |

@@ -7,7 +7,7 @@ nav_order: 4
 
 > This page describes write governance in a repository of the [workspace](../agentic-organization-lifecycle/run/workspace.md): the repositories of the organization and its artifacts, and the code repositories your team leaves governed. Your context tools are outside it: an agent reaches only those your team's tool registry binds to its step ([Contextualize](../agentic-organization-lifecycle/integrate/contextualize.md)), reads and writes there as it judges, and the harness answers for nothing there.
 
-Each repository of the workspace is a Git repository, and **workspace state is its committed state**: the checked-out branch (`HEAD`), which the harness calls the workspace branch. Agents write in the working tree; the harness decides what becomes workspace state. Every artifact write happens inside a governed step instance, lands first on that step instance's own **step ref**, and enters workspace state only when the step instance passes and is **promoted**. These are the **step transactions** of the harness.
+Each repository of the workspace is a Git repository, and **workspace state is its committed state**: the checked-out branch (`HEAD`), which the harness calls the workspace branch. Agents write in the working tree; the harness decides what becomes workspace state. Every artifact write happens inside a governed step instance, lands first on that step instance's own **step ref**, and enters workspace state only when the step instance passes and is **promoted**, as one commit for the whole step. A commit belongs to one repository, so a step writes into one repository. These are the **step transactions** of the harness.
 
 ---
 
@@ -22,7 +22,7 @@ flowchart LR
     F9 -->|invalid| R["Whole set reverted"]
     F9 -->|valid| C["One commit onto the step ref"]
     C --> F10{"Function 10, at dispatch return<br/>delivery + postconditions"}
-    F10 -->|pass| P["Promoted: workspace branch fast-forwards"]
+    F10 -->|pass| P["Promoted: one commit on the workspace branch"]
     F10 -->|fail| WH["Withheld: kept on the step ref"]
 ```
 
@@ -69,7 +69,7 @@ No commit ever holds invalid bytes, and no partial set ever commits. Markdown ar
 
 ## Step refs
 
-A **step ref**, `refs/harness/steps/<workflowInstanceId>/<stepSlug>/<workerSessionId>`, carries one step instance's validated commits. `start-session` creates it when it registers the worker session, without any checkout:
+A **step ref**, `refs/harness/steps/<workflowInstanceId>/<stepSlug>/<workerSessionId>`, carries one step instance's validated commits, its save points: they stay on the step ref, and the workspace branch receives one commit for the whole step at promotion. `start-session` creates it when it registers the worker session, without any checkout:
 
 - from the tip of the step's previous, unpromoted step instance in the same workflow instance (a retry) when the workspace branch has not moved since that step instance's base, so the retry continues the failed work;
 - otherwise from the workspace branch tip.
@@ -82,12 +82,12 @@ When the dispatch returns, `check-step-postconditions` runs in the orchestrator 
 
 1. **Rebase.** If the workspace branch moved since the step ref's base, the harness rebases the step instance's commits onto the branch tip in memory (`git merge-tree --write-tree`). A path changed on both sides is a conflict: `step-rebase-conflict`, and the step instance concludes not executed.
 2. **Evaluate** the **step state** (the workspace branch plus the step instance's commits):
-   - **delivery** — the step state changes **exactly one** artifact instance of the step's declared kind, and the worker session's own commits change that same artifact instance. Delivery is a harness invariant, not a condition: it cannot be configured or switched off, and a write identical to the step ref tip does not deliver;
+   - **delivery** — the step state changes **at least one** artifact instance of **each kind** the step declares, and the worker session's own commits change at least one of each kind; anything else it changes was allowed by its rights at the write (function 8). Delivery is a harness invariant, not a condition: it cannot be configured or switched off, and a write identical to the step ref tip does not deliver;
    - every declared **postcondition**, in the [condition language](conditions.md).
-3. **On pass, promote.** One atomic compare-and-swap fast-forwards the workspace branch to the step ref tip. **This ref update is the acceptance point.** If the branch moved in between, the compare-and-swap fails with `step-rebase-conflict`. After acceptance, the harness syncs the index entries of the promoted paths and deletes the step instance's locks, best-effort.
+3. **On pass, promote.** The harness makes **one commit** of the step state, on the workspace branch tip, its message naming the step, the workflow, the agent and the worker session, and one atomic compare-and-swap moves the workspace branch to it. **This ref update is the acceptance point.** If the branch moved in between, the compare-and-swap fails with `step-rebase-conflict`. After acceptance, the harness syncs the index entries of the promoted paths and deletes the step instance's locks, best-effort.
 4. **On fail, withhold.** The workspace branch, the index and the locks are untouched; only the step ref may have moved, by the rebase. A retry inherits the locks and the work.
 
-The report carries `artifactDelivery` and `promotion` (`{outcome: promoted | withheld, workspaceCommit}`). Workspace state therefore advances once per passing step instance, to exactly the state that was evaluated.
+The report carries `artifactDelivery` and `promotion` (`{outcome: promoted | withheld, workspaceCommit}`). Workspace state therefore advances by one commit per passing step instance, to exactly the state that was evaluated.
 
 ## What each step instance sees
 

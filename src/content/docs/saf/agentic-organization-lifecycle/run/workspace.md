@@ -14,7 +14,7 @@ saf run workspace <command> [options]
 It holds:
 
 - **The organization, in a repository of its own.** When it comes from a seed, that repository is a fork of the seed's, with its history: your team makes the organization its own there, and diverges from it by design.
-- **The artifacts of the organization,** what every step produces: every step delivers an artifact into the workspace, even when its work is done in a tool. One repository holds them, or several when the organization needs them.
+- **The artifacts of the organization,** what every step produces: every step delivers one commit of its artifacts into the workspace, even when its work is done in a tool. One repository holds them, or several when the organization needs them.
 - **Your team's two registries,** the [tool registry](../integrate/contextualize.md) and the [model registry](../integrate/cognify.md), beside the workspace's marker, `.saf/workspace.yaml`.
 - **The code repositories your agents deliver code to,** attached to the workspace: artifacts and code never share a repository. For each, your team chooses whether the harness governs its writes.
 

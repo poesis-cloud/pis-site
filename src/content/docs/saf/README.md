@@ -20,7 +20,7 @@ SAF complements **[OIP](../oip/README.md)** and is designed to integrate with **
 Four properties make it work:
 
 1. **Local-first** — the agent loop runs on your machine, in your agent host, against a real Git working tree. Work state stays in your files; only what you push leaves through your Git host. (Model calls go to your agent host's model provider.)
-2. **Governed** — four layer orchestrators, SAFe role authors and an expert bench that challenges every main artifact, with a human gate at the end of every workflow. The harness resolves every step, authorizes and validates every write, refuses every tool your team has not bound to the step, and only accepts a step that delivered its artifact.
+2. **Governed** — four layer orchestrators, SAFe role authors and an expert bench that challenges every main artifact, with a human gate at the end of every workflow. The harness resolves every step, authorizes and validates every write, refuses every tool your team has not bound to the step, and only accepts a step that delivered its artifacts.
 3. **Sovereign** — work state lives in your own files and Git history, not in a vendor's cloud. Nothing is trapped in an unmanaged chat.
 4. **Portable** — the harness is methodology- and host-agnostic: plain files, a fixed set of twelve functions, and host specifics isolated in host adapters, one for each host, each in a repository of its own. The same workflows run on every host.
 

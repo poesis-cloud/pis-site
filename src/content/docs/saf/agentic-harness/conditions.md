@@ -53,7 +53,8 @@ steps        step instances of every workflow instance, from the logs, oldest fi
   s.workflow its workflow instance id (joins workflows by w.id)
   s.actor    the actor agent
   s.outcome  'pass' | 'fail' | 'in-flight'
-  s.artifact { kind, path } | null   the artifact instance it delivered (joins workspace by path)
+  s.artifacts [{ kind, path }]       the artifact instances it delivered (each joins workspace by path)
+  s.artifact { kind, path } | null   for a step that declares one kind: the artifact instance it delivered
 workflow     the current workflow instance (an element of workflows)
 step         the current step instance
 selected     in setPredicate only: the result of setQuery
@@ -61,11 +62,11 @@ selected     in setPredicate only: the result of setQuery
 
 Everything else is plain CEL: `filter`, `exists`, `exists_one`, `all`, `map`, `size`, `has`, `in`, `==`, `&&`, `||`. There is no per-kind artifact map: you select a kind with a guard on `a.kind`.
 
-**Step instance fields.** `s.outcome` is `'pass'` when function 10 passed the step instance, `'fail'` when function 10 concluded it otherwise (a `fail` or an error outcome), and `'in-flight'` while nothing concluded it; a crashed or abandoned step instance stays `'in-flight'`. `s.artifact` is the `{kind, path}` of the delivered artifact instance, or `null`.
+**Step instance fields.** `s.outcome` is `'pass'` when function 10 passed the step instance, `'fail'` when function 10 concluded it otherwise (a `fail` or an error outcome), and `'in-flight'` while nothing concluded it; a crashed or abandoned step instance stays `'in-flight'`. `s.artifacts` lists the `{kind, path}` of each artifact instance its commit changes, empty when it delivered nothing. For a step that declares one kind, `s.artifact` is the `{kind, path}` of the delivered artifact instance, or `null`.
 
-**`step` in a postcondition** is the current step instance, an element of `steps` with `outcome: 'in-flight'`; `step.artifact` is the delivery being evaluated, its `path` `null` when no single artifact instance was delivered.
+**`step` in a postcondition** is the current step instance, an element of `steps` with `outcome: 'in-flight'`; `step.artifacts` is the delivery being evaluated, one `{kind, path}` for each artifact instance the step changed. For a step that declares one kind, `step.artifact` is `{kind, path}`, its `path` `null` unless the step changed exactly one artifact instance; a step that declares several kinds reads `step.artifacts`.
 
-**`step` in a precondition** is the step instance about to start, not yet in `steps`: `step.slug`, `step.workflow` and `step.actor` are set, `step.id` is `null`, `step.outcome` is `'in-flight'`, and `step.artifact` is `{kind: <declared kind>, path: null}`.
+**`step` in a precondition** is the step instance about to start, not yet in `steps`: `step.slug`, `step.workflow` and `step.actor` are set, `step.id` is `null`, `step.outcome` is `'in-flight'`, `step.artifacts` is empty, since nothing is delivered yet, and for a step that declares one kind `step.artifact` is `{kind: <declared kind>, path: null}`.
 
 ## Which state is evaluated
 

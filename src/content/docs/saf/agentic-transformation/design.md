@@ -40,7 +40,7 @@ Each part of the definition becomes a part of the agentic organization ([what an
 | In the definition | In the agentic organization |
 |---|---|
 | A role | An agent: an orchestrator people talk to, or a specialist that takes one step |
-| A step | A step of a workflow: its actor, its instructions and skill, the artifact it delivers |
+| A step | A step of a workflow: its actor, its instructions and skill, the artifacts it delivers |
 | A deliverable | A kind of artifact: its JSON Schema and its template |
 | A rule | Instructions the agents follow, and the checks the harness makes before each write |
 | A decision | The human gate that ends the workflow |

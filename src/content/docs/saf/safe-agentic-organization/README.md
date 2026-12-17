@@ -19,7 +19,7 @@ This page describes the organization's `main` branch. It ships as a plugin of it
 | Orchestration | one monolithic agent owns the whole lifecycle | **4 layer orchestrators**, SAFe role authors and an expert bench |
 | Context | a single shared memory | **no shared memory**: the artifacts in the workspace are the bus; each step gets a small fixed context |
 | State | implicit, in-chat, lost on reset | **externalized** as artifacts in the workspace; the journal of the harness is the event log |
-| Execution | the agent decides what to do next | the **harness resolves every step**; one worker per step, one artifact per step |
+| Execution | the agent decides what to do next | the **harness resolves every step**; one worker per step, one commit per step |
 | Quality | the author reviews its own work | **independent experts challenge** every main artifact; the owner must answer each finding |
 | Models | one model does everything | **deterministic per-step routing** by capability score |
 | Human control | ad hoc, easy to bypass | a **human gate at the end of every workflow**; the human is the value authority |

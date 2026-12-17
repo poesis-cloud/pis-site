@@ -26,7 +26,7 @@ A workflow never nests another workflow. It is atomic but not transactional: the
 An orchestrator or worker session is a span of one framework agent's work, observed by the host and registered by the harness (`start-session`). Its identity comes from the host, never from the model, and it owns one log file. There are two kinds:
 
 - An **orchestrator session** is performed by an orchestrator agent. It receives the workflow instructions and skills when it opens, converses with you, asks the harness for steps and dispatches them. It drives **at most one** workflow instance; an orchestrator session that ends before your assent drives none.
-- A **worker session** is performed by a dispatched agent, the step's actor. It executes **exactly one** step instance, and is that step instance: 1 step instance = 1 agent = 1 worker session = 1 artifact instance.
+- A **worker session** is performed by a dispatched agent, the step's actor. It executes **exactly one** step instance, and is that step instance: 1 step instance = 1 agent = 1 worker session = 1 commit, of one or several artifact instances.
 
 Each worker session records its orchestrator session as `parentSessionId`. An orchestrator session has no parent.
 
@@ -36,7 +36,7 @@ How host events map to orchestrator and worker sessions is each adapter's to def
 
 - A workflow instance spans one or more orchestrator sessions, one after another, plus one worker session per step instance. The next orchestrator session **continues** a half-finished workflow instance; it never replaces it.
 - An orchestrator session never spans two workflow instances: no log ever carries entries of two workflow instances.
-- A step has zero or more step instances per workflow instance (retries). Only its passing step instance is promoted, so in workspace state each step delivers exactly one artifact instance.
+- A step has zero or more step instances per workflow instance (retries). Only its passing step instance is promoted, so in workspace state each step delivers exactly one commit.
 
 ```mermaid
 flowchart LR
@@ -45,8 +45,8 @@ flowchart LR
     O1 --> S1["Worker session = step instance"]
     O1 --> S2["Worker session = step instance (failed)"]
     O2 --> S3["Worker session = retry step instance"]
-    S1 --> A1["Artifact instance"]
-    S3 --> A2["Artifact instance"]
+    S1 --> A1["One commit: its artifact instances"]
+    S3 --> A2["One commit: its artifact instances"]
 ```
 
 ## How the workflow instance is deduced
