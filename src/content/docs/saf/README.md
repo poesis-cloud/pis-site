@@ -22,7 +22,7 @@ Four properties make it work:
 1. **Local-first** — the agent loop runs on your machine, in your agent host, against a real Git working tree. Work state stays in your files; only what you push leaves through your Git host. (Model calls go to your agent host's model provider.)
 2. **Governed** — four layer orchestrators, SAFe role authors and an expert bench that challenges every main artifact, with a human gate at the end of every workflow. The harness resolves every step, authorizes and validates every write, refuses every tool your team has not bound to the step, and only accepts a step that delivered its artifact.
 3. **Sovereign** — work state lives in your own files and Git history, not in a vendor's cloud. Nothing is trapped in an unmanaged chat.
-4. **Portable** — the harness is methodology- and host-agnostic: plain files, a fixed set of twelve functions, and host specifics isolated in the Host Adapter, a folder per host over a shared base. The same workflows run on every host.
+4. **Portable** — the harness is methodology- and host-agnostic: plain files, a fixed set of twelve functions, and host specifics isolated in host adapters, one for each host, each in a repository of its own. The same workflows run on every host.
 
 You talk to the orchestrator of the layer your concern belongs to. A concern of another layer's grain is a handoff: the orchestrator tells you which orchestrator to invoke.
 
@@ -73,10 +73,11 @@ flowchart LR
 
 - **[SAF Agentic Organization](safe-agentic-organization/README.md)**: the ready-made SAFe organization, built with SAF: four layer orchestrators, SAFe role authors, an expert bench that challenges every main artifact, skills, workflows, instructions and artifact schemas.
   - [Features](safe-agentic-organization/features.md): what it holds, feature by feature
-- **[SAF Agentic Harness](agentic-harness/README.md)**: the engine: it resolves workflow steps, models and the context of each session, checks every condition and every write, and journals every step.
-  - [Features](agentic-harness/features.md): what it does, feature by feature
 - **[SAF Agentic Organization Manager](agentic-organization-manager/README.md)**: the tool that builds, integrates and runs an organization.
   - [Features](agentic-organization-manager/features.md): step by step
-- **[SAF Host Adapter](agentic-harness/README.md#the-host-adapter)**: one product that adapts SAF to every host, each AI assistant an organization runs in.
+  - [Host adapters](agentic-harness/README.md#host-adapters): one for each AI assistant, extensions of the manager
+- **[SAF Agentic Harness](agentic-harness/README.md)**: the engine: it resolves workflow steps, models and the context of each session, checks every condition and every write, and journals every step.
+  - [Features](agentic-harness/features.md): what it does, feature by feature
+- **SAF Agent**: the native runtime of SAF, a Python host of the Agentic Harness.
 
 **Next: [Quickstart →](agentic-transformation/pilot.md#install-it)**

@@ -10,7 +10,7 @@ The **SAF Agentic Harness** is the engine of SAF. It resolves each step of a wor
 
 The harness does not orchestrate. The **orchestrator agent** converses with you, starts a workflow on your assent and dispatches its steps; the harness answers what comes next and whether each step delivered.
 
-The harness core is **methodology- and host-agnostic**. It knows nothing of SAFe and nothing of any AI assistant: the organization and its workspace are given to it as paths (`FRAMEWORK_DIR`, `FRAMEWORK_WORKSPACE_DIR`), and each AI assistant is bound to it by the [Host Adapter](#the-host-adapter), with a specification for each.
+The harness core is **methodology- and host-agnostic**. It knows nothing of SAFe and nothing of any AI assistant: the organization and its workspace are given to it as paths (`FRAMEWORK_DIR`, `FRAMEWORK_WORKSPACE_DIR`), and each AI assistant is bound to it by its own [host adapter](#host-adapters), with a specification for each.
 
 ---
 
@@ -33,14 +33,14 @@ The harness is a plugin of its own, `poesis-saf-agentic-harness`, on the Poesis 
 - **the recovery procedure** for a workflow instance an interrupted orchestrator session left busy;
 - **JSON Schema contracts** for the configuration, the logs and the adapter bindings.
 
-It holds no file of any AI assistant: each assistant is bound to it by the Host Adapter, which the organization's one plugin carries. See [The Host Adapter](#the-host-adapter).
+It holds no file of any AI assistant: each assistant is bound to it by its own host adapter, which the organization's plugin for that assistant carries. See [Host adapters](#host-adapters).
 
 Requirements: Python 3.10 or later, Git 2.38 or later, and a Git identity in the governed workspace. The [workspace](../agentic-organization-lifecycle/run/workspace.md) is a set of Git repositories.
 
 ## What it does
 
 - **Step resolution**: `resolve-step` returns the next eligible step of a workflow instance, deduced from the logs alone; no agent selects steps. A failed step is resolved again.
-- **Model resolution**: `resolve-step-model` scores the models of your team's model registry against the step's declared capability weights and returns a canonical model profile; the Host Adapter maps that profile to the host's model.
+- **Model resolution**: `resolve-step-model` scores the models of your team's model registry against the step's declared capability weights and returns a canonical model profile; the host's adapter maps that profile to the host's model.
 - **Context injection**: the orchestrator session receives its workflow instructions and skills when it opens; each worker session receives its step's instructions and skills.
 - **Condition checks**: preconditions gate the dispatch of a step; delivery and postconditions decide its outcome. Conditions are written in a typed [condition language](conditions.md).
 - **Write governance**: every write into the workspace is authorized against the access control list, validated against its artifact schema, and committed onto the step instance's step ref; only a passing step instance is promoted into the workspace branch. See [Write governance](write-governance.md).
@@ -48,15 +48,15 @@ Requirements: Python 3.10 or later, Git 2.38 or later, and a Git identity in the
 - **A workspace of Git repositories**: the organization's own repository, the repositories of its artifacts, and the code repositories your agents deliver code to, attached to it, each governed or not as your team declares ([Workspace](../agentic-organization-lifecycle/run/workspace.md)). The harness ensures their consistency. Every step produces an artifact in the workspace, and conditions read nothing else.
 - **Tools bound to each step**: at a step, an agent calls only its own tools, the harness's commands, and the tools your team's tool registry binds to its step, the organization manager among them where your team binds it, with their instructions and skills. The harness refuses any other, a program run in the shell included, and an orchestrator may not dispatch an agent outside the organization. In a tool bound to its step, the agent reads and writes as it judges: the harness checks, reads and undoes nothing there, and a step whose work is done in a tool delivers an artifact that records it.
 
-## The Host Adapter
+## Host adapters
 
-The harness runs in GitHub Copilot, through the Copilot CLI, the GitHub Copilot app and VS Code, in Claude Code, and in other AI assistants, each a host for the harness. One product, the **Host Adapter**, adapts SAF to every host, with a folder for each over a shared base: `github-copilot`, for the Copilot CLI, the GitHub Copilot app and VS Code (Session Target: Copilot), `claude-code`, for Claude Code, and one for each other AI assistant. From one description of a host, it provides the host's extension of [Package](../agentic-organization-lifecycle/build/package.md) and its binding at run time; Package takes the extension only once it has passed its conformance kit.
+The harness runs in GitHub Copilot, through the Copilot CLI, the GitHub Copilot app and VS Code, in Claude Code, and in other AI assistants, each a host for the harness. Each host has its own **host adapter**, in a repository of its own: one for GitHub Copilot, for the Copilot CLI, the GitHub Copilot app and VS Code (Session Target: Copilot), one for Claude Code, and one for each other AI assistant. A host adapter is not a product: it is an extension of the [organization manager](../agentic-organization-manager/README.md#modules-and-extensions), and part of it. From one description of its host, it provides the host's extension of [Package](../agentic-organization-lifecycle/build/package.md) and of the other modules that need the host, and the host's binding at run time; Package takes the extension only once it has passed its conformance kit.
 
 ## How it is invoked
 
 There is no general-purpose harness CLI for you to drive. `harness.py` is one entry point into the twelve functions (`python3 harness.py <function> [flags]`), and its callers are:
 
-- **the Host Adapter's hooks**, which call `start-session`, `end-session`, the context functions and the check functions at the host's lifecycle events;
+- **the hooks of each host adapter**, which call `start-session`, `end-session`, the context functions and the check functions at the host's lifecycle events;
 - **the orchestrator**, which asks for `resolve-step` and `resolve-step-model` with one plain command that the hook runs for it (see [How the orchestrator asks the harness](../usage.md#how-the-orchestrator-asks-the-harness));
 - **you**, in one case only: ending the orchestrator session that holds an interrupted workflow instance with `end-session` ([recovery procedure](../usage.md#recovering-an-interrupted-workflow-instance)).
 
@@ -79,6 +79,6 @@ The canonical specification of the harness core, its terminology, invariants, th
 | Product | Role |
 |---|---|
 | [SAF Agentic Organization](../safe-agentic-organization/README.md) | the ready-made SAFe organization, built with SAF |
-| **SAF Agentic Harness** (this product) | the engine that resolves, checks and records every step and every write |
 | [SAF Agentic Organization Manager](../agentic-organization-manager/README.md) | the tool that builds, integrates and runs an organization |
-| [SAF Host Adapter](#the-host-adapter) | adapts SAF to every host, each AI assistant an organization runs in |
+| **SAF Agentic Harness** (this product) | the engine that resolves, checks and records every step and every write |
+| SAF Agent | the native runtime of SAF, a Python host of the Agentic Harness |

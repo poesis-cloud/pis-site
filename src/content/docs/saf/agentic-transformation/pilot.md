@@ -23,7 +23,7 @@ Build the organization from the written definition with the organization manager
 
 ## Install it
 
-It runs in your AI assistant, through the Host Adapter. The steps below install it in GitHub Copilot, through the Copilot CLI, the GitHub Copilot app and VS Code with the Copilot session target, and in Claude Code.
+It runs in your AI assistant, through that assistant's host adapter. The steps below install it in GitHub Copilot, through the Copilot CLI, the GitHub Copilot app and VS Code with the Copilot session target, and in Claude Code.
 
 You need Python 3.10 or later and Git 2.38 or later, with a Git identity; and your AI assistant, signed in: the Copilot CLI (`copilot`), which the GitHub Copilot app embeds, or Claude Code (`claude`).
 

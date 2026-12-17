@@ -81,7 +81,7 @@ export const versusFrameworks: FaqItem = {
 export const existingTools: FaqItem = {
   question: 'Can I use SAF with my existing AI tools?',
   answer: [
-    `SAF plugs into the AI assistant your organization uses, through the Host Adapter, one product for every assistant: ${copilotHost.name}, through the ${hosts}, ${claudeCodeHost.name}, and the other AI assistants.`,
+    `SAF plugs into the AI assistant your organization uses, through that assistant's own host adapter: ${copilotHost.name}, through the ${hosts}, ${claudeCodeHost.name}, and the other AI assistants.`,
     'Its core knows no host and no model: your team rates its own models, and the harness resolves one for each step among the models your assistant offers.',
   ],
 };

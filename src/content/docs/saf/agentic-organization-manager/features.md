@@ -16,7 +16,7 @@ What the manager does, step by step. Each step has its page in the lifecycle of 
 | [Generate](../agentic-organization-lifecycle/build/generate.md) | Generators for every kind of constituent; patterns and a skeleton of an organization; the import of a published organization as a seed; regeneration from what the runs showed |
 | [Validate](../agentic-organization-lifecycle/build/validate.md) | Every constituent checked against the contracts of the harness; static analysis of the whole organization |
 | [Test](../agentic-organization-lifecycle/build/test.md) | A test kit that runs every workflow end to end through the real harness, on a scripted model |
-| [Package](../agentic-organization-lifecycle/build/package.md) | The organization's one plugin, carrying the organization, the harness, the Host Adapter and the manager, the harness's version pinned; each AI assistant an extension, from the Host Adapter, taken once it has passed its conformance kit |
+| [Package](../agentic-organization-lifecycle/build/package.md) | A plugin for each AI assistant named, carrying the organization, the harness and that assistant's host adapter, the harness's version pinned; each host adapter an extension of the manager, taken once it has passed its conformance kit |
 | [Publish](../agentic-organization-lifecycle/build/publish.md) | Publication to a marketplace, with a release policy; `saf build` on each pull request |
 
 ## Integrate

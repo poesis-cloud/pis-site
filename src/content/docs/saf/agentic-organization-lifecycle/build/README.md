@@ -45,7 +45,7 @@ Run every workflow end to end through the real harness, on a scripted model: no 
 
 ## 4. Package
 
-Package one plugin for each AI assistant you name, which carries your organization, the harness and the Host Adapter. [`saf build package`](package.md)
+Package one plugin for each AI assistant you name, which carries your organization, the harness and that assistant's host adapter. [`saf build package`](package.md)
 
 ## 5. Publish
 

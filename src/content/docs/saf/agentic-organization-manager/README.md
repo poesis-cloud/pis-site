@@ -22,13 +22,13 @@ Every command takes the same options (`--json`, `--dry-run`, `--yes`) and ends w
 
 ## What it holds
 
-- **To build:** the generators, the patterns and the skeleton of an organization, the import of a published organization as a seed; validation and static analysis; a test kit with a scripted model; the packager, which makes the organization's one plugin, carrying the organization, the harness, the Host Adapter and the manager itself; publication.
+- **To build:** the generators, the patterns and the skeleton of an organization, the import of a published organization as a seed; validation and static analysis; a test kit with a scripted model; the packager, which makes a plugin for each AI assistant named, carrying the organization, the harness and that assistant's host adapter; publication.
 - **To integrate:** your team's tool registry and model registry, which lie in its workspace.
 - **To run:** the workspace, from its creation to its recovery; the shared logs of the runs, their replay and recovery; publishing the organization again once a change is merged.
 
 ## Modules and extensions
 
-Each command of a phase is a module of the manager, served by one command of its command line: `saf build package` is the Package module. Every module can be extended. An extension of a module is a Python library that implements a Python interface the module defines: the module depends on that interface, never on an extension. Each AI assistant, for example, is a host: an extension of the manager that the [Host Adapter](../agentic-harness/README.md#the-host-adapter) provides, used by Package and by the other modules that need the host. The manager is written in object-oriented Python.
+Each command of a phase is a module of the manager, served by one command of its command line: `saf build package` is the Package module. Every module can be extended. An extension of a module is a Python library that implements a Python interface the module defines: the module depends on that interface, never on an extension. Each AI assistant, for example, is a host: its [host adapter](../agentic-harness/README.md#host-adapters) is an extension of the manager, in a repository of its own, used by Package and by the other modules that need the host. The extensions Poesis writes, the host adapters among them, are part of the manager, not products of their own. The manager is written in object-oriented Python.
 
 A command chooses its extensions by flags only, for example `saf build package --host claude-code --host github-copilot`: nothing is declared in advance. A module opens a point of extension only where its use cases show value: today a host (Package, both Tests, Contextualize, Cognify and Workspace), a Git platform (Workspace, GitHub first), a marketplace (Publish, a marketplace in a Git repository first) and rules (Validate, the manager's own analysis first).
 
@@ -41,6 +41,6 @@ A command chooses its extensions by flags only, for example `saf build package -
 | Product | Role |
 |---|---|
 | [SAF Agentic Organization](../safe-agentic-organization/README.md) | the ready-made SAFe organization, built with SAF |
-| [SAF Agentic Harness](../agentic-harness/README.md) | the engine that resolves, checks and records every step and every write |
 | **SAF Agentic Organization Manager** (this product) | the tool that builds, integrates and runs an organization |
-| [SAF Host Adapter](../agentic-harness/README.md#the-host-adapter) | adapts SAF to every host, each AI assistant an organization runs in |
+| [SAF Agentic Harness](../agentic-harness/README.md) | the engine that resolves, checks and records every step and every write |
+| SAF Agent | the native runtime of SAF, a Python host of the Agentic Harness |
