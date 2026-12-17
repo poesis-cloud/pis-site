@@ -1382,6 +1382,9 @@
                 "label": "Organization manager — build, integrate and run (not yet sequenced)"
               }
             }
+          ],
+          "repos": [
+            "saf-agentic-organization-manager"
           ]
         },
         {

@@ -6,7 +6,7 @@ nav_section: Products
 
 # SAF Agentic Organization Manager
 
-The **SAF Agentic Organization Manager** is the one tool that builds, integrates and runs an agentic organization. A builder uses it, and so do the people and the pipelines of a team that runs an organization, and the organization's own agents, when it develops itself. It is a Python package installed on its own: by whoever builds, by the CI, and where agents use it. A team declares it in its tool registry and binds it to the steps that need it, those of autopoiesis for example; agents reach it nowhere else. An organization declares the versions of the manager it works with, and a manager outside them refuses it.
+The **SAF Agentic Organization Manager** is the one tool that builds, integrates and runs an agentic organization. A builder uses it, and so do the people and the pipelines of a team that runs an organization, and the organization's own agents, when it develops itself. It is a Python package installed on its own: by whoever builds, by the CI, and where agents use it. A team declares it in its tool registry and binds it to the steps that need it, those of autopoiesis for example; agents reach it nowhere else. An organization declares the versions of the manager it works with, and a manager outside them refuses it. Its repository is [`poesis-cloud/saf-agentic-organization-manager`](https://github.com/poesis-cloud/saf-agentic-organization-manager).
 
 ---
 

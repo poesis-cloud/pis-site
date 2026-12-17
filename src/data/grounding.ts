@@ -175,8 +175,9 @@ const products = solutions.flatMap((solution) => solution.products);
 /** The repositories of their products, as the map names them. */
 export const repositories = products.flatMap((product) => (product.repos ?? []).map((repo) => repo.label));
 /** Those public on GitHub on 4 December 2026, said open source as the site says it; and those of SIS and SIM, which
- * merged into SIE, public on 16 December 2026. */
-export const publicRepositories = ['gsm-ontology', 'oip-web-frontend', 'oip-web-backend', 'sie-definition-manager', 'sie-definition-database', 'sie-definition-graph-database', 'sie-definition-operator', 'sie-otel-collector', 'sie-mcp', 'sie-code-sourcer', 'sie-blackboard-manager', 'sie-blackboard-database', 'sie-lm', 'saf-agentic-harness', 'saf-agentic-organization'];
+ * merged into SIE, public on 16 December 2026; and the SAF Agentic Organization Manager's, public on 17 December 2026
+ * (Clément Cazaud: « Public, comme le harness »), which holds no code yet. */
+export const publicRepositories = ['saf-agentic-organization-manager', 'gsm-ontology', 'oip-web-frontend', 'oip-web-backend', 'sie-definition-manager', 'sie-definition-database', 'sie-definition-graph-database', 'sie-definition-operator', 'sie-otel-collector', 'sie-mcp', 'sie-code-sourcer', 'sie-blackboard-manager', 'sie-blackboard-database', 'sie-lm', 'saf-agentic-harness', 'saf-agentic-organization'];
 
 /** The features of those products, as the map gives them. */
 const features = products.flatMap((product) => product.features);
