@@ -398,8 +398,29 @@ test('the site gives contact@poesis.cloud wherever a visitor writes to Poesis, s
     assert.match(page, /import \{[^}]*\bcontactEmail\b[^}]*\} from '\.\.\/\.\.\/data\/site\.ts';/, file);
     assert.doesNotMatch(page, /@poesis\.cloud/, file);
   }
-  assert.ok(read('../src/pages/legal/privacy.astro').includes('Last updated: 2026-12-05.'));
   assert.ok(read('../LICENSE').includes('To request permission for any use of the Materials, contact:\n\n  Clément Cazaud\n  <contact@poesis.cloud>'));
+});
+
+test('the legal notice identifies the registered company, and no legal page waits for its registration', () => {
+  // Clément Cazaud, 21 December 2026: "Met à jour les pages légales du site, tu y trouveras des placeholders à renseigner
+  // en te sourcant de ces documents", the documents of the Greffe du Tribunal des activités économiques de Nanterre of
+  // 18 December 2026. From the Kbis extract: the name, the form, the capital, the registration and the registered
+  // address. It gives no SIRET, so the notice gives the number of the registration in its place. The same day, on the
+  // sentence that introduced the company: "just Poesis SAS (no need to explain what it is), and don't put in the capital
+  // (unless it's an obligation)". It is one (LCEN, article 1-1), so the capital is a line of the list.
+  const notice = read('../src/pages/legal/mentions-legales.astro');
+  for (const fact of ['<p>This website is published by Poesis SAS.</p>', '<strong>POESIS</strong>', 'Share capital: <strong>€999</strong>', '<strong>133 892 034 R.C.S. Nanterre</strong>', '<strong>2 rue des Azalées, 92350 Le Plessis-Robinson, France</strong>']) assert.ok(notice.includes(fact), fact);
+  assert.doesNotMatch(notice, /joint-stock|société par actions/);
+  // The article that requires the notice: 1-1 of the LCEN since the law of 21 May 2024, article 6-III before it
+  // (Clément Cazaud, the same day: "Fix citation first").
+  assert.ok(notice.includes('required under French law (LCEN, article 1-1).'));
+  assert.doesNotMatch(notice, /6-III/);
+  assert.doesNotMatch(notice, /SIRET:/);
+  for (const file of ['mentions-legales', 'privacy', 'cookies']) assert.doesNotMatch(read(`../src/pages/legal/${file}.astro`), /pending|being registered|\[[^\]]*—[^\]]*\]/i, file);
+  // The privacy policy names the company through the notice; updated that day.
+  const privacy = read('../src/pages/legal/privacy.astro');
+  assert.match(privacy, /The data controller is Poesis, the company identified in the\s+<a href="\/legal\/mentions-legales\/">legal notice<\/a>/);
+  assert.ok(privacy.includes('Last updated: 2026-12-21.'));
 });
 
 test('a contact request becomes an email draft or a payload, within the bounds the receiver enforces', () => {
