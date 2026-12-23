@@ -146,8 +146,9 @@ test('Knowledge content and catalog data are byte-identical to the published bas
   // SAF as decided that day (poesis#64: the two registries of Integrate, the workspace in Run, the one plugin), and SIS and
   // SIM merged into SIE (Clément Cazaud: « SIS and SIM merge into SIE »); on 16 December, the articles name the SIE Blackboard
   // Manager, the products of each solution follow his architecture slide (SIE by flow with its MCP Server, OIP's one Web Application, SAF's four),
-  // and the organization manager is installed on its own (SAF's R21 of 16 December).
-  assert.deepEqual(manifest.revisions.map((revision) => revision.date), ['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-04', '2026-12-04', '2026-12-05', '2026-12-15', '2026-12-15', '2026-12-16', '2026-12-16', '2026-12-16', '2026-12-16', '2026-12-17']);
+  // and the organization manager is installed on its own (SAF's R21 of 16 December); on 23 December, an article no longer
+  // calls GSM open: it is source-available.
+  assert.deepEqual(manifest.revisions.map((revision) => revision.date), ['2026-11-27', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-04', '2026-12-04', '2026-12-05', '2026-12-15', '2026-12-15', '2026-12-16', '2026-12-16', '2026-12-16', '2026-12-16', '2026-12-17', '2026-12-23']);
   for (const revision of manifest.revisions) assert.deepEqual(revision.files.filter((path) => !(path in manifest.files)), [], revision.date);
   for (const revision of manifest.revisions) for (const path of revision.removed ?? []) {
     assert.ok(!(path in manifest.files), path);

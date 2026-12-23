@@ -12,7 +12,7 @@
     "src/content/insights/governed-synthetic-autopoiesis.md": "b73170b30c76d5e3993a2d9971df99909e67634d2db8235d53a11741129c22dc",
     "src/content/insights/poesis-stack-as-research-system.md": "0abf5e6d9e5e5130dabd341de2d87cda0893e76b738c38ba084094de1cf704ab",
     "src/content/insights/spec-driven-development-without-spec-drift.md": "bb937f0e89dea0264082705aae9f064fde532b0d0c615946451df9756b762a31",
-    "src/content/insights/standardizing-the-think-layer.md": "fd0598b92e213f625778c19b6a5598e296cb860d2e2344345ccda40ea64a81bd",
+    "src/content/insights/standardizing-the-think-layer.md": "3709961761104d8aa5789e74667e2ddb01b16643ed79ee0872c1bb96b2317ea5",
     "src/content/insights/the-autonomous-enterprise.md": "ece67d3950be0402a46c89c00f3fb810aa320e36e0abfa717e6ff5ae2550c58e",
     "src/content/insights/the-generative-inversion.md": "40037ec773f5c28d670db9be34156c21626e87985401716341fcd521d52b78ff",
     "src/content/insights/the-think-bottleneck.md": "660ed321d2ac491c7895b6f78ac0a67e79d614c2a9435686b2468681ead58a31",
@@ -159,6 +159,13 @@
       "why": "The SAF Agentic Organization Manager's repository, saf-agentic-organization-manager, public since 17 December 2026 (Clément Cazaud: « Public, comme le harness », relayed by the SAF Roadmap session): the manager's product names it.",
       "files": [
         "src/data/catalog/poesis-platform.json"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "why": "The wording of GSM's licence, at Clément Cazaud's request: GSM is source-available today (BUSL-1.1), so the article says vendor-neutral, no longer open, as the documentation of GSM does.",
+      "files": [
+        "src/content/insights/standardizing-the-think-layer.md"
       ]
     }
   ],
