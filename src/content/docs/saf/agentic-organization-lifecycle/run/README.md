@@ -11,7 +11,7 @@ Run the organization on real work, and let it develop itself from what its runs 
 
 ## 1. Workspace
 
-Create your team's workspace, the Git repositories that hold the organization, its artifacts and your registries; bring your members in, send each run's work at its human gate, and attach the code repositories your agents deliver code to. A person or a pipeline runs it, never an agent. [`saf run workspace`](workspace.md)
+Create your team's workspace, the Git repositories that hold the organization, its artifacts and your registries; bring your members in, send each run's work at its human gate, and add the repositories your agents deliver code to, like any other. A person or a pipeline runs it, never an agent. [`saf run workspace`](workspace.md)
 
 ## 2. Observe
 

@@ -31,7 +31,7 @@ What the manager does, step by step. Each step has its page in the lifecycle of 
 
 | Step | Features |
 |---|---|
-| [Workspace](../agentic-organization-lifecycle/run/workspace.md) | Your team's workspace: the organization's repository forked from the seed's, with its history; joining it; a branch per run, its work sent at each human gate; a pipeline that checks the artifacts on each pull request, and an optional hook before a commit; the code repositories attached, governed or not; recovery and migration |
+| [Workspace](../agentic-organization-lifecycle/run/workspace.md) | Your team's workspace: the organization's repository forked from the seed's, with its history; joining it; a branch per run, its work sent at each human gate; a pipeline that checks the artifacts on each pull request, and an optional hook before a commit; every repository added the same way, with the paths of the layout it holds; recovery and migration |
 | [Observe](../agentic-organization-lifecycle/run/observe.md) | The logs of the whole team's runs, shared in full; the replay of a run; the recovery of a run that stopped |
 | [Feedback](../agentic-organization-lifecycle/run/feedback.md) | What the runs show taken back to Build: the organization's own workflows record the pain points and propose a change; once it is merged, the organization is built and published again |
 

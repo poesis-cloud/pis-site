@@ -54,15 +54,16 @@ export const assistant = { name: 'Your AI Assistant', plugged: 'with SAF plugged
 
 /**
  * What the workspace holds, as the drawing shows it: Git repositories whose consistency the harness ensures (poesis#64,
- * R14, 15 December 2026), the stories and the reference framework as artifacts of the organization, and a code
- * repository attached to it. Until then the workspace was drawn as your context tools, the backlog in your tracker
+ * R14, 15 December 2026), the stories and the reference framework as artifacts of the organization, and the code its
+ * agents deliver, as free files: a repository in a workspace is a repository, typed or free paths making the only
+ * difference (Clément Cazaud, 22 December 2026, « A repo in a workspace is a repo »). Until then the workspace was drawn as your context tools, the backlog in your tracker
  * through its MCP server among them; the context tools are outside the workspace, and an agent calls only those its
  * team binds to its step (R15).
  */
 export const workspaceParts = [
   { slug: 'stories', name: 'Stories', kind: 'Artifacts', artifacts: ['file:///stories/save-cart.md', 'file:///stories/cart-ttl.md'] },
   { slug: 'reference-framework', name: 'Ref framework', kind: 'Artifacts', artifacts: ['file:///reference/api-rules.md', 'file:///reference/secure-coding.md'] },
-  { slug: 'code', name: 'Code', kind: 'Code repository', artifacts: ['file:///src/cart/save-cart.ts', 'file:///src/cart/cart.test.ts'] },
+  { slug: 'code', name: 'Code', kind: 'Free files', artifacts: ['file:///src/cart/save-cart.ts', 'file:///src/cart/cart.test.ts'] },
 ];
 
 /**
