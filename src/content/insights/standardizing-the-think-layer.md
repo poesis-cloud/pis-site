@@ -23,6 +23,6 @@ The same composition holds outside the cloud-native stack: regulatory, architect
 
 ## Why a standard, not a product
 
-Portability requires neutrality. A definition standard owned by one vendor isn't a standard — it's a lock-in with extra steps. So GSM is open and vendor-neutral, and the reference implementation holds no privileged status in the specification. Poesis builds the best implementation; the model belongs to everyone.
+Portability requires neutrality. A definition standard owned by one vendor isn't a standard — it's a lock-in with extra steps. So GSM is vendor-neutral, and the reference implementation holds no privileged status in the specification. Poesis builds the best implementation; the model belongs to everyone.
 
 Why definitions must be primary before they can be portable is the argument of [The generative inversion](/insights/the-generative-inversion/); what a runtime does with them once they are is examined in [Governed context or document retrieval](/insights/governed-context-versus-retrieval/).
